@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>हमारी सेवाएँ व ज़रूरी दस्तावेज़ | Our Services & Documents | Shree Shyam E-Mitra</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --navy: #0f2952;
+      --navy-2: #193c75;
+      --saffron: #f59a23;
+      --saffron-dark: #d97706;
+      --ink: #0f172a;
+      --muted: #334155;
+      --surface: #ffffff;
+      --bg-soft: #f4f7fb;
+      --border: #dbe3ef;
+    }
+
+    body {
+      font-family: 'Hind', 'Manrope', sans-serif;
+      font-size: clamp(1rem, 0.35vw + 0.96rem, 1.22rem);
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0;
+      background: var(--bg-soft);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(15, 41, 82, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: clamp(1.02rem, 0.25vw + 0.96rem, 1.16rem);
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav a:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .nav a.nav-cta {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    .nav a.nav-cta:hover {
+      background: var(--navy-2);
+      color: #fbbf24;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2.5px;
+        background: var(--navy);
+        border-radius: 2px;
+      }
+      .nav {
+        display: none;
+        width: 100%;
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav.open {
+        display: flex;
+      }
+    }
+
+    .back-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .back-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn-ui {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: clamp(1rem, 0.25vw + 0.95rem, 1.14rem);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn-ui:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .quick-page-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 800;
+      font-size: clamp(1.02rem, 0.28vw + 0.96rem, 1.18rem);
+    }
+
+    .quick-page-links a {
+      color: var(--navy);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f4f7fb;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .quick-page-links a:hover {
+      background: #e0ecff;
+      border-color: #93c5fd;
+      color: var(--navy-2);
+    }
+
+    .page-banner {
+      background: linear-gradient(135deg, #0b2244 0%, #163a74 55%, #1e4d94 100%);
+      color: #ffffff;
+      padding: 44px 0;
+      text-align: center;
+      border-bottom: 4px solid var(--saffron);
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.85rem, 2.8vw + 1rem, 2.85rem);
+      line-height: 1.25;
+      font-weight: 800;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .page-banner h1 span {
+      color: #fbbf24;
+    }
+
+    .page-banner p {
+      color: #f1f5f9;
+      max-width: 880px;
+      margin: 0 auto;
+      font-size: clamp(1rem, 0.3vw + 0.96rem, 1.18rem);
+      line-height: 1.65;
+    }
+
+    .services-section {
+      padding: 36px 0 48px;
+    }
+
+    .search-box-container {
+      margin: 0 auto 26px;
+      max-width: 680px;
+    }
+
+    #liveItemSearch {
+      width: 100%;
+      padding: 13px 18px;
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      font-size: clamp(1rem, 0.25vw + 0.96rem, 1.12rem);
+      font-family: inherit;
+      color: var(--ink);
+      background: #ffffff;
+      box-shadow: 0 8px 22px rgba(15, 41, 82, 0.08);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #liveItemSearch:focus {
+      border-color: var(--saffron-dark);
+      box-shadow: 0 0 0 4px rgba(245, 154, 35, 0.2);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 18px;
+      padding: 20px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(15, 41, 82, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(15, 41, 82, 0.12);
+      border-top-color: var(--saffron);
+    }
+
+    .service-card-highlight {
+      background: linear-gradient(160deg, #0f2952 0%, #1a3f7a 100%);
+      color: #ffffff;
+      border-color: #1a3f7a;
+      border-top-color: #fbbf24;
+    }
+
+    .service-card-highlight h3,
+    .service-card-highlight p,
+    .service-card-highlight small.en-sub {
+      color: #ffffff;
+    }
+
+    .service-card-highlight small.en-sub {
+      color: #fde68a;
+    }
+
+    .service-card-highlight .card-open-popup-btn {
+      color: #fbbf24;
+    }
+
+    .service-card h3 {
+      margin: 12px 0 4px;
+      font-size: clamp(1.14rem, 0.35vw + 1.04rem, 1.34rem);
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .service-card small.en-sub {
+      display: block;
+      font-size: clamp(0.92rem, 0.2vw + 0.88rem, 1.04rem);
+      color: #475569;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: clamp(0.96rem, 0.25vw + 0.92rem, 1.1rem);
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .card-open-popup-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      color: #0f3b82;
+      font-weight: 800;
+      font-size: clamp(0.94rem, 0.2vw + 0.9rem, 1.05rem);
+    }
+
+    .service-note {
+      margin-top: 28px;
+      padding: 16px 20px;
+      background: #ffffff;
+      border-left: 5px solid var(--saffron);
+      border-radius: 12px;
+      color: var(--ink);
+      font-size: clamp(0.96rem, 0.25vw + 0.92rem, 1.08rem);
+      box-shadow: 0 4px 14px rgba(15, 41, 82, 0.05);
+    }
+
+    /* Pop-up Modal */
+    .srv-popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 35, 70, 0.74);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .srv-popup-overlay.open {
+      display: flex;
+    }
+
+    .srv-popup-box {
+      background: #ffffff;
+      color: #17243a;
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      border-top: 6px solid #f59a23;
+      font-size: clamp(0.98rem, 0.25vw + 0.94rem, 1.12rem);
+    }
+
+    .srv-popup-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: #eef2f7;
+      color: #102b55;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .srv-popup-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 40px;
+      margin-bottom: 16px;
+    }
+
+    .srv-popup-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #eff6ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .srv-popup-head h2 {
+      font-size: clamp(1.25rem, 0.5vw + 1.1rem, 1.55rem);
+      color: #102b55;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .srv-popup-section {
+      margin-top: 14px;
+      padding: 15px 16px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .srv-popup-section h3 {
+      font-size: clamp(1.04rem, 0.3vw + 0.98rem, 1.18rem);
+      color: #102b55;
+      margin: 0 0 8px;
+    }
+
+    .srv-popup-section p {
+      margin: 0;
+      color: #334155;
+      line-height: 1.65;
+    }
+
+    .srv-popup-section p + p {
+      margin-top: 8px;
+      color: #1e293b;
+    }
+
+    .srv-popup-docs {
+      margin: 0;
+      padding-left: 22px;
+      color: #1e293b;
+    }
+
+    .srv-popup-docs li {
+      margin-bottom: 8px;
+      line-height: 1.55;
+    }
+
+    /* 38th Service 150 E-Mitra Services Interactive Picker */
+    .emitra-150-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+    }
+
+    .emitra-150-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 9px;
+      max-height: 250px;
+      overflow-y: auto;
+      margin-top: 12px;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .emitra-sub-btn {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .emitra-sub-btn:hover {
+      border-color: #102b55;
+      background: #e0f2fe;
+    }
+
+    .emitra-sub-btn.active {
+      background: #102b55;
+      color: #ffffff;
+      border-color: #102b55;
+    }
+
+    .emitra-selected-detail {
+      margin-top: 14px;
+      padding: 15px;
+      background: #ffffff;
+      border-radius: 12px;
+      border-left: 5px solid #f59a23;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .srv-popup-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 46px; height: 46px; object-fit: cover; border-radius: 50%; display: block;"></span>
+        <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA & CSC JAN SEVA KENDRA</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Our Services</a>
+        <a href="portals.html">Portals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="index.html#booking">Book Now <span>↗</span></a>
+        <a class="nav-cta" href="/admin.html">Admin Login <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="back-strip">
+      <div class="container back-strip-inner">
+        <button type="button" class="back-btn-ui" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }">
+          ← Back
+        </button>
+        <div class="quick-page-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="portals.html">Portals</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="page-banner">
+      <div class="container">
+        <h1>हमारी <span>38 प्रमुख सेवाएँ | Our 38 Key Services</span></h1>
+        <p><strong>33. EPFO</strong> और <strong>38. ई-मित्र सेवा (150 सेवाएँ)</strong> सहित किसी भी कार्ड पर टिक करें—हिंदी और English दोनों में विवरण व ज़रूरी दस्तावेज़ खुलेंगे, और 38वीं सेवा में 150 सेवाओं में से किसी भी सेवा पर टिक करते ही उसका विवरण व ज़रूरी दस्तावेज़ दिखेंगे।</p>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="search-box-container">
+          <input
+            type="search"
+            id="liveItemSearch"
+            placeholder="सेवा खोजें / Search Service (EPFO, DigiLocker, Drive, Farmer, PM-KISAN, MYSY, Vishwakarma, SSO, OTR, E-Mitra 150)..."
+            aria-label="सेवा खोजें / Search Service"
+          >
+          <p id="noSearchMatchMsg" style="display: none; margin-top: 8px; color: #b91c1c; font-weight: 700;">
+            कोई सेवा नहीं मिली। / No matching service found.
+          </p>
+        </div>
+
+        <div class="services-grid" id="servicesCardsContainer">
+          <!-- 1 to 32 Existing Services -->
+          <article class="service-card" data-id="1"><div class="service-icon icon-blue">🪪</div><h3>1. आधार सेवाएँ व मार्गदर्शन</h3><small class="en-sub">Aadhaar Guidance & Status</small><p>आधार नियमों, अपडेट प्रक्रिया, स्टेटस जाँच व पोर्टल मार्गदर्शन। / Rules, update process & status guidance.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="2"><div class="service-icon icon-orange">📋</div><h3>2. नया पैन कार्ड आवेदन</h3><small class="en-sub">New PAN Card Application</small><p>नया पैन कार्ड (Form 49A / Online) बनवाने की सहायता। / Online new PAN form & document help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="3"><div class="service-icon icon-orange">✏️</div><h3>3. पैन कार्ड सुधार व रिप्रिंट</h3><small class="en-sub">PAN Correction & Reprint</small><p>नाम, जन्मतिथि, फ़ोटो सुधार व पैन रिप्रिंट। / Name, DOB, photo correction & PAN reprint.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="4"><div class="service-icon icon-green">👨‍👩‍👧‍👦</div><h3>4. जन आधार नया पंजीकरण</h3><small class="en-sub">New Jan Aadhaar Registration</small><p>नया जन आधार कार्ड व सदस्य विवरण दर्ज करना। / New family Jan Aadhaar & member registration.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="5"><div class="service-icon icon-green">🔄</div><h3>5. जन आधार सदस्य व ई-केवाईसी</h3><small class="en-sub">Jan Aadhaar Update & e-KYC</small><p>सदस्य जोड़ना/हटाना, बैंक/मोबाइल व e-KYC। / Add/remove members, bank/mobile & e-KYC.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="6"><div class="service-icon icon-orange">🌾</div><h3>6. राशन कार्ड सेवाएँ</h3><small class="en-sub">Ration Card Services</small><p>नया राशन कार्ड, सदस्य जोड़ना/हटाना व सुधार। / New card, member add/remove & correction.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="7"><div class="service-icon icon-green">🥗</div><h3>7. खाद्य सुरक्षा (NFSA) सेवाएँ</h3><small class="en-sub">NFSA Food Security Application</small><p>खाद्य सुरक्षा आवेदन, पात्रता व स्टेटस जाँच। / Food security application, eligibility & status.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="8"><div class="service-icon icon-purple">🏡</div><h3>8. मूल निवास प्रमाण पत्र</h3><small class="en-sub">Domicile / Bonafide Certificate</small><p>राजस्थान मूल निवास प्रमाण पत्र ऑनलाइन आवेदन। / Rajasthan domicile certificate online apply.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="9"><div class="service-icon icon-purple">📑</div><h3>9. जाति प्रमाण पत्र</h3><small class="en-sub">Caste Certificate (SC/ST/OBC/MBC/EWS)</small><p>जाति प्रमाण पत्र आवेदन व ऑनलाइन स्टेटस। / Caste certificate apply & status check.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="10"><div class="service-icon icon-purple">💰</div><h3>10. आय प्रमाण पत्र</h3><small class="en-sub">Income Certificate</small><p>पारिवारिक वार्षिक आय प्रमाण पत्र आवेदन। / Family annual income certificate application.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="11"><div class="service-icon icon-blue">👶</div><h3>11. जन्म व मृत्यु प्रमाण पत्र</h3><small class="en-sub">Birth & Death Certificate</small><p>जन्म या मृत्यु प्रमाण पत्र पंजीकरण सहायता। / Birth or death certificate registration help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="12"><div class="service-icon icon-pink">💍</div><h3>12. विवाह पंजीकरण</h3><small class="en-sub">Marriage Certificate Registration</small><p>विवाह प्रमाण पत्र आवेदन व दस्तावेज़ तैयारी। / Marriage certificate apply & docs prep.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="13"><div class="service-icon icon-purple">👵</div><h3>13. सामाजिक सुरक्षा पेंशन</h3><small class="en-sub">Social Security Pension & Verification</small><p>पेंशन आवेदन व वार्षिक भौतिक सत्यापन। / Pension apply & annual verification.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="14"><div class="service-icon icon-yellow">🎓</div><h3>14. छात्रवृत्ति (Scholarship)</h3><small class="en-sub">Scholarship Form & Renewal</small><p>छात्रवृत्ति नए फॉर्म व रिन्यूअल सहायता। / Scholarship new application & renewal help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="15"><div class="service-icon icon-green">🏛️</div><h3>15. सरकारी योजनाएँ</h3><small class="en-sub">Government Schemes & Eligibility</small><p>सरकारी योजनाओं की पात्रता व आवेदन। / Govt schemes eligibility check & apply.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="16"><div class="service-icon icon-blue">🏥</div><h3>16. आयुष्मान / स्वास्थ्य योजना</h3><small class="en-sub">Ayushman Bharat / Health Scheme</small><p>आयुष्मान व स्वास्थ्य योजना जानकारी व स्टेटस। / Health scheme info & status check.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="17"><div class="service-icon icon-green">🌱</div><h3>17. किसान योजनाएँ (PM-KISAN)</h3><small class="en-sub">Farmer Schemes & e-KYC</small><p>PM-KISAN स्टेटस, e-KYC व कृषि योजना सहायता। / PM-KISAN status, e-KYC & farmer help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="18"><div class="service-icon icon-cyan">⚡</div><h3>18. बिजली बिल व कनेक्शन</h3><small class="en-sub">Electricity Bill & Connection (JVVNL)</small><p>बिजली बिल भुगतान, रसीद व नया कनेक्शन। / Bill payment, receipt & new connection.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="19"><div class="service-icon icon-cyan">💧</div><h3>19. पानी बिल व कनेक्शन</h3><small class="en-sub">Water Bill & Connection (PHED)</small><p>पानी बिल जमा करना व जल कनेक्शन आवेदन। / Water bill payment & connection apply.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="20"><div class="service-icon icon-pink">📝</div><h3>20. भर्ती, परीक्षा व एडमिशन फॉर्म</h3><small class="en-sub">Recruitment, Exam & Admission Forms</small><p>भर्ती, परीक्षा व एडमिशन फॉर्म भरने में मदद। / Job, exam & admission form filling.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="21"><div class="service-icon icon-cyan">🗳️</div><h3>21. मतदाता पहचान पत्र (Voter ID)</h3><small class="en-sub">Voter ID / EPIC Services</small><p>नया वोटर कार्ड, सुधार, शिफ्टिंग व स्टेटस। / New Voter ID, correction, shifting & status.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="22"><div class="service-icon icon-blue">🚆</div><h3>22. ट्रेन टिकट बुकिंग (IRCTC)</h3><small class="en-sub">Train Ticket Booking (IRCTC)</small><p>रेलवे टिकट बुकिंग, PNR स्टेटस व प्रिंट। / Train booking, PNR check & ticket print.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="23"><div class="service-icon icon-cyan">🚌</div><h3>23. बस व फ़्लाइट टिकट</h3><small class="en-sub">Bus & Flight Ticket Booking</small><p>बस व फ़्लाइट टिकट बुकिंग व रसीद। / Bus & flight ticket booking & receipt.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="24"><div class="service-icon icon-orange">🛂</div><h3>24. पासपोर्ट व PSK अपॉइंटमेंट</h3><small class="en-sub">Passport Application & PSK Slot</small><p>नया पासपोर्ट/रिन्यूअल व अपॉइंटमेंट बुकिंग। / New/renewal passport & PSK appointment.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="25"><div class="service-icon icon-purple">🧾</div><h3>25. ITR फाइलिंग व टैक्स सहायता</h3><small class="en-sub">ITR Filing & Tax Assistance</small><p>आयकर रिटर्न (ITR) फाइलिंग व टैक्स सहायता। / Income tax return filing & guidance.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="26"><div class="service-icon icon-blue">📊</div><h3>26. GST पंजीकरण व रिटर्न</h3><small class="en-sub">GST Registration & Return Help</small><p>नया GST पंजीकरण व रिटर्न मार्गदर्शन। / New GST registration & return guidance.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="27"><div class="service-icon icon-green">🏭</div><h3>27. उद्यम (MSME) पंजीकरण</h3><small class="en-sub">Udyam / MSME Registration</small><p>Udyam / MSME सर्टिफिकेट पंजीकरण मदद। / MSME / Udyam registration certificate help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="28"><div class="service-icon icon-pink">🍽️</div><h3>28. फूड लाइसेंस (FSSAI)</h3><small class="en-sub">FSSAI Food Licence & Registration</small><p>FSSAI फूड लाइसेंस आवेदन व रिन्यूअल। / FSSAI food licence apply & renewal.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="29"><div class="service-icon icon-cyan">📄</div><h3>29. ई-स्टाम्प, एग्रीमेंट व शपथ पत्र</h3><small class="en-sub">e-Stamp, Rent Agreement & Affidavit</small><p>ई-स्टाम्प, रेंट एग्रीमेंट व शपथ पत्र। / e-Stamp, rent agreement & affidavit help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="30"><div class="service-icon icon-pink">🏦</div><h3>30. बैंकिंग, AEPS व मनी ट्रांसफर</h3><small class="en-sub">Banking, AEPS & Money Transfer</small><p>AEPS, बैंक सेवाएँ व मनी ट्रांसफर। / AEPS, banking help & money transfer.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="31"><div class="service-icon icon-yellow">🛣️</div><h3>31. FASTag व रिचार्ज सेवाएँ</h3><small class="en-sub">FASTag, Mobile & DTH Recharge</small><p>FASTag, मोबाइल व DTH रिचार्ज सुविधा। / FASTag, mobile & DTH recharge.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card service-card-highlight" data-id="32"><div class="service-icon icon-white">🖨️</div><h3>32. प्रिंट, स्कैन, PVC व लेमिनेशन</h3><small class="en-sub">Print, Scan, PVC Card & Lamination</small><p>प्रिंट, स्कैन, फ़ोटो कॉपी, PVC व लेमिनेशन। / Print, scan, photocopy, PVC & lamination.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+
+          <!-- 33 to 38 Services (33 = EPFO, ..., 38 = E-Mitra Seva with 150 Services) -->
+          <article class="service-card" data-id="33"><div class="service-icon icon-blue">🏦</div><h3>33. EPFO सेवाएँ (PF / UAN / KYC / Claim)</h3><small class="en-sub">EPFO Services (UAN, KYC, Passbook, Claim & Transfer)</small><p>UAN एक्टिवेशन, KYC, पासबुक, निकासी/क्लेम व ट्रांसफ़र। / UAN activation, KYC, passbook, claim & transfer.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="34"><div class="service-icon icon-purple">📱</div><h3>34. DigiLocker सेवाएँ</h3><small class="en-sub">DigiLocker Digital Document Services</small><p>डिजिटल प्रमाण पत्र/कार्ड निकालना, शेयर व सुरक्षित रखना। / Fetch digital docs/IDs, share & store safely.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="35"><div class="service-icon icon-green">☁️</div><h3>35. Google Drive में दस्तावेज़ सेव करना</h3><small class="en-sub">Save & Organize All Documents in Google Drive</small><p>कागज़ात/PDF/फ़ोटो को Drive फ़ोल्डर में व्यवस्थित सेव करना। / Save scans, PDFs & photos in Drive folders.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="36"><div class="service-icon icon-orange">🌾</div><h3>36. फ़ार्मर रजिस्ट्रेशन व e-KYC</h3><small class="en-sub">Farmer Registration & Farmer Registry e-KYC</small><p>किसान पंजीकरण व e-KYC सत्यापन। / Farmer registration & registry e-KYC verification.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="37"><div class="service-icon icon-pink">💼</div><h3>37. योजनाएँ व ऋण (PM-KISAN, MYSY, विश्वकर्मा, महिला ऋण, SSO व OTR)</h3><small class="en-sub">PM-KISAN Start, MYSY, Vishwakarma, Women Loan, SSO & OTR</small><p>किसान सम्मान निधि प्रारंभ, MYSY, विश्वकर्मा, बिना गारंटी महिला ऋण, SSO ID व OTR। / PM-KISAN start, MYSY, Vishwakarma, collateral-free women loan, SSO & OTR.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card service-card-highlight" data-id="38"><div class="service-icon icon-white">🏛️</div><h3>38. ई-मित्र सेवा (150 सेवाएँ / 150 E-Mitra Services)</h3><small class="en-sub">E-Mitra Services (150 Services with Details & Docs)</small><p>150 ई-मित्र सेवाओं की सूची—टिक करते ही विवरण व ज़रूरी दस्तावेज़ खुलेंगे। / 150 E-Mitra services—click any item to view description & required docs.</p><span class="card-open-popup-btn">150 ई-मित्र सेवाएँ खोलें / Open 150 E-Mitra Services →</span></article>
+        </div>
+
+        <p class="service-note">नोट / Note: सभी सेवाएँ संबंधित विभाग/पोर्टल के नियमों, पात्रता और उपलब्धता के अनुसार प्रदान की जाती हैं। / All services are provided subject to respective department/portal rules, eligibility, and availability.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Service Detail Pop-up Modal (Hindi + English) -->
+  <div class="srv-popup-overlay" id="serviceDetailPopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="srv-popup-box">
+      <button type="button" class="srv-popup-close" id="closeServicePopup" aria-label="बंद करें / Close">✕</button>
+      <div class="srv-popup-head">
+        <span class="srv-popup-icon" id="popupIcon">🪪</span>
+        <div>
+          <h2 id="popupTitle">सेवा का नाम</h2>
+          <small id="popupSubtitleEn" style="color: #475569; font-weight: 700;"></small>
+        </div>
+      </div>
+
+      <div class="srv-popup-section">
+        <h3>सेवा का विवरण / Service Description (Hindi & English)</h3>
+        <p id="popupDescHi"></p>
+        <p id="popupDescEn"></p>
+      </div>
+
+      <div class="srv-popup-section">
+        <h3>ज़रूरी दस्तावेज़ / Required Documents (Hindi & English)</h3>
+        <ul class="srv-popup-docs" id="popupDocsList"></ul>
+      </div>
+
+      <!-- 38th Service: 150 E-Mitra Services Picker + Individual Description & Docs -->
+      <div class="emitra-150-box" id="emitra150PickerBox" style="display: none;">
+        <h3 style="margin: 0 0 8px; color: #102b55; font-size: 1.05rem;">
+          150 ई-मित्र सेवाओं में से किसी भी सेवा पर टिक करें / Click any of the 150 E-Mitra Services:
+        </h3>
+        <input
+          type="search"
+          id="popup150SearchInput"
+          placeholder="150 सेवाओं में खोजें (हिंदी या English) / Search 150 services (Hindi or English)..."
+          aria-label="150 सेवाओं में खोजें / Search 150 services"
+          style="width: 100%; padding: 10px 13px; border: 1.5px solid #102b55; border-radius: 9px; font-size: 0.96rem; background: #ffffff; color: #0f172a;"
+        >
+        <p id="popup150NoMatch" style="display: none; margin: 6px 0 0; color: #b91c1c; font-weight: 700; font-size: 0.92rem;">
+          इस सूची में कोई सेवा नहीं मिली। / No matching service found in this list.
+        </p>
+
+        <div class="emitra-150-list" id="popup150ButtonsGrid"></div>
+
+        <div class="emitra-selected-detail" id="popup150SelectedCard">
+          <h4 id="sel150Title" style="margin: 0 0 6px; color: #102b55; font-size: 1.06rem;"></h4>
+          <p id="sel150DescHi" style="margin: 0 0 6px; color: #334155; font-size: 0.96rem; line-height: 1.55;"></p>
+          <p id="sel150DescEn" style="margin: 0 0 10px; color: #1e293b; font-size: 0.94rem; line-height: 1.55;"></p>
+          <strong style="display: block; color: #102b55; font-size: 0.96rem; margin-bottom: 5px;">ज़रूरी दस्तावेज़ / Required Documents:</strong>
+          <ul id="sel150DocsList" style="margin: 0; padding-left: 18px; color: #1e293b; font-size: 0.94rem; line-height: 1.55;"></ul>
+        </div>
+      </div>
+
+      <div class="srv-popup-actions">
+        <a href="index.html#booking" id="popupBookAppointmentLink" class="btn btn-saffron">अपॉइंटमेंट बुक करें / Book Appointment →</a>
+        <a href="https://wa.me/9194687578488" id="popupWhatsAppLink" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp पर पूछें / Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-bottom-inner">
+      <span>© <span id="year"></span> Shree Shyam E-Mitra. All Rights Reserved.</span>
+      <a href="index.html">← मुख्य पेज पर जाएँ / Back to Home</a>
+    </div>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    const emitra150DetailedList = [
+      { id: 1, hi: "जमाबंदी नकल (भू-अभिलेख)", en: "Jamabandi Nakal / Land Record Copy", descHi: "कृषि भूमि की नवीनतम जमाबंदी नकल निकालकर प्रिंट करने में सहायता की जाती है।", descEn: "Assistance with fetching and printing the latest Jamabandi land record copy.", docs: ["खाता/खसरा नंबर व गाँव/तहसील विवरण / Khata/Khasra No. & Village/Tehsil", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 2, hi: "गिरदावरी नकल", en: "Girdawari Nakal / Crop Inspection Copy", descHi: "भूमि व फसल विवरण के लिए गिरदावरी नकल की प्रति प्राप्त करने में मदद की जाती है।", descEn: "Help with obtaining Girdawari crop and land record copy.", docs: ["खसरा/खाता नंबर व तहसील/गाँव / Khasra/Khata No. & Tehsil/Village", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 3, hi: "नामांतरण स्थिति जाँच", en: "Mutation Status Check", descHi: "भूमि नामांतरण आवेदन की वर्तमान स्थिति ऑनलाइन जाँचने में सहायता दी जाती है।", descEn: "Online status check for land mutation applications.", docs: ["नामांतरण केस/आवेदन नंबर या खसरा विवरण / Mutation Case/Application No. or Khasra", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 4, hi: "डिजिटल हस्ताक्षरित भू-अभिलेख", en: "Digitally Signed Land Record Print", descHi: "डिजिटल हस्ताक्षरित भूमि रिकॉर्ड की प्रति निकालने व प्रिंट करने में सहायता दी जाती है।", descEn: "Downloading and printing digitally signed land records.", docs: ["जमाबंदी/खसरा विवरण व तहसील/गाँव / Land Record Details & Tehsil/Village", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 5, hi: "भूमि सीमांकन प्रक्रिया मार्गदर्शन", en: "Land Demarcation Process Guidance", descHi: "खेत/भूमि सीमांकन से जुड़े आवेदन व नियमों की जानकारी दी जाती है।", descEn: "Guidance on land demarcation process and rules.", docs: ["जमाबंदी/खसरा नकल व पहचान प्रमाण / Jamabandi/Khasra Copy & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 6, hi: "पालनहार योजना नया आवेदन", en: "Palanhar Scheme New Application", descHi: "पात्र/अनाथ बच्चों के पालन-पोषण हेतु पालनहार योजना का ऑनलाइन आवेदन तैयार किया जाता है।", descEn: "Online application support for Palanhar child welfare scheme.", docs: ["जन आधार, पहचान व पात्रता प्रमाण / Jan Aadhaar, ID & Eligibility Proof", "बच्चे का आयु प्रमाण, स्कूल विवरण व बैंक खाता / Child Age Proof, School Info & Bank Account", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 7, hi: "पालनहार वार्षिक सत्यापन", en: "Palanhar Annual Verification", descHi: "पालनहार योजना का वार्षिक सत्यापन समय पर पूर्ण करने में सहायता दी जाती है।", descEn: "Completing annual verification for Palanhar scheme.", docs: ["पालनहार PPO/आवेदन नंबर व जन आधार / Palanhar PPO/ID & Jan Aadhaar", "बच्चे का अध्ययन/सत्यापन विवरण व मोबाइल नंबर / Child Study Info & Active Mobile"] },
+      { id: 8, hi: "मुख्यमंत्री कन्यादान योजना", en: "Mukhyamantri Kanyadaan Yojana", descHi: "पात्र परिवारों की कन्या के विवाह पर सहायता योजना के आवेदन में मदद की जाती है।", descEn: "Application support for Mukhyamantri Kanyadaan scheme.", docs: ["जन आधार, पहचान व आय/श्रेणी प्रमाण / Jan Aadhaar, ID & Income/Category Proof", "विवाह प्रमाण/आमंत्रण व आयु प्रमाण / Marriage Proof/Card & Age Proof", "बैंक खाता विवरण व सक्रिय मोबाइल नंबर / Bank Account & Active Mobile"] },
+      { id: 9, hi: "सिलिकोसिस सहायता आवेदन", en: "Silicosis Assistance Application", descHi: "सिलिकोसिस प्रभावित परिवारों को योजना सहायता व स्टेटस मार्गदर्शन दिया जाता है।", descEn: "Guidance and application help for Silicosis relief.", docs: ["चिकित्सीय/विभागीय प्रमाण व जन आधार / Medical/Department Proof & Jan Aadhaar", "पहचान प्रमाण, बैंक विवरण व मोबाइल नंबर / ID Proof, Bank Details & Active Mobile"] },
+      { id: 10, hi: "दिव्यांग प्रमाण पत्र मार्गदर्शन", en: "Disability Certificate Guidance", descHi: "दिव्यांग प्रमाण पत्र की प्रक्रिया, मार्गदर्शन व स्टेटस जाँचने में मदद की जाती है।", descEn: "Guidance on disability certificate process and status.", docs: ["पहचान प्रमाण, जन आधार व चिकित्सीय रिकॉर्ड / ID Proof, Jan Aadhaar & Medical Records", "फ़ोटो व सक्रिय मोबाइल नंबर / Photo & Active Mobile"] },
+      { id: 11, hi: "दिव्यांग परिवहन रियायत कार्ड", en: "Divyang Travel Concession Help", descHi: "दिव्यांगजन को बस/यात्रा रियायत से जुड़े मार्गदर्शन में मदद की जाती है।", descEn: "Support for travel concession eligibility and guidance.", docs: ["दिव्यांग प्रमाण, पहचान पत्र व फ़ोटो / Disability Proof, ID Card & Photo", "जन आधार व सक्रिय मोबाइल नंबर / Jan Aadhaar & Active Mobile"] },
+      { id: 12, hi: "निर्माण श्रमिक पंजीकरण (BOCW)", en: "Construction Worker Registration (BOCW)", descHi: "निर्माण श्रमिकों का पंजीकरण फॉर्म भरने व दस्तावेज़ अपलोड में सहायता दी जाती है।", descEn: "Construction worker registration form and document upload help.", docs: ["पहचान, जन आधार व कार्य/स्व-घोषणा प्रमाण / ID, Jan Aadhaar & Work Proof", "फ़ोटो, बैंक विवरण व सक्रिय मोबाइल नंबर / Photo, Bank Details & Active Mobile"] },
+      { id: 13, hi: "श्रमिक शिक्षा सहायता योजना", en: "Labour Education Assistance", descHi: "पंजीकृत श्रमिकों के बच्चों की पढ़ाई के लिए शिक्षा सहायता आवेदन में मदद की जाती है।", descEn: "Education assistance application for registered workers' children.", docs: ["श्रमिक पंजीकरण विवरण, जन आधार व मार्कशीट/फ़ीस रसीद / Worker ID, Jan Aadhaar & Marksheet/Fee", "बैंक खाता व सक्रिय मोबाइल नंबर / Bank Account & Active Mobile"] },
+      { id: 14, hi: "श्रमिक प्रसूति सहायता योजना", en: "Labour Maternity Benefit", descHi: "पात्र महिला श्रमिकों को प्रसूति सहायता आवेदन भरने में सहायता दी जाती है।", descEn: "Maternity benefit application support for women workers.", docs: ["श्रमिक पंजीकरण, जन आधार व प्रसव/चिकित्सा प्रमाण / Worker ID, Jan Aadhaar & Medical Proof", "बैंक खाता व सक्रिय मोबाइल नंबर / Bank Account & Active Mobile"] },
+      { id: 15, hi: "श्रमिक आवास सहायता योजना", en: "Labour Housing Assistance", descHi: "श्रमिक आवास सहायता योजना की जानकारी व मार्गदर्शन दिया जाता है।", descEn: "Guidance on labour housing assistance scheme.", docs: ["श्रमिक पंजीकरण, जन आधार व पहचान/आवास विवरण / Worker ID, Jan Aadhaar & ID/Housing Info", "बैंक विवरण व सक्रिय मोबाइल नंबर / Bank Details & Active Mobile"] },
+      { id: 16, hi: "श्रमिक टूलकिट सहायता", en: "Labour Toolkit Assistance", descHi: "कार्य से जुड़े औज़ार/टूलकिट सहायता के लिए मार्गदर्शन दिया जाता है।", descEn: "Guidance on toolkit assistance applications.", docs: ["श्रमिक पंजीकरण, जन आधार व पहचान प्रमाण / Worker ID, Jan Aadhaar & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 17, hi: "ई-श्रम कार्ड पंजीकरण व अपडेट", en: "e-Shram Card Registration & Update", descHi: "असंगठित कामगारों के लिए ई-श्रम कार्ड पंजीकरण व अपडेट में मदद की जाती है।", descEn: "e-Shram registration and profile updates.", docs: ["पहचान प्रमाण, व्यवसाय/कौशल विवरण व बैंक खाता / ID Proof, Occupation & Bank Account", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 18, hi: "राष्ट्रीय करियर सेवा (NCS) पंजीकरण", en: "National Career Service Registration", descHi: "रोज़गार व करियर पोर्टल (NCS) पर पंजीकरण में सहायता दी जाती है।", descEn: "Profile creation and registration on NCS portal.", docs: ["पहचान विवरण, शैक्षणिक योग्यता व ईमेल/मोबाइल / ID Details, Education & Email/Mobile"] },
+      { id: 19, hi: "रोज़गार कार्यालय पंजीकरण", en: "Employment Exchange Registration", descHi: "रोज़गार कार्यालय में ऑनलाइन पंजीकरण फॉर्म भरने में मदद की जाती है।", descEn: "Online employment exchange registration assistance.", docs: ["पहचान, मूल निवास, जाति प्रमाण व मार्कशीट / ID, Domicile, Caste Certificate & Marksheets", "फ़ोटो व सक्रिय मोबाइल नंबर / Photo & Active Mobile"] },
+      { id: 20, hi: "बेरोज़गारी भत्ता आवेदन", en: "Unemployment Allowance Application", descHi: "पात्र अभ्यर्थियों के लिए बेरोज़गारी भत्ता आवेदन में सहायता दी जाती है।", descEn: "Unemployment allowance application and document help.", docs: ["जन आधार, मूल निवास, आय प्रमाण व योग्यता प्रमाण / Jan Aadhaar, Domicile, Income & Qualification", "फ़ोटो, बैंक विवरण व सक्रिय मोबाइल नंबर / Photo, Bank Details & Active Mobile"] },
+      { id: 21, hi: "बेरोज़गारी भत्ता वार्षिक/मासिक अपडेट", en: "Unemployment Allowance Update", descHi: "बेरोज़गारी भत्ता का वार्षिक/मासिक अपडेट समय पर दर्ज करने में मदद की जाती है।", descEn: "Timely periodic update for unemployment allowance.", docs: ["पंजीकरण विवरण, आय प्रमाण व जन आधार / Registration Info, Income Proof & Jan Aadhaar", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 22, hi: "उच्च शिक्षा छात्रवृत्ति सहायता", en: "Higher Education Scholarship Help", descHi: "कॉलेज/उच्च शिक्षा छात्रवृत्ति फॉर्म भरने व स्टेटस जाँचने में मदद की जाती है।", descEn: "Higher education scholarship form and status support.", docs: ["जन आधार, मूल निवास, जाति/आय प्रमाण व मार्कशीट / Jan Aadhaar, Domicile, Certificates & Marksheet", "फ़ीस रसीद, फ़ोटो, बैंक व मोबाइल नंबर / Fee Receipt, Photo, Bank & Mobile"] },
+      { id: 23, hi: "स्कूल/कॉलेज प्रवेश फॉर्म सहायता", en: "School & College Admission Form Help", descHi: "स्कूल या कॉलेज प्रवेश फॉर्म भरने व डॉक्यूमेंट अपलोड में सहायता दी जाती है।", descEn: "School/college admission form filling and upload help.", docs: ["पिछली मार्कशीट/TC, पहचान प्रमाण व फ़ोटो / Previous Marksheet/TC, ID Proof & Photo", "ईमेल व सक्रिय मोबाइल नंबर / Email & Active Mobile"] },
+      { id: 24, hi: "विश्वविद्यालय / VMOU फॉर्म सहायता", en: "University & VMOU Form Assistance", descHi: "विश्वविद्यालय या VMOU फॉर्म भरने में सहायता दी जाती है।", descEn: "University or VMOU form filling assistance.", docs: ["एनरोलमेंट/रोल नंबर, मार्कशीट व फ़ोटो / Enrollment/Roll No., Marksheet & Photo", "ईमेल व सक्रिय मोबाइल नंबर / Email & Active Mobile"] },
+      { id: 25, hi: "RPSC / RSMSSB फॉर्म सहायता", en: "RPSC & RSMSSB Exam Form Help", descHi: "राजस्थान भर्ती परीक्षाओं के फॉर्म भरने व प्रिंट में सहायता दी जाती है।", descEn: "Assistance with RPSC/RSMSSB exam forms and printout.", docs: ["SSO ID, OTR विवरण, मार्कशीट व श्रेणी/मूल निवास प्रमाण / SSO ID, OTR Info, Marksheets & Certificates", "फ़ोटो, हस्ताक्षर व सक्रिय मोबाइल नंबर / Photo, Signature & Active Mobile"] },
+      { id: 26, hi: "पुलिस चरित्र प्रमाण पत्र (Police NOC)", en: "Police Character Certificate", descHi: "पुलिस चरित्र प्रमाण पत्र के ऑनलाइन आवेदन में मदद की जाती है।", descEn: "Online application help for Police Character Certificate.", docs: ["पहचान व पते का प्रमाण, जन आधार व फ़ोटो / ID & Address Proof, Jan Aadhaar & Photo", "आवेदन का कारण व सक्रिय मोबाइल नंबर / Purpose Details & Active Mobile"] },
+      { id: 27, hi: "किरायेदार / कर्मचारी सत्यापन मार्गदर्शन", en: "Tenant & Staff Verification Info", descHi: "किरायेदार या स्टाफ़ सत्यापन प्रक्रिया की जानकारी दी जाती है।", descEn: "Guidance on tenant and employee verification.", docs: ["संबंधित व्यक्ति का पहचान विवरण, फ़ोटो व पता / Person ID Details, Photo & Address", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 28, hi: "शस्त्र लाइसेंस प्रक्रिया मार्गदर्शन", en: "Arms Licence Process Guidance", descHi: "शस्त्र लाइसेंस से जुड़े विभागीय नियमों व प्रक्रिया की जानकारी दी जाती है।", descEn: "General guidance on arms licence rules and steps.", docs: ["पहचान, पते व पात्रता दस्तावेज़ / ID, Address & Eligibility Docs", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 29, hi: "दुकान एवं वाणिज्यिक पंजीकरण", en: "Shops & Establishment Registration", descHi: "दुकान या वाणिज्यिक प्रतिष्ठान के पंजीकरण आवेदन में सहायता दी जाती है।", descEn: "Shops & Establishment registration support.", docs: ["संचालक का पहचान/पता प्रमाण व दुकान विवरण / Proprietor ID/Address & Shop Details", "फ़ोटो व सक्रिय मोबाइल नंबर / Photo & Active Mobile"] },
+      { id: 30, hi: "व्यापार अनुज्ञा / लाइसेंस मार्गदर्शन", en: "Trade Licence Guidance", descHi: "व्यापार लाइसेंस/अनुज्ञा पत्र से जुड़ी प्रक्रिया की जानकारी दी जाती है।", descEn: "Guidance on trade licence steps and requirements.", docs: ["पहचान, पते व व्यापार स्थल प्रमाण / ID, Address & Premises Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 31, hi: "सोसायटी / संस्था पंजीकरण मार्गदर्शन", en: "Society / Trust Registration Info", descHi: "सोसायटी या संस्था पंजीकरण से जुड़ी सामान्य जानकारी दी जाती है।", descEn: "General information on society/trust registration.", docs: ["पदाधिकारियों के पहचान प्रमाण व संस्था विवरण / Office-Bearers ID & Organization Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 32, hi: "NGO दर्पण पंजीकरण मार्गदर्शन", en: "NGO Darpan Registration Guidance", descHi: "NGO दर्पण पोर्टल पर पंजीकरण के चरणों का मार्गदर्शन दिया जाता है।", descEn: "Guidance on NGO Darpan registration steps.", docs: ["पंजीकरण प्रमाण, पैन व पदाधिकारी विवरण / Registration Proof, PAN & Member Info", "ईमेल व सक्रिय मोबाइल नंबर / Email & Active Mobile"] },
+      { id: 33, hi: "स्टार्टअप राजस्थान मार्गदर्शन", en: "Startup Rajasthan Guidance", descHi: "स्टार्टअप पंजीकरण व पोर्टल जानकारी के लिए मार्गदर्शन दिया जाता है।", descEn: "Guidance on startup registration and portal process.", docs: ["संस्थापक/व्यवसाय विवरण, पहचान व ईमेल/मोबाइल / Founder/Business Info, ID & Email/Mobile"] },
+      { id: 34, hi: "राजीविका (Rajeevika) SHG सहायता", en: "Rajeevika SHG Support", descHi: "महिला स्वयं सहायता समूह (SHG) से जुड़ी जानकारी व मार्गदर्शन दिया जाता है।", descEn: "Information and guidance for Rajeevika SHGs.", docs: ["सदस्यों का जन आधार, पहचान प्रमाण व समूह विवरण / Members Jan Aadhaar, ID & Group Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 35, hi: "महिला स्वयं सहायता समूह पंजीकरण", en: "Women SHG Registration Help", descHi: "महिला समूह पंजीकरण से जुड़े आवश्यक विवरण व मार्गदर्शन दिया जाता है।", descEn: "Guidance for women self-help group registration.", docs: ["सदस्यों के पहचान/जन आधार प्रमाण व समूह विवरण / Member ID/Jan Aadhaar & Group Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 36, hi: "महिला उद्यम प्रोत्साहन मार्गदर्शन", en: "Women Enterprise Scheme Info", descHi: "महिला उद्यमिता प्रोत्साहन योजनाओं की जानकारी दी जाती है।", descEn: "Information on women entrepreneurship schemes.", docs: ["महिला आवेदक का पहचान, जन आधार व व्यापार विवरण / Woman Applicant ID, Jan Aadhaar & Business Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 37, hi: "बालिका स्कूटी योजना जानकारी", en: "Girls Scooty Scheme Information", descHi: "छात्राओं के लिए स्कूटी योजनाओं की पात्रता व जानकारी दी जाती है।", descEn: "Eligibility and information on girls scooty schemes.", docs: ["जन आधार, मूल निवास, जाति/आय प्रमाण व मार्कशीट / Jan Aadhaar, Domicile, Certificates & Marksheet", "फ़ोटो व सक्रिय मोबाइल नंबर / Photo & Active Mobile"] },
+      { id: 38, hi: "बालिका शिक्षा प्रोत्साहन जानकारी", en: "Girl Education Incentive Info", descHi: "बालिका शिक्षा प्रोत्साहन योजनाओं की जानकारी दी जाती है।", descEn: "Information on girl education incentive schemes.", docs: ["छात्रा का जन आधार, पहचान व शैक्षणिक विवरण / Student Jan Aadhaar, ID & Academic Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 39, hi: "नि:शुल्क यूनिफ़ॉर्म/पुस्तक जानकारी", en: "Free Uniform / Book Scheme Info", descHi: "विद्यालयी विद्यार्थियों के लिए यूनिफ़ॉर्म/पुस्तक योजनाओं की जानकारी दी जाती है।", descEn: "Information on free uniform/book schemes.", docs: ["विद्यार्थी का जन आधार व स्कूल विवरण / Student Jan Aadhaar & School Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 40, hi: "विद्यालय कल्याण योजना जानकारी", en: "School Welfare Scheme Info", descHi: "विद्यालय से जुड़ी योजनाओं की सामान्य जानकारी दी जाती है।", descEn: "General information on school welfare schemes.", docs: ["विद्यार्थी/अभिभावक विवरण व जन आधार / Student/Parent Info & Jan Aadhaar", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 41, hi: "आँगनवाड़ी / ICDS योजना जानकारी", en: "Anganwadi / ICDS Scheme Info", descHi: "आँगनवाड़ी व मातृ-शिशु योजनाओं की जानकारी दी जाती है।", descEn: "Information on Anganwadi and maternal/child schemes.", docs: ["जन आधार कार्ड व लाभार्थी पहचान विवरण / Jan Aadhaar & Beneficiary Details", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 42, hi: "मातृ वंदना योजना (PMMVY) सहायता", en: "PMMVY Maternity Form Help", descHi: "मातृ वंदना योजना आवेदन व दस्तावेज़ मिलान में सहायता दी जाती है।", descEn: "Assistance with PMMVY maternity benefit application.", docs: ["पहचान प्रमाण, जन आधार/बैंक व चिकित्सा प्रमाण / ID Proof, Jan Aadhaar/Bank & Medical Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 43, hi: "सुकन्या समृद्धि खाता मार्गदर्शन", en: "Sukanya Samriddhi Account Info", descHi: "बालिका बचत योजना की पात्रता व कागज़ात की जानकारी दी जाती है।", descEn: "Eligibility and document guidance for Sukanya Samriddhi.", docs: ["बालिका का आयु प्रमाण, अभिभावक ID व फ़ोटो / Girl Age Proof, Guardian ID & Photo", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 44, hi: "अटल पेंशन योजना (APY) सहायता", en: "Atal Pension Yojana Help", descHi: "अटल पेंशन योजना से जुड़ी जानकारी व मार्गदर्शन दिया जाता है।", descEn: "Information and guidance on Atal Pension Yojana.", docs: ["पहचान प्रमाण, बैंक खाता व आयु विवरण / ID Proof, Bank Account & Age Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 45, hi: "जीवन ज्योति बीमा (PMJJBY) सहायता", en: "PMJJBY Life Cover Help", descHi: "प्रधानमंत्री जीवन ज्योति बीमा योजना की जानकारी व सहायता दी जाती है।", descEn: "Information and help for PMJJBY life cover.", docs: ["पहचान प्रमाण, बैंक खाता व नॉमिनी विवरण / ID Proof, Bank Account & Nominee Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 46, hi: "सुरक्षा बीमा (PMSBY) सहायता", en: "PMSBY Accident Cover Help", descHi: "प्रधानमंत्री सुरक्षा बीमा योजना की जानकारी व सहायता दी जाती है।", descEn: "Information and help for PMSBY accident cover.", docs: ["पहचान प्रमाण, बैंक खाता व नॉमिनी विवरण / ID Proof, Bank Account & Nominee Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 47, hi: "फसल बीमा (PMFBY) जानकारी व स्टेटस", en: "Crop Insurance Info & Status", descHi: "फसल बीमा योजना की जानकारी व स्थिति जाँचने में मदद की जाती है।", descEn: "Information and status check for crop insurance.", docs: ["किसान विवरण, भूमि/खसरा व बैंक विवरण / Farmer Info, Land/Khasra & Bank Details", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 48, hi: "मृदा स्वास्थ्य कार्ड जानकारी", en: "Soil Health Card Info", descHi: "मृदा स्वास्थ्य कार्ड से जुड़ी सामान्य जानकारी दी जाती है।", descEn: "General information on Soil Health Card.", docs: ["किसान विवरण व खसरा/भूमि जानकारी / Farmer Info & Khasra/Land Details", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 49, hi: "कृषि यंत्र अनुदान जानकारी", en: "Farm Machinery Subsidy Info", descHi: "कृषि यंत्र अनुदान योजनाओं की पात्रता व जानकारी दी जाती है।", descEn: "Eligibility and information on farm machinery subsidy.", docs: ["जन आधार, भूमि विवरण व पहचान प्रमाण / Jan Aadhaar, Land Record & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 50, hi: "ड्रिप / फ़व्वारा सिंचाई अनुदान जानकारी", en: "Micro Irrigation Subsidy Info", descHi: "सिंचाई अनुदान योजनाओं की पात्रता व जानकारी दी जाती है।", descEn: "Eligibility and information on micro irrigation subsidy.", docs: ["जन आधार, जमाबंदी/खसरा व पहचान प्रमाण / Jan Aadhaar, Jamabandi/Khasra & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 51, hi: "तारबंदी / खेत तलाई अनुदान जानकारी", en: "Fencing & Farm Pond Subsidy Info", descHi: "तारबंदी व खेत तलाई अनुदान से जुड़ी जानकारी दी जाती है।", descEn: "Information on fencing and farm pond subsidy.", docs: ["जन आधार, जमाबंदी/खसरा व पहचान प्रमाण / Jan Aadhaar, Jamabandi/Khasra & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 52, hi: "बीज / खाद योजना जानकारी", en: "Seed & Fertilizer Scheme Info", descHi: "कृषि बीज/खाद योजनाओं की सामान्य जानकारी दी जाती है।", descEn: "General information on seed and fertilizer schemes.", docs: ["किसान विवरण व पहचान प्रमाण / Farmer Info & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 53, hi: "पशुपालन KCC जानकारी", en: "Animal Husbandry KCC Info", descHi: "पशुपालन किसान क्रेडिट कार्ड की सामान्य जानकारी दी जाती है।", descEn: "General information on KCC for animal husbandry.", docs: ["पहचान प्रमाण, पशु/भूमि विवरण व बैंक विवरण / ID Proof, Livestock/Land & Bank Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 54, hi: "पशु बीमा योजना मार्गदर्शन", en: "Livestock Insurance Guidance", descHi: "पशु बीमा से जुड़ी सामान्य जानकारी व मार्गदर्शन दिया जाता है।", descEn: "General guidance on livestock insurance.", docs: ["पशु मालिक का पहचान प्रमाण व पशु विवरण / Owner ID Proof & Livestock Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 55, hi: "पशुपालन / डेयरी सेवा मार्गदर्शन", en: "Dairy & Livestock Services Info", descHi: "पशुपालन व डेयरी योजनाओं की जानकारी दी जाती है।", descEn: "Information on dairy and livestock services.", docs: ["पहचान प्रमाण, जन आधार व संबंधित विवरण / ID Proof, Jan Aadhaar & Relevant Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 56, hi: "मत्स्य पालन पंजीकरण मार्गदर्शन", en: "Fisheries Registration Guidance", descHi: "मत्स्य पालन पंजीकरण से जुड़ी सामान्य जानकारी दी जाती है।", descEn: "General guidance on fisheries registration.", docs: ["पहचान प्रमाण, जल/भूमि विवरण व मोबाइल नंबर / ID Proof, Site Info & Active Mobile"] },
+      { id: 57, hi: "वन व पर्यावरण अनुमति जानकारी", en: "Forest & Environment Info", descHi: "वन व पर्यावरण अनुमति से जुड़ी सामान्य जानकारी दी जाती है।", descEn: "General information on forest and environment rules.", docs: ["आवेदक व स्थल का विवरण / Applicant & Site Details", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 58, hi: "खनन रवन्ना / पट्टा सामान्य जानकारी", en: "Mining Challan / Lease Info", descHi: "खनन रवन्ना/पट्टा से जुड़ी सामान्य पोर्टल जानकारी दी जाती है।", descEn: "General portal information on mining challan/lease.", docs: ["संबंधित रवन्ना/पट्टा या आवेदन विवरण / Relevant Challan/Lease or Application Info"] },
+      { id: 59, hi: "नगरीय निकाय (JDA/MC) सेवा जानकारी", en: "Urban Local Body (JDA/MC) Info", descHi: "JDA या नगर निगम से जुड़ी ऑनलाइन सेवाओं व स्टेटस की जानकारी दी जाती है।", descEn: "Information on JDA / Municipal Corporation services and status.", docs: ["आवेदन/संपत्ति विवरण व पहचान प्रमाण / Application/Property Info & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 60, hi: "पट्टा / भूखंड आवेदन स्थिति जाँच", en: "Patta / Plot Application Status", descHi: "पट्टा या भूखंड आवेदन की स्थिति ऑनलाइन जाँचने में मदद की जाती है।", descEn: "Online status check for Patta or plot applications.", docs: ["आवेदन संख्या / संदर्भ विवरण व पहचान प्रमाण / Application No./Reference & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 61, hi: "यूडी टैक्स (UD Tax) जानकारी व भुगतान", en: "UD Tax Info & Payment Help", descHi: "नगरीय विकास कर (UD Tax) की जानकारी व भुगतान प्रक्रिया में सहायता दी जाती है।", descEn: "Guidance on UD Tax calculation and payment.", docs: ["संपत्ति/यूनिट विवरण व पहचान प्रमाण / Property/Unit Details & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 62, hi: "सीवर / सफ़ाई / सड़क शिकायत मार्गदर्शन", en: "Civic Complaint Guidance", descHi: "सीवर, सफ़ाई या सड़क समस्या की शिकायत दर्ज करने का मार्गदर्शन दिया जाता है।", descEn: "Guidance on filing civic complaints for sewer, sanitation, or roads.", docs: ["सही स्थान/पता विवरण व समस्या की जानकारी / Exact Location & Issue Details", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 63, hi: "राजस्थान संपर्क (181) स्टेटस सहायता", en: "Rajasthan Sampark Status Help", descHi: "संपर्क पोर्टल की शिकायत संख्या से स्टेटस जाँचने में मदद की जाती है।", descEn: "Checking complaint status on Rajasthan Sampark.", docs: ["शिकायत / संपर्क संख्या / Complaint / Sampark Reference No.", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 64, hi: "ई-मित्र डुप्लीकेट रसीद प्रिंट", en: "Duplicate E-Mitra Receipt Print", descHi: "पुराने ई-मित्र लेनदेन या आवेदन की रसीद पुनः निकालने व प्रिंट करने में मदद की जाती है।", descEn: "Retrieving and printing duplicate E-Mitra receipts.", docs: ["रसीद/टोकन/आवेदन नंबर या लेनदेन विवरण / Receipt/Token/Application No. or Transaction Info"] },
+      { id: 65, hi: "ई-मित्र आवेदन की स्थिति जाँच", en: "E-Mitra Application Status Check", descHi: "ई-मित्र से किए गए आवेदन की वर्तमान स्थिति जाँचने में सहायता दी जाती है।", descEn: "Checking current status of E-Mitra applications.", docs: ["आवेदन/टोकन नंबर या संबंधित विवरण / Application/Token No. or Relevant Info"] },
+      { id: 66, hi: "कमी / ऑब्जेक्शन पूर्ति सहायता", en: "Deficiency / Objection Removal", descHi: "आवेदन में आई कमी या ऑब्जेक्शन को पूरा करने व आवश्यक कागज़ लगाने में मदद की जाती है।", descEn: "Help with resolving application deficiencies or objections.", docs: ["आवेदन नंबर व ऑब्जेक्शन में माँगा गया दस्तावेज़ / Application No. & Objection Document"] },
+      { id: 67, hi: "प्रमाण पत्र सत्यापन / QR जाँच", en: "Certificate Verification Check", descHi: "जारी प्रमाण पत्र की सत्यता/विवरण जाँचने में सहायता दी जाती है।", descEn: "Assistance with verifying certificate details.", docs: ["प्रमाण पत्र नंबर / QR या प्रमाण पत्र की प्रति / Certificate No./QR or Copy"] },
+      { id: 68, hi: "हिंदी व अंग्रेज़ी टाइपिंग / पत्र लेखन", en: "Hindi & English Typing / Letter Drafting", descHi: "आवेदन पत्र, प्रार्थना पत्र या अन्य सामग्री की साफ़ टाइपिंग व फ़ॉर्मेटिंग की जाती है।", descEn: "Clean typing and formatting of letters and text.", docs: ["लिखवाने योग्य विषय/विवरण व पहचान विवरण / Matter to Type & Applicant Details"] },
+      { id: 69, hi: "बायोडाटा / CV तैयार करना व प्रिंट", en: "Resume / CV Formatting & Print", descHi: "नौकरी या आवेदन के लिए साफ़ बायोडाटा/CV तैयार कर प्रिंट किया जाता है।", descEn: "Creating and printing clean resumes/CVs.", docs: ["नाम, संपर्क, शिक्षा, अनुभव व फ़ोटो / Name, Contact, Education, Experience & Photo"] },
+      { id: 70, hi: "शपथ पत्र ड्राफ्टिंग व प्रिंट", en: "Affidavit Drafting & Print", descHi: "आवश्यकतानुसार शपथ पत्र का प्रारूप तैयार कर प्रिंट किया जाता है।", descEn: "Drafting and printing affidavit formats.", docs: ["शपथकर्ता का पहचान/पता विवरण व विषय विवरण / Deponent ID/Address & Subject Details"] },
+      { id: 71, hi: "किरायानामा ड्राफ्टिंग व प्रिंट", en: "Rent Agreement Drafting & Print", descHi: "किरायानामा (Rent Agreement) का ड्राफ्ट तैयार कर प्रिंट किया जाता है।", descEn: "Drafting and printing rent agreement formats.", docs: ["मकान मालिक व किरायेदार का पहचान/पता व संपत्ति विवरण / Owner & Tenant ID/Address & Property Info"] },
+      { id: 72, hi: "सामान्य शपथ पत्र / घोषणा पत्र", en: "General Declaration / Affidavit Print", descHi: "विभिन्न आवेदनों के लिए सामान्य घोषणा या शपथ पत्र तैयार किया जाता है।", descEn: "Preparing general declaration or affidavit formats.", docs: ["आवेदक का विवरण व घोषणा का विषय / Applicant Details & Declaration Matter"] },
+      { id: 73, hi: "नाम परिवर्तन प्रक्रिया मार्गदर्शन", en: "Name Change Process Guidance", descHi: "नाम परिवर्तन की प्रक्रिया व आवश्यक कागज़ात का मार्गदर्शन दिया जाता है।", descEn: "Guidance on name change procedure and documents.", docs: ["वर्तमान पहचान पत्र, पुराना/नया नाम विवरण व प्रमाण / Current ID, Old/New Name & Proof"] },
+      { id: 74, hi: "ई-स्टाम्प सत्यापन व प्रिंट", en: "e-Stamp Verification & Print", descHi: "ई-स्टाम्प विवरण जाँचने व प्रिंट निकालने में सहायता दी जाती है।", descEn: "Verifying and printing e-Stamp details.", docs: ["ई-स्टाम्प संदर्भ/प्रमाण विवरण / e-Stamp Reference/Certificate Details"] },
+      { id: 75, hi: "वाहन चालान स्थिति जाँच", en: "Traffic Challan Status Check", descHi: "वाहन नंबर से पेंडिंग चालान की स्थिति जाँचने में मदद की जाती है।", descEn: "Checking pending traffic challan status by vehicle number.", docs: ["वाहन पंजीकरण नंबर व चेसिस/इंजन अंतिम अंक / Vehicle No. & Chassis/Engine Last Digits"] },
+      { id: 76, hi: "वाहन RC / DL पोर्टल मार्गदर्शन", en: "RC & DL Portal Guidance", descHi: "वाहन RC व ड्राइविंग लाइसेंस पोर्टल से जुड़ी जानकारी दी जाती है।", descEn: "Portal guidance for Vehicle RC and Driving Licence.", docs: ["वाहन/DL विवरण व सक्रिय मोबाइल नंबर / Vehicle/DL Details & Active Mobile"] },
+      { id: 77, hi: "परिवहन / सारथी स्लॉट मार्गदर्शन", en: "Transport Slot Guidance", descHi: "परिवहन सेवाओं के अपॉइंटमेंट/स्लॉट से जुड़ी जानकारी दी जाती है।", descEn: "Guidance on transport appointment/slot procedures.", docs: ["आवेदन/लाइसेंस विवरण व सक्रिय मोबाइल नंबर / Application/Licence Info & Active Mobile"] },
+      { id: 78, hi: "PUC / वाहन बीमा जानकारी", en: "Vehicle Insurance & PUC Info", descHi: "वाहन बीमा व प्रदूषण (PUC) से जुड़ी सामान्य जानकारी दी जाती है।", descEn: "General information on vehicle insurance and PUC.", docs: ["वाहन RC व पिछली पॉलिसी/PUC विवरण / Vehicle RC & Previous Policy/PUC Info"] },
+      { id: 79, hi: "मोटर वाहन बीमा नवीनीकरण सहायता", en: "Motor Insurance Renewal Help", descHi: "वाहन बीमा नवीनीकरण से जुड़ी सहायता प्रदान की जाती है।", descEn: "Assistance with motor vehicle insurance renewal.", docs: ["वाहन RC, पिछली बीमा पॉलिसी व पहचान विवरण / Vehicle RC, Previous Policy & ID Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 80, hi: "स्वास्थ्य बीमा पॉलिसी सहायता", en: "Health Insurance Policy Help", descHi: "स्वास्थ्य बीमा पॉलिसी से जुड़ी सामान्य सहायता दी जाती है।", descEn: "General help with health insurance policy details.", docs: ["पहचान प्रमाण, परिवार विवरण व सक्रिय मोबाइल / ID Proof, Family Info & Active Mobile"] },
+      { id: 81, hi: "जीवन बीमा प्रीमियम भुगतान सहायता", en: "Life Insurance Premium Help", descHi: "जीवन बीमा प्रीमियम भुगतान व रसीद में सहायता दी जाती है।", descEn: "Help with life insurance premium payment and receipt.", docs: ["पॉलिसी नंबर व धारक का नाम / Policy Number & Policyholder Name", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 82, hi: "LPG गैस बुकिंग सहायता", en: "LPG Gas Booking Assistance", descHi: "घरेलू LPG गैस सिलेंडर बुकिंग में सहायता दी जाती है।", descEn: "Assistance with LPG gas cylinder booking.", docs: ["कंज्यूमर/LPG आईडी या पंजीकृत मोबाइल नंबर / Consumer/LPG ID or Registered Mobile"] },
+      { id: 83, hi: "LPG सब्सिडी / KYC मार्गदर्शन", en: "LPG Subsidy & KYC Guidance", descHi: "LPG सब्सिडी व KYC से जुड़ी जानकारी दी जाती है।", descEn: "Guidance on LPG subsidy and KYC steps.", docs: ["LPG विवरण, पहचान प्रमाण व बैंक विवरण / LPG Info, ID Proof & Bank Details", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 84, hi: "ब्रॉडबैंड / लैंडलाइन बिल भुगतान", en: "Broadband & Landline Bill Pay", descHi: "ब्रॉडबैंड या लैंडलाइन बिल का ऑनलाइन भुगतान किया जाता है।", descEn: "Online bill payment for broadband and landline.", docs: ["अकाउंट/कंज्यूमर नंबर व ऑपरेटर विवरण / Account/Consumer No. & Operator Details"] },
+      { id: 85, hi: "पोस्टपेड मोबाइल बिल भुगतान", en: "Postpaid Bill Payment", descHi: "पोस्टपेड मोबाइल बिल जमा करने व रसीद निकालने में मदद की जाती है।", descEn: "Postpaid mobile bill payment and receipt printout.", docs: ["पोस्टपेड मोबाइल नंबर व ऑपरेटर / Postpaid Mobile Number & Operator"] },
+      { id: 86, hi: "केबल / DTH रिचार्ज व बिल", en: "DTH & Cable Recharge", descHi: "DTH या केबल कनेक्शन का रिचार्ज/बिल भुगतान किया जाता है।", descEn: "DTH or cable recharge and bill payment.", docs: ["Subscriber/VC/Consumer ID व ऑपरेटर / Subscriber/VC/Consumer ID & Operator"] },
+      { id: 87, hi: "यूटिलिटी बिल भुगतान रसीद प्रिंट", en: "Utility Bill Receipt Print", descHi: "भुगतान किए गए बिल की रसीद डाउनलोड व प्रिंट की जाती है।", descEn: "Downloading and printing utility bill receipts.", docs: ["कंज्यूमर/बिल नंबर या भुगतान संदर्भ / Consumer/Bill No. or Payment Reference"] },
+      { id: 88, hi: "PAN–Aadhaar लिंक स्थिति जाँच", en: "PAN–Aadhaar Link Status Check", descHi: "PAN और Aadhaar लिंक होने की स्थिति जाँचने में मदद की जाती है।", descEn: "Checking PAN and Aadhaar linking status.", docs: ["PAN नंबर व संबंधित विवरण / PAN Number & Relevant Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 89, hi: "नया पैन / रिप्रिंट स्टेटस जाँच", en: "PAN Application Status Check", descHi: "नए पैन या रिप्रिंट आवेदन की स्थिति ऑनलाइन देखी जाती है।", descEn: "Checking online status of new PAN or reprint request.", docs: ["एकनॉलेजमेंट/कूपन नंबर / Acknowledgment / Coupon Number"] },
+      { id: 90, hi: "इनकम टैक्स पोर्टल मार्गदर्शन", en: "Income Tax Portal Guidance", descHi: "आयकर ई-फ़ाइलिंग पोर्टल के सामान्य चरणों का मार्गदर्शन दिया जाता है।", descEn: "General guidance on Income Tax e-filing portal steps.", docs: ["PAN विवरण व पंजीकृत मोबाइल/ईमेल / PAN Details & Registered Mobile/Email"] },
+      { id: 91, hi: "Form 26AS / AIS डाउनलोड सहायता", en: "Form 26AS & AIS Download Help", descHi: "कर विवरण से जुड़े फॉर्म/स्टेटमेंट देखने में सहायता दी जाती है।", descEn: "Assistance with viewing tax information statements.", docs: ["PAN विवरण व पोर्टल लॉगिन/OTP पहुँच / PAN Details & Portal Access"] },
+      { id: 92, hi: "TAN / TDS सामान्य जानकारी", en: "TAN & TDS General Guidance", descHi: "TAN व TDS से जुड़ी सामान्य जानकारी दी जाती है।", descEn: "General guidance on TAN and TDS.", docs: ["संबंधित विवरण व पहचान प्रमाण / Relevant Details & ID Proof"] },
+      { id: 93, hi: "उद्यम सर्टिफिकेट डाउनलोड / प्रिंट", en: "Udyam Certificate Print", descHi: "पंजीकृत उद्यम सर्टिफिकेट निकालने व प्रिंट करने में मदद की जाती है।", descEn: "Fetching and printing registered Udyam certificate.", docs: ["उद्यम पंजीकरण नंबर व पंजीकृत मोबाइल/ईमेल / Udyam Registration No. & Registered Contact"] },
+      { id: 94, hi: "उद्यम विवरण अपडेट सहायता", en: "Udyam Details Update Help", descHi: "उद्यम पंजीकरण में विवरण अपडेट करने में सहायता दी जाती है।", descEn: "Help with updating Udyam registration details.", docs: ["उद्यम नंबर, अपडेट योग्य विवरण व पंजीकृत मोबाइल / Udyam No., Updated Info & Registered Mobile"] },
+      { id: 95, hi: "FSSAI पंजीकरण मार्गदर्शन", en: "FSSAI Registration Guidance", descHi: "खाद्य लाइसेंस/पंजीकरण के चरणों व दस्तावेज़ों की जानकारी दी जाती है।", descEn: "Guidance on FSSAI registration steps and docs.", docs: ["पहचान प्रमाण, फ़ोटो व व्यापार/खाद्य विवरण / ID Proof, Photo & Food Business Info"] },
+      { id: 96, hi: "FSSAI सर्टिफिकेट डाउनलोड / प्रिंट", en: "FSSAI Certificate Print", descHi: "FSSAI लाइसेंस/पंजीकरण सर्टिफिकेट निकालने व प्रिंट करने में मदद की जाती है।", descEn: "Downloading and printing FSSAI certificate.", docs: ["FSSAI संदर्भ/लाइसेंस नंबर व पंजीकृत संपर्क / FSSAI Reference/Licence No. & Registered Contact"] },
+      { id: 97, hi: "ISO / ट्रेडमार्क सामान्य जानकारी", en: "ISO & Trademark General Info", descHi: "ISO या ट्रेडमार्क से जुड़ी सामान्य जानकारी दी जाती है।", descEn: "General information on ISO and trademark concepts.", docs: ["व्यापार/आवेदक का सामान्य विवरण / Business/Applicant General Info"] },
+      { id: 98, hi: "बैंक खाता खोलने का मार्गदर्शन", en: "Bank Account Opening Guidance", descHi: "बैंक खाता खुलवाने के सामान्य नियमों व दस्तावेज़ों का मार्गदर्शन दिया जाता है।", descEn: "Guidance on bank account opening rules and docs.", docs: ["पहचान व पते का प्रमाण व पासपोर्ट फ़ोटो / ID & Address Proof & Passport Photo", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 99, hi: "बैंक बैलेंस व मिनी स्टेटमेंट", en: "Bank Balance & Mini Statement", descHi: "खाते का बैलेंस या मिनी स्टेटमेंट जाँचने में सहायता दी जाती है।", descEn: "Assistance with checking bank balance or mini statement.", docs: ["बैंक खाता/ग्राहक विवरण व पहचान प्रमाण / Bank Account/Customer Info & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 100, hi: "आधार सीडिंग (NPCI) स्थिति जाँच", en: "Aadhaar Seeding / NPCI Check", descHi: "बैंक खाते में आधार सीडिंग/NPCI स्थिति जाँचने में मदद की जाती है।", descEn: "Checking Aadhaar seeding / NPCI mapper status.", docs: ["बैंक विवरण व पहचान प्रमाण / Bank Details & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 101, hi: "DBT भुगतान स्थिति जाँच", en: "DBT Payment Status Check", descHi: "योजनाओं के DBT भुगतान की स्थिति जाँचने में सहायता दी जाती है।", descEn: "Checking Direct Benefit Transfer (DBT) payment status.", docs: ["लाभार्थी/योजना विवरण व पहचान प्रमाण / Beneficiary/Scheme Info & ID Proof", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 102, hi: "NPS सामान्य जानकारी", en: "National Pension System Info", descHi: "राष्ट्रीय पेंशन प्रणाली (NPS) की सामान्य जानकारी दी जाती है।", descEn: "General information on National Pension System.", docs: ["पहचान प्रमाण व आयु विवरण / ID Proof & Age Details", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 103, hi: "PPF सामान्य जानकारी", en: "PPF General Guidance", descHi: "पब्लिक प्रोविडेंट फंड (PPF) की सामान्य जानकारी दी जाती है।", descEn: "General guidance on Public Provident Fund.", docs: ["पहचान व पते का प्रमाण व फ़ोटो / ID & Address Proof & Photo"] },
+      { id: 104, hi: "डाकघर बचत योजना जानकारी", en: "Post Office Scheme Info", descHi: "डाकघर की बचत योजनाओं की सामान्य जानकारी दी जाती है।", descEn: "General information on post office savings schemes.", docs: ["पहचान व पते का प्रमाण व फ़ोटो / ID & Address Proof & Photo"] },
+      { id: 105, hi: "स्पीड पोस्ट / रजिस्ट्री ट्रैकिंग", en: "Speed Post Tracking Help", descHi: "स्पीड पोस्ट या रजिस्ट्री की ट्रैकिंग स्थिति देखने में मदद की जाती है।", descEn: "Tracking status help for speed post or registered mail.", docs: ["आर्टिकल / ट्रैकिंग नंबर / Article / Tracking Number"] },
+      { id: 106, hi: "पासपोर्ट आवेदन स्थिति जाँच", en: "Passport Status Check", descHi: "पासपोर्ट आवेदन की वर्तमान स्थिति ऑनलाइन जाँचने में मदद की जाती है।", descEn: "Checking passport application status online.", docs: ["फ़ाइल नंबर व जन्मतिथि विवरण / File Number & Date of Birth"] },
+      { id: 107, hi: "PSK अपॉइंटमेंट री-शेड्यूल मार्गदर्शन", en: "PSK Reschedule Guidance", descHi: "पासपोर्ट सेवा केंद्र अपॉइंटमेंट के नियमों की जानकारी दी जाती है।", descEn: "Guidance on PSK appointment rescheduling rules.", docs: ["आवेदन/अपॉइंटमेंट संदर्भ विवरण / Application/Appointment Reference"] },
+      { id: 108, hi: "IRCTC टिकट कैंसिलेशन / रिफ़ंड जानकारी", en: "IRCTC Cancel & Refund Info", descHi: "रेल टिकट कैंसिलेशन व रिफ़ंड नियमों की जानकारी दी जाती है।", descEn: "Information on train ticket cancellation and refund rules.", docs: ["PNR नंबर व बुकिंग विवरण / PNR Number & Booking Details"] },
+      { id: 109, hi: "रेलवे TDR स्थिति जानकारी", en: "Railway TDR Status Info", descHi: "रेलवे TDR से जुड़ी सामान्य जानकारी दी जाती है।", descEn: "General information on railway TDR status.", docs: ["PNR / TDR विवरण / PNR / TDR Details"] },
+      { id: 110, hi: "बस सीट उपलब्धता व बुकिंग", en: "Bus Seat Booking & Print", descHi: "बस सीट जाँचने, बुकिंग करने व टिकट प्रिंट निकालने में सहायता दी जाती है।", descEn: "Bus seat check, booking, and ticket printout.", docs: ["यात्री का नाम, यात्रा मार्ग व तारीख / Passenger Name, Route & Travel Date", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      { id: 111, hi: "फ़्लाइट वेब चेक-इन जानकारी", en: "Flight Check-in Info", descHi: "फ़्लाइट चेक-इन व यात्रा विवरण से जुड़ी जानकारी दी जाती है।", descEn: "Information on flight check-in and travel itinerary.", docs: ["PNR / बुकिंग संदर्भ व यात्री का नाम / PNR / Booking Reference & Passenger Name"] },
+      { id: 112, hi: "यात्रा कार्यक्रम प्रिंट सेवा", en: "Travel Itinerary Print", descHi: "यात्रा टिकट व कार्यक्रम का प्रिंट निकालने में मदद की जाती है।", descEn: "Printing travel tickets and itinerary.", docs: ["टिकट/बुकिंग फ़ाइल या संदर्भ नंबर / Ticket/Booking File or Reference"] },
+      { id: 113, hi: "परीक्षा एडमिट कार्ड डाउनलोड व प्रिंट", en: "Exam Admit Card Print", descHi: "परीक्षा का एडमिट कार्ड डाउनलोड कर प्रिंट किया जाता है।", descEn: "Downloading and printing exam admit card.", docs: ["एप्लिकेशन/रजिस्ट्रेशन नंबर व जन्मतिथि या पासवर्ड / Application/Registration No. & DOB/Password"] },
+      { id: 114, hi: "परीक्षा परिणाम / स्कोरकार्ड प्रिंट", en: "Exam Result & Scorecard Print", descHi: "परीक्षा परिणाम या स्कोरकार्ड निकालकर प्रिंट किया जाता है।", descEn: "Fetching and printing exam result or scorecard.", docs: ["रोल नंबर / रजिस्ट्रेशन नंबर व जन्म विवरण / Roll No./Registration No. & Birth Details"] },
+      { id: 115, hi: "आंसर की / ऑब्जेक्शन सहायता", en: "Answer Key & Objection Help", descHi: "परीक्षा आंसर की देखने या संबंधित प्रक्रिया में सहायता दी जाती है।", descEn: "Help with viewing answer keys or related steps.", docs: ["रोल नंबर/लॉगिन विवरण व प्रश्न/संदर्भ जानकारी / Roll No./Login Details & Reference Info"] },
+      { id: 116, hi: "काउंसलिंग चॉइस फ़िलिंग सहायता", en: "Counselling Choice Filling Help", descHi: "प्रवेश काउंसलिंग के दौरान चॉइस भरने व लॉक करने में सहायता दी जाती है।", descEn: "Assistance with choice filling during admission counselling.", docs: ["काउंसलिंग आईडी/रोल नंबर, पासवर्ड/OTP व प्राथमिकता सूची / Counselling ID/Roll No., Password/OTP & Preference List"] },
+      { id: 117, hi: "दस्तावेज़ सत्यापन स्लॉट / प्रिंट", en: "Document Verification Print", descHi: "दस्तावेज़ सत्यापन से जुड़ी स्लिप/प्रिंट निकालने में मदद की जाती है।", descEn: "Printing document verification slip/details.", docs: ["आवेदन/रोल नंबर व लॉगिन विवरण / Application/Roll No. & Login Details"] },
+      { id: 118, hi: "मेरिट / अलॉटमेंट लेटर प्रिंट", en: "Allotment Letter Print", descHi: "सीट अलॉटमेंट या मेरिट लेटर डाउनलोड कर प्रिंट किया जाता है।", descEn: "Downloading and printing allotment/merit letter.", docs: ["आवेदन/काउंसलिंग आईडी व जन्मतिथि/पासवर्ड / Application/Counselling ID & DOB/Password"] },
+      { id: 119, hi: "ईमेल आईडी बनाना व रिकवरी सहायता", en: "Email Creation & Recovery Help", descHi: "नया ईमेल खाता बनाने या पासवर्ड/रिकवरी में सहायता दी जाती है।", descEn: "Help with creating an email ID or account recovery.", docs: ["सक्रिय मोबाइल नंबर व वैकल्पिक संपर्क विवरण / Active Mobile Number & Recovery Details"] },
+      { id: 120, hi: "कियोस्क लोकेशन व समय मार्गदर्शन", en: "Kiosk Location & Timing Info", descHi: "केंद्र के पते, समय व अपॉइंटमेंट की स्पष्ट जानकारी दी जाती है।", descEn: "Clear information on center location, timings, and appointments.", docs: ["कोई विशेष दस्तावेज़ आवश्यक नहीं / No special document required"] },
+      { id: 121, hi: "अपॉइंटमेंट स्लॉट बुकिंग सहायता", en: "Appointment Slot Booking Help", descHi: "सेवा के लिए समय/अपॉइंटमेंट बुक करने में सहायता दी जाती है।", descEn: "Assistance with booking a service appointment slot.", docs: ["आपका नाम, मोबाइल नंबर व आवश्यक सेवा का नाम / Your Name, Mobile Number & Service Name"] },
+      { id: 122, hi: "दस्तावेज़ चेकलिस्ट मार्गदर्शन", en: "Document Checklist Guidance", descHi: "किसी भी सेवा से पहले कौन-से कागज़ साथ लाने हैं, इसकी सूची बताई जाती है।", descEn: "Checklist guidance on which documents to carry for a service.", docs: ["संबंधित योजना या सेवा का नाम / Name of Relevant Scheme or Service"] },
+      { id: 123, hi: "सामान्य डिजिटल परामर्श व सहायता", en: "General Digital Consultation", descHi: "ऑनलाइन फॉर्म, प्रमाण पत्र व डिजिटल सेवाओं से जुड़े सामान्य सवालों का मार्गदर्शन दिया जाता है।", descEn: "General guidance on online forms, certificates, and digital services.", docs: ["संबंधित विवरण व सक्रिय मोबाइल नंबर / Relevant Details & Active Mobile Number"] },
+      { id: 124, hi: "भवन/निर्माण अनुमति सामान्य जानकारी", en: "Building Permit General Info", descHi: "भवन/निर्माण से जुड़ी सामान्य प्रक्रिया व नियमों की जानकारी दी जाती है।", descEn: "General information on building permit steps and rules.", docs: ["भूखंड/संपत्ति विवरण व पहचान प्रमाण / Plot/Property Details & ID Proof"] },
+      { id: 125, hi: "जल/सीवर कनेक्शन आवेदन स्थिति", en: "Water/Sewer Connection Status", descHi: "जल या सीवर कनेक्शन आवेदन की स्थिति जाँचने में मदद की जाती है।", descEn: "Checking status of water or sewer connection request.", docs: ["आवेदन/कंज्यूमर नंबर व सक्रिय मोबाइल / Application/Consumer No. & Active Mobile"] },
+      { id: 126, hi: "संपत्ति कर (House/UD) रसीद प्रिंट", en: "Property Tax Receipt Print", descHi: "संपत्ति कर भुगतान की रसीद निकालने व प्रिंट करने में मदद की जाती है।", descEn: "Fetching and printing property tax payment receipt.", docs: ["संपत्ति/यूनिट आईडी या भुगतान विवरण / Property/Unit ID or Payment Details"] },
+      { id: 127, hi: "जन शिकायत निवारण पत्र लेखन", en: "Grievance Letter Drafting", descHi: "विभागीय शिकायत या आवेदन पत्र तैयार करने में सहायता दी जाती है।", descEn: "Drafting formal grievance or application letters.", docs: ["समस्या का विवरण, स्थान/संदर्भ व संपर्क नंबर / Issue Details, Location/Ref & Contact No."] },
+      { id: 128, hi: "मृत्यु/जन्म सुधार प्रक्रिया मार्गदर्शन", en: "Birth/Death Correction Guidance", descHi: "जन्म/मृत्यु प्रमाण पत्र में सुधार की प्रक्रिया व दस्तावेज़ों का मार्गदर्शन दिया जाता है।", descEn: "Guidance on birth/death record correction process and docs.", docs: ["पुराना प्रमाण पत्र/विवरण, सुधार प्रमाण व पहचान / Old Record/Info, Correction Proof & ID"] },
+      { id: 129, hi: "विवाह पंजीकरण स्थिति जाँच", en: "Marriage Registration Status Check", descHi: "विवाह पंजीकरण आवेदन की स्थिति जाँचने में मदद की जाती है।", descEn: "Checking status of marriage registration application.", docs: ["आवेदन/संदर्भ नंबर व आवेदक विवरण / Application/Ref No. & Applicant Info"] },
+      { id: 130, hi: "सामाजिक पेंशन स्टेटस / PPO जाँच", en: "Pension Status & PPO Check", descHi: "पेंशन आवेदन या भुगतान/PPO स्थिति जाँचने में सहायता दी जाती है।", descEn: "Checking pension application, payment, or PPO status.", docs: ["PPO/आवेदन नंबर या जन आधार / PPO/Application No. or Jan Aadhaar"] },
+      { id: 131, hi: "छात्रवृत्ति आवेदन स्टेटस जाँच", en: "Scholarship Status Check", descHi: "छात्रवृत्ति फॉर्म की स्वीकृति व भुगतान स्थिति जाँचने में मदद की जाती है।", descEn: "Checking scholarship approval and disbursement status.", docs: ["आवेदन/जन आधार नंबर व शैक्षणिक विवरण / Application/Jan Aadhaar No. & Academic Info"] },
+      { id: 132, hi: "आयुष्मान / स्वास्थ्य कार्ड स्टेटस जाँच", en: "Health Card Status Check", descHi: "स्वास्थ्य योजना कार्ड व लाभार्थी विवरण जाँचने में सहायता दी जाती है।", descEn: "Checking health scheme card and beneficiary details.", docs: ["जन आधार कार्ड व पहचान विवरण / Jan Aadhaar Card & ID Details"] },
+      { id: 133, hi: "किसान सम्मान निधि किस्त/स्टेटस जाँच", en: "PM-KISAN Installment Status Check", descHi: "किसान सम्मान निधि की किस्त व e-KYC स्थिति जाँचने में मदद की जाती है।", descEn: "Checking PM-KISAN installment and e-KYC status.", docs: ["किसान/पंजीकरण विवरण व सक्रिय मोबाइल / Farmer/Registration Info & Active Mobile"] },
+      { id: 134, hi: "खाद्य सुरक्षा (NFSA) स्थिति जाँच", en: "NFSA Status Check", descHi: "खाद्य सुरक्षा आवेदन की स्थिति जाँचने में सहायता दी जाती है।", descEn: "Checking NFSA food security application status.", docs: ["राशन/जन आधार नंबर व आवेदन विवरण / Ration/Jan Aadhaar No. & Application Info"] },
+      { id: 135, hi: "राशन कार्ड स्थिति व सदस्य विवरण", en: "Ration Card Status & Member Info", descHi: "राशन कार्ड आवेदन व सदस्य विवरण देखने में मदद की जाती है।", descEn: "Viewing ration card application status and member details.", docs: ["राशन/जन आधार नंबर व परिवार विवरण / Ration/Jan Aadhaar No. & Family Info"] },
+      { id: 136, hi: "जन आधार कार्ड डाउनलोड व प्रिंट", en: "Jan Aadhaar Card Download & Print", descHi: "जन आधार कार्ड या रसीद निकालकर प्रिंट करने में सहायता दी जाती है।", descEn: "Fetching and printing Jan Aadhaar card or receipt.", docs: ["जन आधार नंबर या नामांकन रसीद / Jan Aadhaar No. or Enrolment Receipt"] },
+      { id: 137, hi: "मूल/जाति/आय प्रमाण पत्र प्रिंट", en: "Certificate Download & Print", descHi: "जारी प्रमाण पत्र की प्रति डाउनलोड व प्रिंट करने में मदद की जाती है।", descEn: "Downloading and printing issued certificate copy.", docs: ["आवेदन/प्रमाण पत्र नंबर व आवेदक विवरण / Application/Certificate No. & Applicant Info"] },
+      { id: 138, hi: "वोटर कार्ड (EPIC) स्टेटस व प्रिंट", en: "Voter ID Status & Print", descHi: "वोटर कार्ड आवेदन की स्थिति व डिजिटल प्रति निकालने में सहायता दी जाती है।", descEn: "Checking Voter ID application status and digital print.", docs: ["EPIC/रेफरेंस नंबर व सक्रिय मोबाइल / EPIC/Reference No. & Active Mobile"] },
+      { id: 139, hi: "बिजली बिल डुप्लीकेट कॉपी प्रिंट", en: "Duplicate Electricity Bill Print", descHi: "बिजली बिल की कॉपी निकालकर प्रिंट करने में मदद की जाती है।", descEn: "Fetching and printing electricity bill copy.", docs: ["K-Number या पुराना बिजली बिल / K-Number or Old Electricity Bill"] },
+      { id: 140, hi: "पानी बिल डुप्लीकेट कॉपी प्रिंट", en: "Duplicate Water Bill Print", descHi: "पानी बिल की कॉपी निकालकर प्रिंट करने में मदद की जाती है।", descEn: "Fetching and printing water bill copy.", docs: ["कंज्यूमर नंबर या पुराना पानी बिल / Consumer No. or Old Water Bill"] },
+      { id: 141, hi: "स्कूल/कॉलेज मार्कशीट प्रिंट सहायता", en: "Marksheet Download & Print Help", descHi: "उपलब्ध ऑनलाइन मार्कशीट निकालने व प्रिंट करने में सहायता दी जाती है।", descEn: "Fetching and printing available online marksheets.", docs: ["रोल नंबर/एनरोलमेंट नंबर व परीक्षा विवरण / Roll No./Enrollment No. & Exam Info"] },
+      { id: 142, hi: "प्रवेश/परीक्षा शुल्क भुगतान रसीद", en: "Exam/Admission Fee Receipt Print", descHi: "परीक्षा या प्रवेश शुल्क भुगतान की रसीद प्रिंट करने में मदद की जाती है।", descEn: "Printing exam or admission fee payment receipt.", docs: ["आवेदन/रजिस्ट्रेशन नंबर व भुगतान विवरण / Application/Registration No. & Payment Info"] },
+      { id: 143, hi: "प्रोफ़ाइल फ़ोटो व हस्ताक्षर स्कैनिंग", en: "Photo & Signature Scanning", descHi: "आवेदन फॉर्म के लिए फ़ोटो व हस्ताक्षर की साफ़ स्कैनिंग की जाती है।", descEn: "Clean scanning of photo and signature for forms.", docs: ["मूल पासपोर्ट फ़ोटो व हस्ताक्षरित कागज़ / Original Passport Photo & Signed Paper"] },
+      { id: 144, hi: "PDF मर्ज, स्प्लिट व कंप्रेस सेवा", en: "PDF Merge, Split & Compress", descHi: "दस्तावेज़ों की PDF फ़ाइलों को जोड़ने, काटने या साइज कम करने में मदद की जाती है।", descEn: "Merging, splitting, or compressing PDF files.", docs: ["संबंधित PDF/इमेज फ़ाइलें / Relevant PDF/Image Files"] },
+      { id: 145, hi: "दस्तावेज़ फ़ोटोकॉपी व डुप्लेक्स प्रिंट", en: "Document Photocopy & Duplex Print", descHi: "कागज़ात की फ़ोटोकॉपी व दोनों तरफ़ (Duplex) प्रिंटिंग की जाती है।", descEn: "Document photocopying and double-sided printing.", docs: ["प्रिंट/कॉपी योग्य मूल कागज़ या फ़ाइल / Original Paper or File to Copy/Print"] },
+      { id: 146, hi: "PVC कार्ड प्रिंटिंग सेवा", en: "PVC Card Printing Service", descHi: "मान्य कार्ड/प्रमाण की PVC कार्ड प्रिंटिंग की सुविधा दी जाती है।", descEn: "PVC card printing for eligible cards/documents.", docs: ["स्पष्ट डिजिटल कॉपी/फ़ाइल व पहचान विवरण / Clear Digital Copy/File & ID Details"] },
+      { id: 147, hi: "दस्तावेज़ लेमिनेशन सेवा", en: "Document Lamination Service", descHi: "महत्वपूर्ण कागज़ात व प्रमाण पत्रों की लेमिनेशन की जाती है।", descEn: "Lamination for important papers and certificates.", docs: ["लेमिनेशन योग्य मूल कागज़ या प्रिंट / Original Document or Printout"] },
+      { id: 148, hi: "फ़ाइल कवर व दस्तावेज़ व्यवस्था", en: "Document File Organization", descHi: "आवेदन के लिए ज़रूरी कागज़ात को क्रम से व्यवस्थित करने में मदद की जाती है।", descEn: "Organizing documents cleanly for application submission.", docs: ["आवेदन से जुड़े सभी दस्तावेज़ / All Documents Related to Application"] },
+      { id: 149, hi: "आवेदन फॉर्म विवरण मिलान सहायता", en: "Application Form Details Check", descHi: "फॉर्म भरने से पहले नाम, जन्मतिथि व पते का मिलान करने में मदद की जाती है।", descEn: "Cross-checking name, DOB, and address before form submission.", docs: ["सभी मूल पहचान व शैक्षणिक दस्तावेज़ / All Original ID & Academic Documents"] },
+      { id: 150, hi: "आवेदन के बाद मार्गदर्शन व सहायता", en: "Post-Application Guidance", descHi: "आवेदन जमा होने के बाद आगे की प्रक्रिया व स्थिति के बारे में मार्गदर्शन दिया जाता है।", descEn: "Guidance on next steps and tracking after application.", docs: ["आवेदन रसीद/टोकन व सक्रिय मोबाइल नंबर / Application Receipt/Token & Active Mobile"] }
+    ];
+
+    const popupDetailsMap = {
+      1: { icon: "🪪", title: "1. आधार सेवाएँ व मार्गदर्शन", en: "Aadhaar Guidance & Status", descHi: "आधार नियमों, अपडेट प्रक्रिया, एनरोलमेंट/अपडेट स्टेटस जाँचने और सही केंद्र/पोर्टल मार्गदर्शन की जानकारी दी जाती है।", descEn: "Guidance on Aadhaar rules, document update process, status tracking, and official portal/center direction.", docs: ["पहचान व पते का मान्य प्रमाण / Valid Proof of Identity & Address", "पुरानी रसीद या विवरण / Old Receipt or Details (if available)", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      2: { icon: "📋", title: "2. नया पैन कार्ड आवेदन", en: "New PAN Card Application", descHi: "नए पैन कार्ड के लिए ऑनलाइन आवेदन फॉर्म भरने व दस्तावेज़ अपलोड करने में सहायता दी जाती है।", descEn: "Assistance with online New PAN application and document upload.", docs: ["पहचान, जन्मतिथि व पते का प्रमाण / Valid POI, DOB & POA", "2 पासपोर्ट साइज फ़ोटो / 2 Passport-Size Photos", "सक्रिय मोबाइल व ईमेल / Active Mobile & Email"] },
+      3: { icon: "✏️", title: "3. पैन कार्ड सुधार व रिप्रिंट", en: "PAN Correction & Reprint", descHi: "पैन कार्ड में सुधार (नाम, जन्मतिथि, फ़ोटो आदि) या रिप्रिंट आवेदन में मदद की जाती है।", descEn: "Help with PAN corrections or reprint application.", docs: ["मौजूदा पैन नंबर/कॉपी / Existing PAN Number/Copy", "सुधार का प्रमाण पत्र व फ़ोटो / Supporting Proof & Photo", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      4: { icon: "👨‍👩‍👧‍👦", title: "4. जन आधार नया पंजीकरण", en: "New Jan Aadhaar Registration", descHi: "नया जन आधार कार्ड व परिवार के सदस्यों का विवरण दर्ज करने में सहायता दी जाती है।", descEn: "New family Jan Aadhaar card and member registration.", docs: ["सदस्यों के पहचान, आयु व संबंध प्रमाण / Member ID, Age & Relation Proofs", "निवास प्रमाण व सक्रिय मोबाइल / Address Proof & Active Mobile"] },
+      5: { icon: "🔄", title: "5. जन आधार सदस्य व ई-केवाईसी", en: "Jan Aadhaar Update & e-KYC", descHi: "सदस्य जोड़ना/हटाना, बैंक/मोबाइल अपडेट व जन आधार e-KYC में सहायता दी जाती है।", descEn: "Member update, bank/mobile update, and Jan Aadhaar e-KYC.", docs: ["जन आधार नंबर / Jan Aadhaar Number", "संबंध/बैंक/सत्यापन दस्तावेज़ / Relation/Bank/Verification Docs", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      6: { icon: "🌾", title: "6. राशन कार्ड सेवाएँ", en: "Ration Card Services", descHi: "नया राशन कार्ड, सदस्य जोड़ना/हटाना व सुधार आवेदन में सहायता दी जाती है।", descEn: "New ration card, member update, and correction help.", docs: ["जन आधार कार्ड व परिवार विवरण / Jan Aadhaar & Family Details", "सदस्यों के पहचान प्रमाण व फ़ोटो / Member ID Proofs & Photos", "निवास प्रमाण / Address Proof"] },
+      7: { icon: "🥗", title: "7. खाद्य सुरक्षा (NFSA) सेवाएँ", en: "NFSA Food Security Application", descHi: "खाद्य सुरक्षा योजना आवेदन, पात्रता व स्टेटस जाँचने में मदद की जाती है।", descEn: "NFSA food security application, eligibility & status.", docs: ["जन आधार व राशन कार्ड विवरण / Jan Aadhaar & Ration Card Info", "पात्रता प्रमाण व सक्रिय मोबाइल / Eligibility Proof & Active Mobile"] },
+      8: { icon: "🏡", title: "8. मूल निवास प्रमाण पत्र", en: "Domicile / Bonafide Certificate", descHi: "राजस्थान मूल निवास प्रमाण पत्र का ऑनलाइन आवेदन तैयार करने में सहायता दी जाती है।", descEn: "Rajasthan domicile certificate online application help.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "निवास/अध्ययन/संपत्ति प्रमाण / Residence/Study/Property Proof", "फ़ोटो व सक्रिय मोबाइल / Photo & Active Mobile"] },
+      9: { icon: "📑", title: "9. जाति प्रमाण पत्र", en: "Caste Certificate (SC/ST/OBC/MBC/EWS)", descHi: "जाति प्रमाण पत्र आवेदन व स्टेटस जाँचने में सहायता दी जाती है।", descEn: "Caste certificate application and status check.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "श्रेणी/परिवार विवरण व प्रमाण / Category/Family Details & Proof", "फ़ोटो व सक्रिय मोबाइल / Photo & Active Mobile"] },
+      10: { icon: "💰", title: "10. आय प्रमाण पत्र", en: "Income Certificate", descHi: "पारिवारिक वार्षिक आय प्रमाण पत्र आवेदन में सहायता दी जाती है।", descEn: "Family annual income certificate application.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "आय स्रोत का विवरण/प्रमाण / Income Source Proof", "फ़ोटो व सक्रिय मोबाइल / Photo & Active Mobile"] },
+      11: { icon: "👶", title: "11. जन्म व मृत्यु प्रमाण पत्र", en: "Birth & Death Certificate", descHi: "जन्म या मृत्यु प्रमाण पत्र पंजीकरण व स्टेटस में सहायता दी जाती है।", descEn: "Birth or death certificate registration and status.", docs: ["अस्पताल/घटना प्रमाण व विवरण / Hospital/Event Proof & Details", "पहचान प्रमाण, पता व मोबाइल / ID Proof, Address & Active Mobile"] },
+      12: { icon: "💍", title: "12. विवाह पंजीकरण", en: "Marriage Certificate Registration", descHi: "विवाह प्रमाण पत्र के ऑनलाइन पंजीकरण में सहायता दी जाती है।", descEn: "Online marriage certificate registration assistance.", docs: ["वर-वधू के पहचान, आयु व पता प्रमाण / Bride & Groom ID, Age & Address Proofs", "विवाह प्रमाण, फ़ोटो व गवाह विवरण / Marriage Proof, Photos & Witness Info"] },
+      13: { icon: "👵", title: "13. सामाजिक सुरक्षा पेंशन", en: "Social Security Pension & Verification", descHi: "पेंशन आवेदन व वार्षिक भौतिक सत्यापन में मदद की जाती है।", descEn: "Pension application and annual physical verification.", docs: ["जन आधार व पेंशन विवरण / Jan Aadhaar & Pension Details", "पात्रता प्रमाण, बैंक व मोबाइल / Eligibility Proof, Bank & Active Mobile"] },
+      14: { icon: "🎓", title: "14. छात्रवृत्ति (Scholarship)", en: "Scholarship Form & Renewal", descHi: "छात्रवृत्ति नए फॉर्म या रिन्यूअल आवेदन में सहायता दी जाती है।", descEn: "New scholarship application and renewal support.", docs: ["जन आधार, मूल निवास व जाति/आय प्रमाण / Jan Aadhaar, Domicile & Certificates", "मार्कशीट, फ़ीस रसीद, फ़ोटो व बैंक / Marksheet, Fee Receipt, Photo & Bank"] },
+      15: { icon: "🏛️", title: "15. सरकारी योजनाएँ", en: "Government Schemes & Eligibility", descHi: "सरकारी योजनाओं की पात्रता व आवेदन में मार्गदर्शन दिया जाता है।", descEn: "Government schemes eligibility check and apply.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "योजना अनुसार दस्तावेज़ व मोबाइल / Scheme Docs & Active Mobile"] },
+      16: { icon: "🏥", title: "16. आयुष्मान / स्वास्थ्य योजना", en: "Ayushman Bharat / Health Scheme", descHi: "आयुष्मान व स्वास्थ्य योजना जानकारी व स्टेटस में मदद की जाती है।", descEn: "Health scheme information and status check.", docs: ["जन आधार व लाभार्थी विवरण / Jan Aadhaar & Beneficiary Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      17: { icon: "🌱", title: "17. किसान योजनाएँ (PM-KISAN)", en: "Farmer Schemes & e-KYC", descHi: "PM-KISAN स्टेटस, e-KYC व कृषि योजना सहायता दी जाती है।", descEn: "PM-KISAN status, e-KYC, and farmer scheme help.", docs: ["जन आधार व किसान विवरण / Jan Aadhaar & Farmer Details", "भूमि विवरण, बैंक व सक्रिय मोबाइल / Land Record, Bank & Active Mobile"] },
+      18: { icon: "⚡", title: "18. बिजली बिल व कनेक्शन", en: "Electricity Bill & Connection (JVVNL)", descHi: "बिजली बिल भुगतान, रसीद व नया कनेक्शन आवेदन में सहायता दी जाती है।", descEn: "Bill payment, receipt print, and connection help.", docs: ["बिजली बिल / K-Number / Bill Copy or K-Number", "कनेक्शन हेतु पहचान/पता/स्थल प्रमाण / ID, Address & Premises Proof (if new)"] },
+      19: { icon: "💧", title: "19. पानी बिल व कनेक्शन", en: "Water Bill & Connection (PHED)", descHi: "पानी बिल जमा करना, रसीद व जल कनेक्शन में मदद की जाती है।", descEn: "Water bill payment, receipt, and connection help.", docs: ["पानी बिल / कंज्यूमर नंबर / Water Bill or Consumer No.", "पहचान/पता प्रमाण व मोबाइल / ID/Address Proof & Active Mobile"] },
+      20: { icon: "📝", title: "20. भर्ती, परीक्षा व एडमिशन फॉर्म", en: "Recruitment, Exam & Admission Forms", descHi: "भर्ती, परीक्षा व एडमिशन फॉर्म भरने व दस्तावेज़ अपलोड में मदद की जाती है।", descEn: "Job, exam, and admission form filling and upload help.", docs: ["मार्कशीट, प्रमाण पत्र, फ़ोटो व हस्ताक्षर / Marksheets, Certificates, Photo & Signature", "पहचान/श्रेणी/मूल निवास, SSO व मोबाइल / ID/Category/Domicile, SSO & Mobile"] },
+      21: { icon: "🗳️", title: "21. मतदाता पहचान पत्र (Voter ID)", en: "Voter ID / EPIC Services", descHi: "नया वोटर कार्ड, सुधार, शिफ्टिंग व स्टेटस में सहायता दी जाती है।", descEn: "New Voter ID, correction, shifting, and status check.", docs: ["आयु, पहचान व पता प्रमाण / Age, ID & Address Proof", "फ़ोटो व सक्रिय मोबाइल नंबर / Photo & Active Mobile"] },
+      22: { icon: "🚆", title: "22. ट्रेन टिकट बुकिंग (IRCTC)", en: "Train Ticket Booking (IRCTC)", descHi: "रेलवे टिकट बुकिंग, PNR स्टेटस व प्रिंट की सुविधा दी जाती है।", descEn: "Train ticket booking, PNR check, and ticket print.", docs: ["यात्रियों के नाम, आयु व लिंग / Passengers Name, Age & Gender", "यात्रा तारीख, स्टेशन व मोबाइल / Date, Stations & Active Mobile"] },
+      23: { icon: "🚌", title: "23. बस व फ़्लाइट टिकट", en: "Bus & Flight Ticket Booking", descHi: "बस व फ़्लाइट टिकट बुकिंग व रसीद निकालने में मदद की जाती है।", descEn: "Bus and flight ticket booking and receipt.", docs: ["यात्री का पूरा नाम (ID अनुसार) / Passenger Full Name (as per ID)", "यात्रा तारीख, मार्ग व मोबाइल / Date, Route & Active Mobile"] },
+      24: { icon: "🛂", title: "24. पासपोर्ट व PSK अपॉइंटमेंट", en: "Passport Application & PSK Slot", descHi: "नया पासपोर्ट/रिन्यूअल फॉर्म व PSK अपॉइंटमेंट में मदद की जाती है।", descEn: "Passport application and PSK appointment help.", docs: ["पहचान, जन्मतिथि व पता प्रमाण / ID, DOB & Address Proofs", "पुराना पासपोर्ट (रिन्यूअल पर) / Old Passport (if renewal)", "सक्रिय मोबाइल व ईमेल / Active Mobile & Email"] },
+      25: { icon: "🧾", title: "25. ITR फाइलिंग व टैक्स सहायता", en: "ITR Filing & Tax Assistance", descHi: "आयकर रिटर्न (ITR) फाइलिंग व टैक्स मार्गदर्शन दिया जाता है।", descEn: "Income tax return filing and guidance.", docs: ["PAN, बैंक/ब्याज विवरण व आय/टैक्स दस्तावेज़ / PAN, Bank/Interest & Income/Tax Docs", "पैन से लिंक मोबाइल व ईमेल / PAN-Linked Mobile & Email"] },
+      26: { icon: "📊", title: "26. GST पंजीकरण व रिटर्न", en: "GST Registration & Return Help", descHi: "नया GST पंजीकरण व रिटर्न मार्गदर्शन दिया जाता है।", descEn: "New GST registration and return guidance.", docs: ["PAN, पहचान/पता व व्यापार स्थल प्रमाण / PAN, ID/Address & Premises Proof", "बैंक विवरण, मोबाइल व ईमेल / Bank Info, Mobile & Email"] },
+      27: { icon: "🏭", title: "27. उद्यम (MSME) पंजीकरण", en: "Udyam / MSME Registration", descHi: "Udyam / MSME सर्टिफिकेट पंजीकरण में सहायता दी जाती है।", descEn: "MSME / Udyam registration certificate help.", docs: ["उद्यमी का PAN, ID व सक्रिय मोबाइल / Proprietor PAN, ID & Active Mobile", "व्यापार विवरण व बैंक खाता / Business Info & Bank Account"] },
+      28: { icon: "🍽️", title: "28. फूड लाइसेंस (FSSAI)", en: "FSSAI Food Licence & Registration", descHi: "FSSAI फूड लाइसेंस आवेदन व रिन्यूअल में सहायता दी जाती है।", descEn: "FSSAI food licence application and renewal.", docs: ["पहचान प्रमाण, फ़ोटो व खाद्य व्यापार विवरण / ID Proof, Photo & Food Business Info", "स्थल विवरण, मोबाइल व ईमेल / Premises Info, Mobile & Email"] },
+      29: { icon: "📄", title: "29. ई-स्टाम्प, एग्रीमेंट व शपथ पत्र", en: "e-Stamp, Rent Agreement & Affidavit", descHi: "ई-स्टाम्प, रेंट एग्रीमेंट व शपथ पत्र में सहायता दी जाती है।", descEn: "e-Stamp, rent agreement, and affidavit assistance.", docs: ["संबंधित पक्षों के पहचान व पता प्रमाण / Parties ID & Address Proofs", "विवरण व सक्रिय मोबाइल नंबर / Details & Active Mobile"] },
+      30: { icon: "🏦", title: "30. बैंकिंग, AEPS व मनी ट्रांसफर", en: "Banking, AEPS & Money Transfer", descHi: "AEPS, बैंकिंग सहायता व मनी ट्रांसफर की सुविधा दी जाती है।", descEn: "AEPS banking assistance and money transfer.", docs: ["ग्राहक का वैध ID व बैंक विवरण / Customer ID & Bank Info", "प्राप्तकर्ता विवरण व सक्रिय मोबाइल / Recipient Details & Active Mobile"] },
+      31: { icon: "🛣️", title: "31. FASTag व रिचार्ज सेवाएँ", en: "FASTag, Mobile & DTH Recharge", descHi: "FASTag, मोबाइल व DTH रिचार्ज तुरंत किए जाते हैं।", descEn: "Instant FASTag, mobile, and DTH recharge.", docs: ["वाहन RC/नंबर (FASTag हेतु) / Vehicle RC/No. (for FASTag)", "मोबाइल या DTH नंबर / Mobile or DTH Number"] },
+      32: { icon: "🖨️", title: "32. प्रिंट, स्कैन, PVC व लेमिनेशन", en: "Print, Scan, PVC Card & Lamination", descHi: "प्रिंट, स्कैन, फ़ोटो कॉपी, PVC कार्ड व लेमिनेशन की सुविधा दी जाती है।", descEn: "Print, scan, photocopy, PVC card, and lamination.", docs: ["मूल दस्तावेज़ या स्पष्ट PDF/फ़ोटो / Original Document or Clear PDF/Photo", "आवश्यक प्रतियों की संख्या / Required Number of Copies"] },
+      33: { icon: "🏦", title: "33. EPFO सेवाएँ (PF / UAN / KYC / Claim)", en: "EPFO Services (UAN, KYC, Passbook, Claim & Transfer)", descHi: "EPFO पर UAN एक्टिवेशन, आधार/पैन/बैंक KYC, पासबुक व बैलेंस, PF निकासी/एडवांस/पेंशन क्लेम, ई-नॉमिनेशन व PF ट्रांसफ़र में पूरी सहायता दी जाती है।", descEn: "Complete support for UAN activation, KYC, passbook & balance, PF withdrawal/advance/pension claims, e-nomination, and PF transfer.", docs: ["UAN नंबर या PF विवरण / UAN Number or PF Details", "PAN, बैंक पासबुक/कैंसल चेक व पहचान प्रमाण / PAN, Bank Passbook/Cheque & ID Proof", "UAN से लिंक सक्रिय मोबाइल व सेवा विवरण / UAN-Linked Mobile & Service Details"] },
+      34: { icon: "📱", title: "34. DigiLocker सेवाएँ", en: "DigiLocker Digital Document Services", descHi: "DigiLocker से मार्कशीट, सर्टिफिकेट, DL, RC, पैन या अन्य डिजिटल दस्तावेज़ निकालना, साझा करना व सुरक्षित रखना।", descEn: "Fetching, sharing, and storing digital certificates, DL, RC, PAN, and marksheets via DigiLocker.", docs: ["पहचान विवरण व जारीकर्ता दस्तावेज़ नंबर / ID Details & Issuing Document Numbers", "सक्रिय मोबाइल नंबर (OTP हेतु) / Active Mobile Number (for OTP)"] },
+      35: { icon: "☁️", title: "35. Google Drive में दस्तावेज़ सेव करना", en: "Save & Organize All Documents in Google Drive", descHi: "सभी कागज़ात, प्रमाण पत्र, फ़ोटो व PDF को साफ़ स्कैन करके आपके Google Drive फ़ोल्डर में व्यवस्थित सेव किया जाता है।", descEn: "Scanning and saving documents, certificates, photos, and PDFs into organized Google Drive folders.", docs: ["सेव करने योग्य मूल दस्तावेज़/फ़ाइलें / Original Documents or Files to Save", "Google / Gmail खाता व लॉगिन पहुँच / Google / Gmail Account & Access", "फ़ोल्डर व फ़ाइल नाम विवरण / Folder & File Naming Details"] },
+      36: { icon: "🌾", title: "36. फ़ार्मर रजिस्ट्रेशन व e-KYC", en: "Farmer Registration & Farmer Registry e-KYC", descHi: "किसान का फ़ार्मर रजिस्ट्रेशन (AgriStack), भूमि विवरण लिंकिंग और फ़ार्मर e-KYC सत्यापन व स्टेटस जाँच में सहायता दी जाती है।", descEn: "Assistance with Farmer Registration (AgriStack), land record linking, and Farmer Registry e-KYC verification.", docs: ["किसान पहचान प्रमाण व जन आधार कार्ड / Farmer ID Proof & Jan Aadhaar Card", "भूमि विवरण (जमाबंदी / खसरा नकल) / Land Record (Jamabandi / Khasra Nakal)", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      37: { icon: "💼", title: "37. योजनाएँ व ऋण (PM-KISAN, MYSY, विश्वकर्मा, महिला ऋण, SSO व OTR)", en: "PM-KISAN Start, MYSY, Vishwakarma, Women Loan, SSO & OTR", descHi: "किसान सम्मान निधि प्रारंभ, मुख्यमंत्री युवा स्वरोज़गार योजना (MYSY), पीएम विश्वकर्मा योजना, महिला सशक्तिकरण व बिना गारंटी ऋण आवेदन मार्गदर्शन, राजस्थान SSO ID बनाना और OTR फॉर्म भरने में सहायता दी जाती है।", descEn: "Support for starting PM-KISAN, MYSY youth self-employment, PM Vishwakarma, women empowerment & eligible collateral-free loan guidance, Rajasthan SSO ID creation, and OTR form filling.", docs: ["पहचान, मूल निवास, जाति/आय, मार्कशीट व जन आधार / ID, Domicile, Certificates, Marksheets & Jan Aadhaar", "भूमि/व्यापार/ट्रेड/बैंक विवरण व फ़ोटो/हस्ताक्षर / Land/Business/Trade/Bank Info & Photo/Signature", "SSO/ईमेल व सक्रिय मोबाइल नंबर / SSO/Email & Active Mobile Number"] },
+      38: { icon: "🏛️", title: "38. ई-मित्र सेवा (150 सेवाएँ / 150 E-Mitra Services)", en: "E-Mitra Services (150 Services with Details & Docs)", descHi: "यहाँ 150 ई-मित्र सेवाओं की सूची दी गई है (जो पहले की सेवाओं से अलग हैं)। नीचे किसी भी सेवा पर टिक करते ही उसी सेवा का पूरा विवरण और ज़रूरी दस्तावेज़ दिखेंगे।", descEn: "List of 150 E-Mitra services (distinct from earlier cards). Click any service below to view its description and required documents.", docs: ["संबंधित सेवा के अनुसार पहचान/जन आधार/भूमि/शिक्षा/व्यापार दस्तावेज़ / Service-Specific ID, Jan Aadhaar, Land, Education, or Business Docs", "सक्रिय मोबाइल नंबर / Active Mobile Number"] }
+    };
+
+    const popupEl = document.getElementById("serviceDetailPopup");
+    const closeBtn = document.getElementById("closeServicePopup");
+    const popupIcon = document.getElementById("popupIcon");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupSubtitleEn = document.getElementById("popupSubtitleEn");
+    const popupDescHi = document.getElementById("popupDescHi");
+    const popupDescEn = document.getElementById("popupDescEn");
+    const popupDocsList = document.getElementById("popupDocsList");
+    const popupBookLink = document.getElementById("popupBookAppointmentLink");
+    const popupWhatsAppLink = document.getElementById("popupWhatsAppLink");
+
+    const emitra150PickerBox = document.getElementById("emitra150PickerBox");
+    const popup150SearchInput = document.getElementById("popup150SearchInput");
+    const popup150NoMatch = document.getElementById("popup150NoMatch");
+    const popup150ButtonsGrid = document.getElementById("popup150ButtonsGrid");
+    const sel150Title = document.getElementById("sel150Title");
+    const sel150DescHi = document.getElementById("sel150DescHi");
+    const sel150DescEn = document.getElementById("sel150DescEn");
+    const sel150DocsList = document.getElementById("sel150DocsList");
+
+    let active150Id = 1;
+
+    function updatePopupActionLinks(serviceNameHi, serviceNameEn = "") {
+      const combinedName = serviceNameEn ? `${serviceNameHi} (${serviceNameEn})` : serviceNameHi;
+
+      if (popupBookLink) {
+        const params = new URLSearchParams({ service: combinedName });
+        popupBookLink.href = `index.html?${params.toString()}#booking`;
+      }
+
+      if (popupWhatsAppLink) {
+        const waText = `नमस्ते, मुझे "${combinedName}" सेवा के लिए अपॉइंटमेंट / जानकारी चाहिए।`;
+        popupWhatsAppLink.href = `https://wa.me/9194687578488?text=${encodeURIComponent(waText)}`;
+      }
+    }
+
+    function render150Buttons(queryText = "") {
+      const q = queryText.trim().toLowerCase();
+      const filtered = !q
+        ? emitra150DetailedList
+        : emitra150DetailedList.filter(item =>
+            `${item.id} ${item.hi} ${item.en} ${item.descHi} ${item.descEn} ${item.docs.join(" ")}`.toLowerCase().includes(q)
+          );
+
+      popup150NoMatch.style.display = q && filtered.length === 0 ? "block" : "none";
+      popup150ButtonsGrid.innerHTML = filtered.map(item => {
+        const isActive = item.id === active150Id ? "active" : "";
+        return `<button type="button" class="emitra-sub-btn ${isActive}" data-sub-id="${item.id}">${item.id}. ${item.hi} / ${item.en}</button>`;
+      }).join("");
+
+      popup150ButtonsGrid.querySelectorAll(".emitra-sub-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const subId = Number(btn.getAttribute("data-sub-id"));
+          select150Item(subId, popup150SearchInput ? popup150SearchInput.value : "");
+        });
+      });
+    }
+
+    function select150Item(itemId, queryText = "") {
+      const item = emitra150DetailedList.find(x => x.id === itemId) || emitra150DetailedList[0];
+      if (!item) return;
+      active150Id = item.id;
+
+      sel150Title.textContent = `${item.id}. ${item.hi} | ${item.en}`;
+      sel150DescHi.textContent = `विवरण (हिंदी): ${item.descHi}`;
+      sel150DescEn.textContent = `Description (English): ${item.descEn}`;
+      sel150DocsList.innerHTML = item.docs.map(d => `<li>${d}</li>`).join("");
+
+      updatePopupActionLinks(`ई-मित्र सेवा #${item.id}: ${item.hi}`, item.en);
+      render150Buttons(queryText);
+    }
+
+    if (popup150SearchInput) {
+      popup150SearchInput.addEventListener("input", () => {
+        render150Buttons(popup150SearchInput.value);
+      });
+      popup150SearchInput.addEventListener("search", () => {
+        render150Buttons(popup150SearchInput.value);
+      });
+    }
+
+    function openServicePopup(id) {
+      const data = popupDetailsMap[id];
+      if (!data) return;
+
+      popupIcon.textContent = data.icon;
+      popupTitle.textContent = data.title;
+      popupSubtitleEn.textContent = data.en;
+      popupDescHi.textContent = data.descHi;
+      popupDescEn.textContent = data.descEn;
+      popupDocsList.innerHTML = data.docs.map(d => `<li>${d}</li>`).join("");
+
+      if (String(id) === "38") {
+        emitra150PickerBox.style.display = "block";
+        if (popup150SearchInput) popup150SearchInput.value = "";
+        select150Item(1, "");
+      } else {
+        emitra150PickerBox.style.display = "none";
+        updatePopupActionLinks(data.title, data.en);
+      }
+
+      popupEl.classList.add("open");
+    }
+
+    const serviceCards = Array.from(document.querySelectorAll("#servicesCardsContainer .service-card"));
+    serviceCards.forEach(card => {
+      card.addEventListener("click", () => {
+        openServicePopup(card.getAttribute("data-id"));
+      });
+    });
+
+    function closeServicePopup() {
+      popupEl.classList.remove("open");
+    }
+
+    closeBtn.addEventListener("click", closeServicePopup);
+    popupEl.addEventListener("click", (e) => {
+      if (e.target === popupEl) closeServicePopup();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeServicePopup();
+    });
+
+    const searchInput = document.getElementById("liveItemSearch");
+    const noMatchMsg = document.getElementById("noSearchMatchMsg");
+    const all150SearchText = emitra150DetailedList
+      .map(x => `${x.hi} ${x.en} ${x.descHi} ${x.descEn} ${x.docs.join(" ")}`)
+      .join(" ")
+      .toLowerCase();
+
+    function filterServicesList() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      let visibleCount = 0;
+
+      serviceCards.forEach(card => {
+        const id = card.getAttribute("data-id");
+        const detail = popupDetailsMap[id];
+        const extra150 = String(id) === "38" ? all150SearchText : "";
+        const searchable = [
+          card.textContent || "",
+          detail ? detail.title : "",
+          detail ? detail.en : "",
+          detail ? detail.descHi : "",
+          detail ? detail.descEn : "",
+          detail && Array.isArray(detail.docs) ? detail.docs.join(" ") : "",
+          extra150
+        ].join(" ").toLowerCase();
+
+        const isMatch = !q || searchable.includes(q);
+        card.style.display = isMatch ? "" : "none";
+        if (isMatch) visibleCount += 1;
+      });
+
+      if (noMatchMsg) {
+        noMatchMsg.style.display = q && visibleCount === 0 ? "block" : "none";
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", filterServicesList);
+      searchInput.addEventListener("search", filterServicesList);
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

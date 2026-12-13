@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>संपर्क करें | Shree Shyam E-Mitra</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --navy: #0f2952;
+      --navy-2: #193c75;
+      --saffron: #f59a23;
+      --saffron-dark: #d97706;
+      --ink: #0f172a;
+      --muted: #334155;
+      --surface: #ffffff;
+      --bg-soft: #f4f7fb;
+      --border: #dbe3ef;
+    }
+
+    body {
+      font-family: 'Hind', 'Manrope', sans-serif;
+      font-size: clamp(1rem, 0.35vw + 0.96rem, 1.22rem);
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0;
+      background: var(--bg-soft);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(15, 41, 82, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: clamp(1.02rem, 0.25vw + 0.96rem, 1.16rem);
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav a:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .nav a.nav-cta {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    .nav a.nav-cta:hover {
+      background: var(--navy-2);
+      color: #fbbf24;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2.5px;
+        background: var(--navy);
+        border-radius: 2px;
+      }
+      .nav {
+        display: none;
+        width: 100%;
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav.open {
+        display: flex;
+      }
+    }
+
+    .page-back-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .page-back-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn-ui {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: clamp(1rem, 0.25vw + 0.95rem, 1.14rem);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn-ui:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .home-link-ui {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: clamp(1.02rem, 0.28vw + 0.96rem, 1.18rem);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f4f7fb;
+    }
+
+    .home-link-ui:hover {
+      background: #e0ecff;
+      color: var(--navy-2);
+    }
+
+    .page-banner {
+      background: linear-gradient(135deg, #0b2244 0%, #163a74 55%, #1e4d94 100%);
+      color: #fff;
+      padding: 44px 0;
+      text-align: center;
+      border-bottom: 4px solid var(--saffron);
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.85rem, 2.8vw + 1rem, 2.85rem);
+      line-height: 1.25;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+
+    .page-banner h1 span {
+      color: #fbbf24;
+    }
+
+    .page-banner p {
+      color: #f1f5f9;
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: clamp(1rem, 0.3vw + 0.96rem, 1.18rem);
+      line-height: 1.65;
+    }
+
+    .contact-card b {
+      font-size: clamp(1.15rem, 0.3vw + 1.05rem, 1.32rem);
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .contact-card small {
+      font-size: clamp(0.84rem, 0.16vw + 0.8rem, 0.94rem);
+      font-weight: 700;
+    }
+
+    .contact-card span:last-child {
+      font-size: clamp(0.95rem, 0.22vw + 0.9rem, 1.06rem);
+      font-weight: 700;
+    }
+
+    .address-banner b {
+      font-size: clamp(1.16rem, 0.3vw + 1.06rem, 1.32rem);
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .address-banner p {
+      font-size: clamp(0.98rem, 0.25vw + 0.94rem, 1.12rem);
+      line-height: 1.6;
+    }
+
+    .address-banner small {
+      font-size: clamp(0.9rem, 0.2vw + 0.86rem, 1.02rem);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 46px; height: 46px; object-fit: cover; border-radius: 50%; display: block;"></span>
+        <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA & CSC JAN SEVA KENDRA</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Our Services</a>
+        <a href="portals.html">Portals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="index.html#booking">Book Now <span>↗</span></a>
+        <a class="nav-cta" href="/admin.html">Admin Login <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-back-bar">
+      <div class="container page-back-inner">
+        <button
+          type="button"
+          class="back-btn-ui"
+          onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }"
+        >
+          ← Back
+        </button>
+        <a href="index.html" class="home-link-ui">Home पर जाएँ</a>
+      </div>
+    </div>
+
+    <section class="page-banner">
+      <div class="container">
+        <h1>हमसे <span>संपर्क करें</span></h1>
+        <p>किसी भी सेवा या दस्तावेज़ की जानकारी के लिए कॉल करें, WhatsApp भेजें या मानसरोवर केंद्र पर आएँ।</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <a class="contact-card" href="tel:94687578488">
+            <span class="contact-icon">📞</span>
+            <small>CALL US</small>
+            <b>94687578488</b>
+            <span>कॉल करने के लिए क्लिक करें →</span>
+          </a>
+          <a class="contact-card" href="tel:9351177062">
+            <span class="contact-icon">📱</span>
+            <small>ALTERNATE NUMBER</small>
+            <b>9351177062</b>
+            <span>कॉल करने के लिए क्लिक करें →</span>
+          </a>
+          <a class="contact-card" href="https://wa.me/9194687578488" target="_blank" rel="noopener">
+            <span class="contact-icon">💬</span>
+            <small>WHATSAPP</small>
+            <b>Chat with us</b>
+            <span>WhatsApp पर संदेश भेजें →</span>
+          </a>
+          <a class="contact-card address-card" href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+            <span class="contact-icon">📍</span>
+            <small>VISIT OUR CENTER</small>
+            <b>मानसरोवर, जयपुर</b>
+            <span>50/209-210, Shipra Path, Ward 27, Mansarovar Sector 5, Jaipur 302020 • मार्थोमा चर्च के पास ↗</span>
+          </a>
+        </div>
+
+        <div class="address-banner">
+          <div>
+            <span class="address-pin">📍</span>
+            <div>
+              <b>हमारे केंद्र का पता</b>
+              <p>50/209-210, Shipra Path, Ward 27, Mansarovar Sector 5, Mansarovar, Jaipur, Rajasthan 302020</p>
+              <small>पहचान: मार्थोमा चर्च के पास, चर्च की बाईं तरफ वाली गली में, दूसरा मकान।</small>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Google Maps पर देखें ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom-inner">
+      <span>© <span id="year"></span> Shree Shyam E-Mitra. All Rights Reserved.</span>
+      <a href="index.html">← मुख्य पेज पर जाएँ</a>
+    </div>
+  </footer>
+  <script>
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

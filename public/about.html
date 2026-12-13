@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>हमारे बारे में | Shree Shyam E-Mitra & CSC Jan Seva Kendra</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --navy: #0f2952;
+      --navy-2: #193c75;
+      --saffron: #f59a23;
+      --saffron-dark: #d97706;
+      --ink: #0f172a;
+      --muted: #334155;
+      --surface: #ffffff;
+      --bg-soft: #f4f7fb;
+      --border: #dbe3ef;
+    }
+
+    body {
+      font-family: 'Hind', 'Manrope', sans-serif;
+      font-size: clamp(1rem, 0.35vw + 0.96rem, 1.22rem);
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0;
+      background: var(--bg-soft);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(15, 41, 82, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: clamp(1.02rem, 0.25vw + 0.96rem, 1.16rem);
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav a:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .nav a.nav-cta {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    .nav a.nav-cta:hover {
+      background: var(--navy-2);
+      color: #fbbf24;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2.5px;
+        background: var(--navy);
+        border-radius: 2px;
+      }
+      .nav {
+        display: none;
+        width: 100%;
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav.open {
+        display: flex;
+      }
+    }
+
+    .back-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .back-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn-ui {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: clamp(1rem, 0.25vw + 0.95rem, 1.14rem);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn-ui:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .quick-page-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 800;
+      font-size: clamp(1.02rem, 0.28vw + 0.96rem, 1.18rem);
+    }
+
+    .quick-page-links a {
+      color: var(--navy);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f4f7fb;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .quick-page-links a:hover {
+      background: #e0ecff;
+      border-color: #93c5fd;
+      color: var(--navy-2);
+    }
+
+    .about-hero {
+      background: linear-gradient(135deg, #0b2244 0%, #163a74 55%, #1e4d94 100%);
+      color: #ffffff;
+      padding: 44px 0;
+      border-bottom: 4px solid var(--saffron);
+    }
+
+    .about-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 2.8vw + 1rem, 2.85rem);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .about-hero h1 span {
+      color: #fbbf24;
+    }
+
+    .about-hero p {
+      margin: 0;
+      max-width: 860px;
+      color: #f1f5f9;
+      font-size: clamp(1rem, 0.3vw + 0.96rem, 1.18rem);
+      line-height: 1.65;
+    }
+
+    .id-badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 24px 0 30px;
+    }
+
+    .id-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 41, 82, 0.06);
+    }
+
+    .id-box.saffron {
+      border-left-color: #ea580c;
+    }
+
+    .id-box.teal {
+      border-left-color: #0f766e;
+    }
+
+    .id-box small {
+      display: block;
+      font-size: clamp(0.84rem, 0.18vw + 0.8rem, 0.94rem);
+      color: #475569;
+      font-weight: 800;
+      margin-bottom: 5px;
+      letter-spacing: 0.02em;
+    }
+
+    .id-box strong {
+      font-size: clamp(1.16rem, 0.3vw + 1.06rem, 1.32rem);
+      color: var(--navy);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .id-box span {
+      font-size: clamp(0.94rem, 0.22vw + 0.88rem, 1.05rem);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(15, 41, 82, 0.06);
+    }
+
+    .info-panel h2,
+    .info-panel h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: clamp(1.18rem, 0.35vw + 1.08rem, 1.38rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .info-list li {
+      padding: 9px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: clamp(0.98rem, 0.25vw + 0.94rem, 1.12rem);
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .info-list li strong {
+      color: var(--ink);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .inline-action-link {
+      color: #0f3b82;
+      font-weight: 800;
+      text-decoration: underline;
+      word-break: break-word;
+    }
+
+    .inline-action-link:hover {
+      color: #ea580c;
+    }
+
+    .sub-link-pill {
+      display: inline-block;
+      margin-top: 6px;
+      margin-right: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      font-size: clamp(0.88rem, 0.18vw + 0.84rem, 0.98rem);
+      font-weight: 700;
+      color: #0f766e;
+      text-decoration: none;
+    }
+
+    .sub-link-pill:hover {
+      background: #ccfbf1;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .btn-primary-navy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: clamp(0.98rem, 0.22vw + 0.94rem, 1.1rem);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-primary-navy:hover {
+      background: var(--navy-2);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: clamp(0.98rem, 0.22vw + 0.94rem, 1.1rem);
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-secondary-light:hover {
+      background: #fde68a;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 46px; height: 46px; object-fit: cover; border-radius: 50%; display: block;"></span>
+        <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA & CSC JAN SEVA KENDRA</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Our Services</a>
+        <a href="portals.html">Portals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="index.html#booking">Book Now <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="back-strip">
+      <div class="container back-strip-inner">
+        <button type="button" class="back-btn-ui" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }">
+          ← Back
+        </button>
+        <div class="quick-page-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="portals.html">Portals</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="about-hero">
+      <div class="container">
+        <h1>हमारे बारे में | <span>Shree Shyam E-Mitra & CSC Jan Seva Kendra</span></h1>
+        <p>
+          मानसरोवर, जयपुर स्थित हमारा डिजिटल नागरिक सेवा केंद्र नागरिकों को सरकारी योजनाओं, ई-मित्र सेवाओं, CSC सेवाओं, प्रमाणपत्रों, छात्रवृत्तियों, पेंशन, उद्यम/ऋण व ऑनलाइन आवेदनों के लिए पारदर्शी, तेज़ और विश्वसनीय सहायता प्रदान करता है।
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="id-badges-grid">
+          <div class="id-box saffron">
+            <small>E-MITRA KIOSK CODE</small>
+            <strong>K110362876</strong>
+            <span>अधिकृत ई-मित्र कियोस्क प्रमाणपत्र उपलब्ध</span>
+          </div>
+          <div class="id-box teal">
+            <small>CSC CENTER ID</small>
+            <strong>574466470012</strong>
+            <span>अधिकृत CSC जन सेवा केंद्र प्रमाणपत्र उपलब्ध</span>
+          </div>
+          <div class="id-box">
+            <small>CENTER LOCATION</small>
+            <strong>Mansarovar, Jaipur</strong>
+            <span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Shree+Shyam+E-Mitra+Mansarovar+Jaipur+302020" target="_blank" rel="noopener noreferrer" class="inline-action-link">
+                Google Maps पर लोकेशन खोलें ↗
+              </a>
+            </span>
+          </div>
+        </div>
+
+        <div class="info-cards-grid">
+          <div class="info-panel">
+            <h2>संचालक व संपर्क विवरण (Operator & Contact)</h2>
+            <ul class="info-list">
+              <li><strong>केंद्र का नाम:</strong> Shree Shyam E-Mitra & CSC Jan Seva Kendra</li>
+              <li><strong>संचालक का नाम:</strong> Himanshu Rathore</li>
+              <li><strong>Kiosk Code:</strong> K110362876</li>
+              <li><strong>CSC ID:</strong> 574466470012</li>
+              <li><strong>प्रमाणपत्र स्थिति:</strong> ई-मित्र व CSC दोनों के प्रमाणपत्र केंद्र पर उपलब्ध</li>
+              <li>
+                <strong>मोबाइल / WhatsApp:</strong>
+                <a id="aboutWhatsAppLink" href="https://wa.me/919468757848?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%88-%E0%A4%AE%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%2F%20CSC%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%8D%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="inline-action-link">
+                  +91-9468757848 (WhatsApp पर चैट करें ↗)
+                </a>
+              </li>
+              <li>
+                <strong>ईमेल (Email / Gmail):</strong>
+                <a id="aboutGmailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=himanshurathore5595@gmail.com&su=E-Mitra%20%2F%20CSC%20Service%20Inquiry" target="_blank" rel="noopener noreferrer" class="inline-action-link">
+                  himanshurathore5595@gmail.com (Gmail पर भेजें ↗)
+                </a>
+                <br>
+                <a id="aboutMailtoLink" href="mailto:himanshurathore5595@gmail.com?subject=E-Mitra%20%2F%20CSC%20Service%20Inquiry" class="sub-link-pill">
+                  डिफ़ॉल्ट ईमेल ऐप से भेजें
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-panel">
+            <h3>दुकान व लोकेशन विवरण (Shop & Location)</h3>
+            <ul class="info-list">
+              <li>
+                <strong>क्षेत्र (Area):</strong> मानसरोवर (Mansarovar), जयपुर, राजस्थान (302020)
+                <br>
+                <a id="aboutShopMapLink" href="https://www.google.com/maps/search/?api=1&query=Mansarovar+Jaipur+Rajasthan+302020" target="_blank" rel="noopener noreferrer" class="inline-action-link">
+                  दुकान की लोकेशन / Map खोलें ↗
+                </a>
+              </li>
+              <li><strong>सेवा का प्रकार:</strong> ई-मित्र सेवाएँ (150+ सेवाएँ), CSC जन सेवाएँ, सरकारी योजना आवेदन, दस्तावेज़ प्रिंट/स्कैन व ऑनलाइन मार्गदर्शन</li>
+              <li><strong>कार्य समय:</strong> सोमवार से शनिवार (सुबह 9:30 बजे से शाम 7:30 बजे तक; अपॉइंटमेंट अनुसार)</li>
+              <li><strong>ग्राहक सुविधा:</strong> आने से पहले आवश्यक दस्तावेज़ों की स्पष्ट सूची व ऑनलाइन अपॉइंटमेंट बुकिंग</li>
+            </ul>
+          </div>
+
+          <div class="info-panel">
+            <h3>हमारी कार्यशैली व भरोसा (Why Choose Us)</h3>
+            <ul class="info-list">
+              <li><strong>सही मार्गदर्शन:</strong> आवेदन से पहले सही नियम, पात्रता और ज़रूरी कागज़ात की पूरी जानकारी।</li>
+              <li><strong>पारदर्शी प्रक्रिया:</strong> स्पष्ट जानकारी, सुरक्षित डेटा हैंडलिंग और समय पर कार्य पूर्ण करने का प्रयास।</li>
+              <li><strong>एक ही छत के नीचे:</strong> राज्य व केंद्र सरकार की सेवाओं, पोर्टल लिंक्स और आवेदन सहायता की सुविधा।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="services.html" class="btn-primary-navy">हमारी सभी सेवाएँ देखें →</a>
+          <a href="portals.html" class="btn-secondary-light">आधिकारिक पोर्टल लिंक्स देखें</a>
+          <a href="index.html#booking" class="btn-primary-navy">अपॉइंटमेंट बुक करें</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom-inner">
+      <span>© <span id="year"></span> Shree Shyam E-Mitra & CSC Jan Seva Kendra. All Rights Reserved.</span>
+      <a href="index.html">← मुख्य पेज पर जाएँ / Back to Home</a>
+    </div>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    const centerInfo = {
+      whatsappNumber: "919468757848",
+      displayPhone: "+91-9468757848",
+      email: "himanshurathore5595@gmail.com",
+      mapQuery: "Shree Shyam E-Mitra Mansarovar Jaipur Rajasthan 302020"
+    };
+
+    const waLinkEl = document.getElementById("aboutWhatsAppLink");
+    const gmailLinkEl = document.getElementById("aboutGmailLink");
+    const mailtoLinkEl = document.getElementById("aboutMailtoLink");
+    const mapLinkEl = document.getElementById("aboutShopMapLink");
+
+    if (waLinkEl) {
+      const waMsg = encodeURIComponent("नमस्ते, मुझे ई-मित्र / CSC सेवा के लिए जानकारी चाहिए।");
+      waLinkEl.href = `https://wa.me/${centerInfo.whatsappNumber}?text=${waMsg}`;
+      waLinkEl.textContent = `${centerInfo.displayPhone} (WhatsApp पर चैट करें ↗)`;
+    }
+
+    if (gmailLinkEl) {
+      const sub = encodeURIComponent("E-Mitra / CSC Service Inquiry");
+      gmailLinkEl.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(centerInfo.email)}&su=${sub}`;
+      gmailLinkEl.textContent = `${centerInfo.email} (Gmail पर भेजें ↗)`;
+    }
+
+    if (mailtoLinkEl) {
+      mailtoLinkEl.href = `mailto:${centerInfo.email}?subject=${encodeURIComponent("E-Mitra / CSC Service Inquiry")}`;
+    }
+
+    if (mapLinkEl) {
+      mapLinkEl.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(centerInfo.mapQuery)}`;
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

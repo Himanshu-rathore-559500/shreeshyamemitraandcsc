@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>आधिकारिक ऑनलाइन पोर्टल लिंक्स | India, Rajasthan & My Website | Shree Shyam E-Mitra</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --navy: #0f2952;
+      --navy-2: #193c75;
+      --saffron: #f59a23;
+      --saffron-dark: #d97706;
+      --ink: #0f172a;
+      --muted: #334155;
+      --surface: #ffffff;
+      --bg-soft: #f4f7fb;
+      --border: #dbe3ef;
+    }
+
+    body {
+      font-family: 'Hind', 'Manrope', sans-serif;
+      font-size: clamp(1rem, 0.35vw + 0.96rem, 1.22rem);
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0;
+      background: var(--bg-soft);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(15, 41, 82, 0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: clamp(1.02rem, 0.25vw + 0.96rem, 1.16rem);
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav a:hover {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .nav a.nav-cta {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+
+    .nav a.nav-cta:hover {
+      background: var(--navy-2);
+      color: #fbbf24;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2.5px;
+        background: var(--navy);
+        border-radius: 2px;
+      }
+      .nav {
+        display: none;
+        width: 100%;
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav.open {
+        display: flex;
+      }
+    }
+
+    .back-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .back-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn-ui {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: clamp(1rem, 0.25vw + 0.95rem, 1.14rem);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn-ui:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .quick-page-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 800;
+      font-size: clamp(1.02rem, 0.28vw + 0.96rem, 1.18rem);
+    }
+
+    .quick-page-links a {
+      color: var(--navy);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f4f7fb;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .quick-page-links a:hover {
+      background: #e0ecff;
+      border-color: #93c5fd;
+      color: var(--navy-2);
+    }
+
+    .page-banner {
+      background: linear-gradient(135deg, #0b2244 0%, #163a74 55%, #1e4d94 100%);
+      color: #ffffff;
+      padding: 40px 0;
+      text-align: center;
+      border-bottom: 4px solid var(--saffron);
+    }
+
+    .page-banner h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 2.6vw + 1rem, 2.65rem);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .page-banner h1 span {
+      color: #fbbf24;
+    }
+
+    .page-banner p {
+      margin: 0 auto;
+      max-width: 880px;
+      color: #f1f5f9;
+      font-size: clamp(1rem, 0.3vw + 0.96rem, 1.16rem);
+      line-height: 1.65;
+    }
+
+    .controls-bar {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: 26px 0 20px;
+    }
+
+    .search-box-wrap {
+      flex: 1 1 340px;
+      max-width: 540px;
+    }
+
+    .search-box-wrap input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--navy);
+      font-size: clamp(0.98rem, 0.25vw + 0.94rem, 1.1rem);
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(15, 41, 82, 0.06);
+      outline: none;
+    }
+
+    .search-box-wrap input:focus {
+      border-color: var(--saffron-dark);
+      box-shadow: 0 0 0 4px rgba(245, 154, 35, 0.18);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: clamp(0.92rem, 0.2vw + 0.88rem, 1.04rem);
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      background: #eff6ff;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .portal-group-heading {
+      margin: 30px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #cbd5e1;
+      color: var(--navy);
+      font-size: clamp(1.22rem, 0.4vw + 1.1rem, 1.48rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .portals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 20px;
+    }
+
+    .portal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(15, 41, 82, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(15, 41, 82, 0.11);
+    }
+
+    .portal-card[data-cat="india"] {
+      border-top-color: #ea580c;
+    }
+
+    .portal-card[data-cat="rajasthan"] {
+      border-top-color: #0f766e;
+    }
+
+    .portal-card[data-cat="myweb"] {
+      border-top-color: #1d4ed8;
+    }
+
+    .portal-logo-banner {
+      width: 100%;
+      height: 116px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .portal-logo-banner img {
+      max-height: 92px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .portal-card-body {
+      padding: 16px 18px 8px;
+    }
+
+    .portal-card-footer {
+      padding: 4px 18px 18px;
+    }
+
+    .portal-badge {
+      display: inline-block;
+      font-size: clamp(0.8rem, 0.15vw + 0.76rem, 0.9rem);
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 7px;
+      background: #eff6ff;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .portal-card h3 {
+      margin: 0 0 4px;
+      font-size: clamp(1.12rem, 0.3vw + 1.04rem, 1.28rem);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .portal-en {
+      display: block;
+      font-size: clamp(0.9rem, 0.2vw + 0.86rem, 1.02rem);
+      color: #475569;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .portal-desc {
+      margin: 0 0 10px;
+      font-size: clamp(0.96rem, 0.22vw + 0.92rem, 1.08rem);
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .portal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .portal-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: clamp(0.9rem, 0.18vw + 0.86rem, 1rem);
+    }
+
+    .portal-link-btn:hover {
+      background: var(--navy-2);
+    }
+
+    .portal-book-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: #fef3c7;
+      color: #92400e;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: clamp(0.88rem, 0.18vw + 0.84rem, 0.98rem);
+      border: 1px solid #f59e0b;
+    }
+
+    .portal-book-btn:hover {
+      background: #fde68a;
+    }
+
+    .portal-url-text {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(0.82rem, 0.15vw + 0.78rem, 0.9rem);
+      color: #64748b;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 46px; height: 46px; object-fit: cover; border-radius: 50%; display: block;"></span>
+        <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA & CSC JAN SEVA KENDRA</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Our Services</a>
+        <a href="portals.html">Portals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="index.html#booking">Book Now <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="back-strip">
+      <div class="container back-strip-inner">
+        <button type="button" class="back-btn-ui" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }">
+          ← Back
+        </button>
+        <div class="quick-page-links">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="portals.html">Portals</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="page-banner">
+      <div class="container">
+        <h1>आधिकारिक <span>ऑनलाइन पोर्टल लिंक्स</span> | India, Rajasthan & My Website</h1>
+        <p>प्रत्येक पोर्टल व योजना के कार्ड पर उसी का अलग लोगो लगाया गया है—जैसे राजस्थान पुलिस पर राजस्थान पुलिस का लोगो, RPSC पर RPSC का लोगो, EPFO पर EPFO का लोगो आदि।</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="controls-bar">
+          <div class="search-box-wrap">
+            <input
+              type="search"
+              id="portalSearchInput"
+              placeholder="पोर्टल या योजना खोजें (Police, RPSC, RSSB, EPFO, DigiLocker, PM-KISAN, SSO, E-Mitra, Parivahan)..."
+              aria-label="पोर्टल या योजना खोजें"
+            >
+          </div>
+          <div class="filter-tabs" role="group" aria-label="श्रेणी फ़िल्टर">
+            <button type="button" class="filter-btn active" data-filter="all">सभी (All)</button>
+            <button type="button" class="filter-btn" data-filter="myweb">मेरी वेबसाइट (My Website)</button>
+            <button type="button" class="filter-btn" data-filter="india">भारत व PM योजनाएँ (India & PM)</button>
+            <button type="button" class="filter-btn" data-filter="rajasthan">राजस्थान व राज्य योजनाएँ (Rajasthan)</button>
+          </div>
+        </div>
+
+        <p id="noPortalMatchMsg" style="display: none; color: #b91c1c; font-weight: 700;">
+          कोई पोर्टल नहीं मिला। / No matching portal found.
+        </p>
+
+        <div id="dynamicPortalsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom-inner">
+      <span>© <span id="year"></span> Shree Shyam E-Mitra. All Rights Reserved.</span>
+      <a href="index.html">← मुख्य पेज पर जाएँ / Back to Home</a>
+    </div>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    function prefillServiceFromUrl() {
+      const hash = window.location.hash || "";
+      const queryPart = hash.includes("?") ? hash.split("?")[1] : window.location.search.replace(/^\?/, "");
+      if (!queryPart) return;
+
+      const params = new URLSearchParams(queryPart);
+      const selectedService = params.get("service");
+      if (!selectedService) return;
+
+      const serviceSelect = document.getElementById("bookingServiceSelect");
+      const serviceInput = document.getElementById("bookingServiceInput");
+
+      if (serviceSelect) {
+        let matchedOption = Array.from(serviceSelect.options).find(
+          opt => opt.value === selectedService || opt.textContent.trim() === selectedService
+        );
+        if (!matchedOption) {
+          matchedOption = document.createElement("option");
+          matchedOption.value = selectedService;
+          matchedOption.textContent = selectedService;
+          serviceSelect.appendChild(matchedOption);
+        }
+        serviceSelect.value = matchedOption.value;
+      }
+
+      if (serviceInput) {
+        serviceInput.value = selectedService;
+      }
+    }
+    prefillServiceFromUrl();
+
+    const LOGOS = {
+      myweb: "logo.jpeg",
+      indiaEmblem: "https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg",
+      epfo: "https://indiadesignsystem.bombaydc.com/assets/india-designs/display/EPFO/color.svg",
+      digilocker: "https://play-lh.googleusercontent.com/pZQowHx0ANVf_7Kra61qgi6NCX3gYgLiQgz3NYlaVoCYMTQu4T_b_lumz9KjqjiOegEF8Q8QJXGQ3YlwU9wtMA",
+      pmkisan: "https://riceias.s3.ap-south-1.amazonaws.com/wp-content/uploads/2026/08/03132922/image-31.png",
+      vishwakarma: "https://newsonair.gov.in/wp-content/uploads/2024/09/Screenshot-2024-09-20-134744.png",
+      ayushman: "https://www.uxdt.nic.in/wp-content/uploads/2020/06/PMJAY-Preview.png",
+      nha: "https://ahpr.abdm.gov.in/assets/images/nha_ncahp.png",
+      suryaghar: "https://esunscope.com/assets/uploads/WhatsApp%20Image%202024-03-06%20at%203.54.07%20PM.jpeg",
+      jansamarth: "https://ddnews.gov.in/wp-content/uploads/2026/06/43-74.png",
+      udyam: "https://nmrg.in/wp-content/uploads/2025/05/udyam_registration_logo.jpg",
+      eshram: "https://www.uxdt.nic.in/wp-content/uploads/2024/07/e-shram-e-shram-01.jpg",
+      nsp: "https://play-lh.googleusercontent.com/gXkPO_C979hJozdpw8z7RGBIC8S1XpXSgQMF4L9ApjOqPKmzvEsi5dUDGhiojLT8f4SIIrI419v32SNT6SMzdw",
+      ncs: "https://www.uxdt.nic.in/wp-content/uploads/2024/02/national-career-service-ncs-national-career-service-.jpg",
+      incometax: "https://images.indianexpress.com/2021/05/e-filing-income-tax.jpg",
+      passport: "https://play-lh.googleusercontent.com/V-fCNAfjiHgEA5WKhEpHyzBpwsH1XwpAPa8UnFbjA69UP1U6WbNhIXnrpZquCNXZqZ_-4K_N7N-wQKtGsEaB",
+      voter: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Election_Commission_of_India_Logo.svg/3840px-Election_Commission_of_India_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+      parivahan: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Ministry_of_Road_Transport_and_Highways.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      irctc: "https://logos-world.net/wp-content/uploads/2020/11/IRCTC-Emblem.png",
+      cpgarms: "https://pgportal.gov.in/Images/iconHome/logo.png",
+      pmmvy: "https://upload.wikimedia.org/wikipedia/commons/6/67/Pradhan_Mantri_Matru_Vandana_Yojana.jpeg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      sso: "https://s3.ap-south-1.amazonaws.com/investormart/uploads/images/202407/image_750x_66a758adc6d6b.jpg",
+      emitra: "https://i0.wp.com/nayarajasthan.wordpress.com/wp-content/uploads/2017/09/logo.jpg?fit=1200%2C899&ssl=1",
+      apnakhata: "https://play-lh.googleusercontent.com/K_or4QMezlFJcbkX_IQk9GCT9UmZe5fPbyGvSTJo7v7SOE2Lyk6LAeCX8aSdlwOz9F4nPFdR-PxCJvxwU232RPg",
+      jansoochna: "https://play-lh.googleusercontent.com/eSjjl49uoVpiDdtd3lDp25Ba1DdveIkJqCHu280a6a0uc9o9-QLaQfpD65x2ohhbm3MCHzh3Z6lO_u4D8bsK",
+      rajkaj: "https://play-lh.googleusercontent.com/btx33dj616SR3TlMlhdex4Z2DsV4UpvUg__DK7AZbz3HkJYseDmgXyHsT3ygeoKjToqODyLYWoDdEOi5-Qq1=s0-br30",
+      rpsc: "https://www.acsajaipur.com/assets/img/course-2.jpg",
+      rssb: "https://rssbasonline.com/images/logo_img.png",
+      shaladarpan: "https://shaladarpanguide.info/wp-content/uploads/2026/10/shala-darpan-guide-logo.png",
+      jvvnl: "https://sp-ao.shortpixel.ai/client/to_auto,q_glossy,ret_img,w_400,h_400/https://zaksolution.org/wp-content/uploads/2022/02/avvnllogo.png",
+      phed: "https://storage.firstindia.co.in/public/news/August2024/1722754116Photo%20by%20%20-%202024-08-04T121807.558.png",
+      police: "https://bluearmy.co.in/cdn/shop/products/22_f14788f5-0cd5-48bf-b467-76a4bd84957b.jpg?v=1678729127&width=1946"
+    };
+
+    const portalGroups = [
+      {
+        id: "myweb",
+        heading: "मेरी वेबसाइट के सभी मुख्य पेज व लिंक्स (My Website Pages)",
+        items: [
+          { nameHi: "होम पेज (Home)", nameEn: "Home Page", url: "index.html", desc: "केंद्र की मुख्य जानकारी, सेवाएँ और त्वरित संपर्क।", logo: LOGOS.myweb, external: false },
+          { nameHi: "सभी 38 सेवाएँ व 150 ई-मित्र सेवाएँ", nameEn: "All 38 Services & 150 E-Mitra Services", url: "services.html", desc: "EPFO, DigiLocker, Drive, Farmer, PM-KISAN, MYSY, विश्वकर्मा, महिला ऋण, SSO/OTR व 150 ई-मित्र सेवाएँ।", logo: LOGOS.myweb, external: false },
+          { nameHi: "ऑनलाइन पोर्टल पेज", nameEn: "Official Portals Directory", url: "portals.html", desc: "भारत व राजस्थान के सभी आवश्यक सरकारी व योजना पोर्टल लिंक्स।", logo: LOGOS.myweb, external: false },
+          { nameHi: "हमारे बारे में (About Us)", nameEn: "About Shree Shyam E-Mitra", url: "about.html", desc: "कियोस्क परिचय, विश्वसनीयता व सेवा मानक।", logo: LOGOS.myweb, external: false },
+          { nameHi: "संपर्क पेज (Contact)", nameEn: "Contact & Location", url: "contact.html", desc: "पता, समय, फ़ोन और WhatsApp संपर्क विवरण।", logo: LOGOS.myweb, external: false },
+          { nameHi: "अपॉइंटमेंट बुकिंग सेक्शन", nameEn: "Appointment Booking Section", url: "index.html#booking", desc: "सेवा के लिए समय/अपॉइंटमेंट बुक करने का सेक्शन।", logo: LOGOS.myweb, external: false },
+          { nameHi: "एडमिन लॉगिन (Admin Login)", nameEn: "Admin Login", url: "/admin.html", desc: "प्रशासनिक लॉगिन पेज।", logo: LOGOS.myweb, external: false }
+        ]
+      },
+      {
+        id: "india",
+        heading: "भारत सरकार के मुख्य नागरिक पोर्टल व PM योजनाएँ (India Portals & PM Schemes)",
+        items: [
+          { nameHi: "राष्ट्रीय पोर्टल ऑफ इंडिया", nameEn: "National Portal of India", url: "https://www.india.gov.in/", desc: "भारत सरकार की सेवाओं व मंत्रालयों का मुख्य प्रवेशद्वार।", logo: LOGOS.indiaEmblem, external: true },
+          { nameHi: "माई गवर्नमेंट (MyGov India)", nameEn: "MyGov Citizen Portal", url: "https://www.mygov.in/", desc: "नागरिक सहभागिता व सरकारी अभियानों का पोर्टल।", logo: LOGOS.indiaEmblem, external: true },
+          { nameHi: "मेरी पहचान (Jan Parichay SSO)", nameEn: "Meri Pehchaan Single Sign-On", url: "https://meripehchaan.gov.in/", desc: "केंद्रीय सेवाओं के लिए एकीकृत पहचान लॉगिन।", logo: LOGOS.indiaEmblem, external: true },
+          { nameHi: "डिजिलॉकर (DigiLocker)", nameEn: "DigiLocker Digital Wallet", url: "https://www.digilocker.gov.in/", desc: "डिजिटल प्रमाण पत्र, मार्कशीट, DL व RC डाउनलोड/शेयर।", logo: LOGOS.digilocker, external: true },
+          { nameHi: "PM-KISAN सम्मान निधि", nameEn: "PM Kisan Samman Nidhi", url: "https://pmkisan.gov.in/", desc: "किसान सम्मान निधि पंजीकरण, e-KYC व किस्त स्टेटस।", logo: LOGOS.pmkisan, external: true },
+          { nameHi: "PM फसल बीमा योजना (PMFBY)", nameEn: "PM Fasal Bima Yojana", url: "https://pmfby.gov.in/", desc: "फसल बीमा जानकारी, प्रीमियम व स्टेटस।", logo: LOGOS.pmkisan, external: true },
+          { nameHi: "PM विश्वकर्मा योजना", nameEn: "PM Vishwakarma Scheme", url: "https://pmvishwakarma.gov.in/", desc: "पारंपरिक कारीगरों व शिल्पकारों के लिए योजना पोर्टल।", logo: LOGOS.vishwakarma, external: true },
+          { nameHi: "PM आवास योजना (शहरी - PMAY-U)", nameEn: "PM Awas Yojana - Urban", url: "https://pmay-urban.gov.in/", desc: "शहरी आवास योजना की जानकारी व पोर्टल।", logo: LOGOS.indiaEmblem, external: true },
+          { nameHi: "PM आवास योजना (ग्रामीण - PMAY-G)", nameEn: "PM Awas Yojana - Gramin", url: "https://pmayg.nic.in/", desc: "ग्रामीण आवास योजना की जानकारी व रिपोर्ट/पोर्टल।", logo: LOGOS.indiaEmblem, external: true },
+          { nameHi: "आयुष्मान भारत (PM-JAY)", nameEn: "Ayushman Bharat PM-JAY", url: "https://pmjay.gov.in/", desc: "आयुष्मान स्वास्थ्य योजना की जानकारी व पात्रता।", logo: LOGOS.ayushman, external: true },
+          { nameHi: "आयुष्मान लाभार्थी पोर्टल (Beneficiary)", nameEn: "Ayushman Beneficiary Portal", url: "https://beneficiary.nha.gov.in/", desc: "आयुष्मान कार्ड व लाभार्थी विवरण पोर्टल।", logo: LOGOS.ayushman, external: true },
+          { nameHi: "PM सूर्य घर: मुफ्त बिजली योजना", nameEn: "PM Surya Ghar Muft Bijli Yojana", url: "https://pmsuryaghar.gov.in/", desc: "रूफ़टॉप सोलर व सब्सिडी पंजीकरण पोर्टल।", logo: LOGOS.suryaghar, external: true },
+          { nameHi: "जन समर्थ (JanSamarth ऋण पोर्टल)", nameEn: "JanSamarth Credit-Linked Schemes", url: "https://www.jansamarth.in/", desc: "शिक्षा, कृषि, व्यवसाय व मुद्रा/PMEGP ऋण योजनाओं का पोर्टल।", logo: LOGOS.jansamarth, external: true },
+          { nameHi: "PM मुद्रा योजना (Mudra)", nameEn: "Pradhan Mantri MUDRA Yojana", url: "https://www.mudra.org.in/", desc: "लघु उद्यम/व्यवसाय ऋण की जानकारी।", logo: LOGOS.jansamarth, external: true },
+          { nameHi: "PM SVANidhi (स्ट्रीट वेंडर)", nameEn: "PM SVANidhi Scheme", url: "https://pmsvanidhi.mohua.gov.in/", desc: "स्ट्रीट वेंडर्स कार्यशील पूँजी योजना पोर्टल।", logo: LOGOS.indiaEmblem, external: true },
+          { nameHi: "उद्यम पंजीकरण (MSME)", nameEn: "Udyam Registration Portal", url: "https://udyamregistration.gov.in/", desc: "सूक्ष्म, लघु व मध्यम उद्यम पंजीकरण पोर्टल।", logo: LOGOS.udyam, external: true },
+          { nameHi: "ई-श्रम पोर्टल (e-Shram)", nameEn: "e-Shram Unorganised Workers Portal", url: "https://eshram.gov.in/", desc: "असंगठित कामगार पंजीकरण व अपडेट पोर्टल।", logo: LOGOS.eshram, external: true },
+          { nameHi: "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP)", nameEn: "National Scholarship Portal", url: "https://scholarships.gov.in/", desc: "केंद्रीय व विभिन्न छात्रवृत्तियों के लिए ऑनलाइन आवेदन।", logo: LOGOS.nsp, external: true },
+          { nameHi: "EPFO सदस्य सेवा पोर्टल", nameEn: "EPFO Member Portal", url: "https://unifiedportal-mem.epfindia.gov.in/", desc: "UAN, KYC, पासबुक, क्लेम व नॉमिनेशन सेवाएँ।", logo: LOGOS.epfo, external: true },
+          { nameHi: "EPFO पासबुक पोर्टल", nameEn: "EPFO Member Passbook", url: "https://passbook.epfindia.gov.in/", desc: "PF पासबुक व बैलेंस देखने का पोर्टल।", logo: LOGOS.epfo, external: true },
+          { nameHi: "राष्ट्रीय करियर सेवा (NCS)", nameEn: "National Career Service", url: "https://www.ncs.gov.in/", desc: "रोज़गार व करियर सेवा पंजीकरण पोर्टल।", logo: LOGOS.ncs, external: true },
+          { nameHi: "आयकर ई-फ़ाइलिंग पोर्टल", nameEn: "Income Tax e-Filing Portal", url: "https://www.incometax.gov.in/", desc: "ITR फ़ाइलिंग, PAN सेवाएँ व कर विवरण।", logo: LOGOS.incometax, external: true },
+          { nameHi: "GST आधिकारिक पोर्टल", nameEn: "GST Portal India", url: "https://www.gst.gov.in/", desc: "GST पंजीकरण, रिटर्न व चालान पोर्टल।", logo: LOGOS.indiaEmblem, external: true },
+          { nameHi: "पासपोर्ट सेवा पोर्टल", nameEn: "Passport Seva Portal", url: "https://www.passportindia.gov.in/", desc: "पासपोर्ट आवेदन, फ़ीस व PSK अपॉइंटमेंट।", logo: LOGOS.passport, external: true },
+          { nameHi: "मतदाता सेवा पोर्टल (ECI)", nameEn: "EVM / Voter Service Portal", url: "https://voters.eci.gov.in/", desc: "वोटर कार्ड पंजीकरण, सुधार, शिफ्टिंग व डाउनलोड।", logo: LOGOS.voter, external: true },
+          { nameHi: "परिवहन सेवा (Parivahan)", nameEn: "Parivahan Sewa Ministry", url: "https://parivahan.gov.in/", desc: "वाहन RC व ड्राइविंग लाइसेंस से जुड़ी सेवाएँ।", logo: LOGOS.parivahan, external: true },
+          { nameHi: "सारथी लाइसेंस सेवा", nameEn: "Sarathi Driving Licence Portal", url: "https://sarathi.parivahan.gov.in/", desc: "लर्निंग व परमानेंट ड्राइविंग लाइसेंस सेवाएँ।", logo: LOGOS.parivahan, external: true },
+          { nameHi: "वाहन सेवा (Vahan)", nameEn: "Vahan Vehicle Portal", url: "https://vahan.parivahan.gov.in/", desc: "वाहन पंजीकरण व संबंधित सेवा पोर्टल।", logo: LOGOS.parivahan, external: true },
+          { nameHi: "IRCTC रेल टिकट पोर्टल", nameEn: "IRCTC Official Portal", url: "https://www.irctc.co.in/", desc: "रेलवे टिकट बुकिंग व यात्रा सेवाएँ।", logo: LOGOS.irctc, external: true },
+          { nameHi: "CPGRAMS जन शिकायत पोर्टल", nameEn: "CPGRAMS Grievance Portal", url: "https://pgportal.gov.in/", desc: "केंद्रीय लोक शिकायत निवारण व ट्रैकिंग।", logo: LOGOS.cpgarms, external: true },
+          { nameHi: "राष्ट्रीय उपभोक्ता हेल्पलाइन (NCH)", nameEn: "National Consumer Helpline", url: "https://consumerhelpline.gov.in/", desc: "उपभोक्ता शिकायत व सहायता पोर्टल।", logo: LOGOS.indiaEmblem, external: true },
+          { nameHi: "PM मातृ वंदना योजना (PMMVY)", nameEn: "PMMVY Portal", url: "https://pmmvy.wcd.gov.in/", desc: "मातृ वंदना योजना की जानकारी व पोर्टल।", logo: LOGOS.pmmvy, external: true },
+          { nameHi: "राष्ट्रीय स्वास्थ्य प्राधिकरण (NHA)", nameEn: "National Health Authority", url: "https://nha.gov.in/", desc: "राष्ट्रीय स्वास्थ्य योजनाओं का आधिकारिक पोर्टल।", logo: LOGOS.nha, external: true }
+        ]
+      },
+      {
+        id: "rajasthan",
+        heading: "राजस्थान सरकार के मुख्य पोर्टल व राज्य योजनाएँ (Rajasthan Portals & State Schemes)",
+        items: [
+          { nameHi: "राजस्थान स्टेट पोर्टल", nameEn: "Rajasthan State Portal", url: "https://rajasthan.gov.in/", desc: "राजस्थान सरकार की योजनाओं, विभागों व सेवाओं का मुख्य पोर्टल।", logo: LOGOS.jansoochna, external: true },
+          { nameHi: "राजस्थान SSO लॉगिन", nameEn: "Rajasthan Single Sign-On (SSO)", url: "https://sso.rajasthan.gov.in/", desc: "राजस्थान की विभिन्न ऑनलाइन सेवाओं व भर्तियों के लिए SSO लॉगिन।", logo: LOGOS.sso, external: true },
+          { nameHi: "ई-मित्र राजस्थान पोर्टल", nameEn: "e-Mitra Rajasthan Portal", url: "https://emitra.rajasthan.gov.in/", desc: "ई-मित्र सेवाओं, फॉर्म व स्टेटस से जुड़ा पोर्टल।", logo: LOGOS.emitra, external: true },
+          { nameHi: "राजस्थान संपर्क पोर्टल (181)", nameEn: "Rajasthan Sampark Portal", url: "https://sampark.rajasthan.gov.in/", desc: "शिकायत दर्ज करने व स्टेटस ट्रैक करने का पोर्टल।", logo: LOGOS.jansoochna, external: true },
+          { nameHi: "जन सूचना पोर्टल राजस्थान", nameEn: "Jan Soochna Portal Rajasthan", url: "https://jansoochna.rajasthan.gov.in/", desc: "विभागीय योजनाओं व सूचनाओं की पारदर्शी जानकारी।", logo: LOGOS.jansoochna, external: true },
+          { nameHi: "अपना खाता (राजस्थान भू-अभिलेख)", nameEn: "Apna Khata Rajasthan Land Records", url: "https://apnakhata.rajasthan.gov.in/", desc: "जमाबंदी नकल, खसरा विवरण व भू-अभिलेख पोर्टल।", logo: LOGOS.apnakhata, external: true },
+          { nameHi: "राजकाज (RajKaj)", nameEn: "RajKaj Portal Rajasthan", url: "https://rajkaj.rajasthan.gov.in/", desc: "राजस्थान प्रशासनिक व ई-गवर्नेंस पोर्टल।", logo: LOGOS.rajkaj, external: true },
+          { nameHi: "सामाजिक न्याय एवं अधिकारिता विभाग", nameEn: "Social Justice & Empowerment Dept.", url: "https://sje.rajasthan.gov.in/", desc: "पेंशन, पालनहार, छात्रवृत्ति व सामाजिक सुरक्षा योजनाएँ।", logo: LOGOS.jansoochna, external: true },
+          { nameHi: "राज किसान साथी (कृषि राजस्थान)", nameEn: "RajKisan Sathi Rajasthan", url: "https://rajkisan.rajasthan.gov.in/", desc: "कृषि अनुदान, किसान सेवाओं व योजनाओं का पोर्टल।", logo: LOGOS.apnakhata, external: true },
+          { nameHi: "राजस्थान युवा / रोज़गार पोर्टल", nameEn: "Rajasthan Employment / Youth Info", url: "https://employment.livelihoods.rajasthan.gov.in/", desc: "रोज़गार व बेरोज़गारी भत्ता से जुड़ा विभागीय पोर्टल।", logo: LOGOS.rajkaj, external: true },
+          { nameHi: "RPSC (राजस्थान लोक सेवा आयोग)", nameEn: "Rajasthan Public Service Commission", url: "https://rpsc.rajasthan.gov.in/", desc: "RPSC परीक्षाओं, विज्ञप्तियों व परिणामों का पोर्टल।", logo: LOGOS.rpsc, external: true },
+          { nameHi: "RSSB / RSMSSB (कर्मचारी चयन बोर्ड)", nameEn: "Rajasthan Staff Selection Board", url: "https://rssb.rajasthan.gov.in/", desc: "राजस्थान कर्मचारी चयन बोर्ड भर्ती व परिणाम पोर्टल।", logo: LOGOS.rssb, external: true },
+          { nameHi: "HTE राजस्थान (उच्च शिक्षा विभाग)", nameEn: "Higher Education Rajasthan (HTE)", url: "https://hte.rajasthan.gov.in/", desc: "कॉलेज प्रवेश, छात्रवृत्ति व उच्च शिक्षा पोर्टल।", logo: LOGOS.shaladarpan, external: true },
+          { nameHi: "शालेय शिक्षा / शाला दर्पण राजस्थान", nameEn: "Shala Darpan Rajasthan", url: "https://rajshaladarpan.nic.in/", desc: "विद्यालयी शिक्षा, प्रवेश व विद्यार्थी पोर्टल।", logo: LOGOS.shaladarpan, external: true },
+          { nameHi: "चिकित्सा एवं स्वास्थ्य विभाग राजस्थान", nameEn: "Medical & Health Dept. Rajasthan", url: "https://rajswasthya.nic.in/", desc: "राजस्थान स्वास्थ्य सेवाओं व विभागीय सूचनाओं का पोर्टल।", logo: LOGOS.nha, external: true },
+          { nameHi: "JVVNL (जयपुर विद्युत वितरण निगम)", nameEn: "Jaipur Discom (JVVNL)", url: "https://energy.rajasthan.gov.in/jvvnl", desc: "बिजली बिल व उपभोक्ता सेवाओं से जुड़ा विभागीय पोर्टल।", logo: LOGOS.jvvnl, external: true },
+          { nameHi: "PHED राजस्थान (जन स्वास्थ्य अभियांत्रिकी)", nameEn: "PHED Rajasthan Water Supply", url: "https://phed.rajasthan.gov.in/", desc: "पेयजल व जल विभाग से जुड़ी आधिकारिक वेबसाइट।", logo: LOGOS.phed, external: true },
+          { nameHi: "राजस्थान पुलिस (Police Citizen Portal)", nameEn: "Rajasthan Police Official Portal", url: "https://police.rajasthan.gov.in/", desc: "पुलिस सेवाओं व नागरिक जानकारी का पोर्टल।", logo: LOGOS.police, external: true },
+          { nameHi: "राज-ई-ज्ञान / IT&C राजस्थान", nameEn: "DoIT&C Rajasthan Portal", url: "https://doitc.rajasthan.gov.in/", desc: "सूचना प्रौद्योगिकी व संचार विभाग राजस्थान।", logo: LOGOS.rajkaj, external: true },
+          { nameHi: "उद्योग एवं वाणिज्य विभाग राजस्थान", nameEn: "Industries Dept. Rajasthan", url: "https://industries.rajasthan.gov.in/", desc: "उद्यम, MYSY व औद्योगिक योजनाओं से जुड़ी विभागीय जानकारी।", logo: LOGOS.udyam, external: true }
+        ]
+      }
+    ];
+
+    const containerEl = document.getElementById("dynamicPortalsContainer");
+    const searchInputEl = document.getElementById("portalSearchInput");
+    const noMatchEl = document.getElementById("noPortalMatchMsg");
+    const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+
+    let currentFilter = "all";
+
+    function renderPortals() {
+      const q = (searchInputEl ? searchInputEl.value : "").trim().toLowerCase();
+      let totalRendered = 0;
+
+      const htmlParts = portalGroups.map(group => {
+        if (currentFilter !== "all" && currentFilter !== group.id) return "";
+
+        const matchedItems = group.items.filter(item => {
+          if (!q) return true;
+          const hay = `${item.nameHi} ${item.nameEn} ${item.url} ${item.desc} ${group.heading}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (matchedItems.length === 0) return "";
+        totalRendered += matchedItems.length;
+
+        const badgeText =
+          group.id === "myweb" ? "मेरी वेबसाइट / My Website" :
+          group.id === "india" ? "भारत व PM योजना / India & PM" :
+          "राजस्थान व राज्य योजना / Rajasthan";
+
+        const fallbackLogo = group.id === "rajasthan" ? LOGOS.jansoochna : LOGOS.indiaEmblem;
+
+        const cardsHtml = matchedItems.map(item => {
+          const targetAttr = item.external ? `target="_blank" rel="noopener noreferrer"` : "";
+          const bookingParam = encodeURIComponent(`${item.nameHi} (${item.nameEn})`);
+          const bookHref = `index.html?service=${bookingParam}#booking`;
+
+          return `
+            <article class="portal-card" data-cat="${group.id}">
+              <div>
+                <div class="portal-logo-banner">
+                  <img
+                    src="${item.logo || fallbackLogo}"
+                    alt="${item.nameHi} लोगो"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='${fallbackLogo}';"
+                  >
+                </div>
+                <div class="portal-card-body">
+                  <span class="portal-badge">${badgeText}</span>
+                  <h3>${item.nameHi}</h3>
+                  <small class="portal-en">${item.nameEn}</small>
+                  <p class="portal-desc">${item.desc}</p>
+                </div>
+              </div>
+              <div class="portal-card-footer">
+                <div class="portal-actions">
+                  <a href="${item.url}" ${targetAttr} class="portal-link-btn">पोर्टल खोलें / Open ↗</a>
+                  <a href="${bookHref}" class="portal-book-btn">सेवा बुक करें / Book</a>
+                </div>
+                <span class="portal-url-text">${item.url}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <h2 class="portal-group-heading">${group.heading}</h2>
+          <div class="portals-grid">${cardsHtml}</div>
+        `;
+      });
+
+      containerEl.innerHTML = htmlParts.join("");
+      if (noMatchEl) {
+        noMatchEl.style.display = totalRendered === 0 ? "block" : "none";
+      }
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter") || "all";
+        renderPortals();
+      });
+    });
+
+    if (searchInputEl) {
+      searchInputEl.addEventListener("input", renderPortals);
+      searchInputEl.addEventListener("search", renderPortals);
+    }
+
+    renderPortals();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
