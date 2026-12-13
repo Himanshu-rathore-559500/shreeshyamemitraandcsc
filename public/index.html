@@ -14,22 +14,187 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
+ /* 1. हेडर के CTA बटनों को साफ़ और व्यवस्थित रखें */
+.nav {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 10px 12px;
+}
+
+.nav > a:not(.nav-cta) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: var(--clr-navy);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav > a[href="index.html"]:not(.nav-cta),
+.nav > a[href="services.html"]:not(.nav-cta),
+.nav > a[href="about.html"]:not(.nav-cta),
+.nav > a[href="portals.html"]:not(.nav-cta),
+.nav > a[href="contact.html"]:not(.nav-cta),
+a[href^="tel:"] {
+  margin-top: 8px;
+}
+
+.nav > a:not(.nav-cta):hover,
+.nav > a:not(.nav-cta):focus-visible {
+  background: var(--clr-navy);
+  border-color: var(--clr-navy);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(16, 43, 85, 0.22);
+  outline: none;
+}
+
+.nav > a:not(.nav-cta):active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(16, 43, 85, 0.2);
+}
+
+.nav a.nav-cta {
+  background: var(--clr-saffron);
+  border: 1.5px solid #d97706;
+  color: #0f172a;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 8px 15px;
+  font-size: clamp(0.84rem, 0.18vw + 0.78rem, 0.96rem);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(245, 154, 35, 0.25);
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav a.nav-cta:hover,
+.nav a.nav-cta:focus-visible {
+  background: var(--clr-navy);
+  border-color: var(--clr-navy);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(16, 43, 85, 0.28);
+  outline: none;
+}
+
+.nav a.nav-cta:active {
+  transform: translateY(0);
+}
+
+/* Contact के ठीक दाईं ओर Book Now, उसके दाईं ओर Admin Login (लगभग 4 स्पेस दाईं ओर), और उसके नीचे Rajasthan SSO Login */
+.nav-cta-row {
+margin-left: 32px;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav-admin-col {margin-left: 12px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.nav-admin-col > a:first-child {
+  margin-left: 12px;
+}
+.nav-admin-col > a:nth-child(2) {margin-left: 180px;
+  margin-top: -50px;
+}
+
+.nav-admin-col .nav-cta {
+  padding: 6px 13px;
+  font-size: clamp(0.8rem, 0.16vw + 0.75rem, 0.9rem);
+}
+
+@media (max-width: 1100px) {
+  .nav {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+/* 2. Review बटन को फ़ॉर्म के ऊपर आने से बचाएं — नीचे दाईं ओर साफ़ रखें */
+.quick-review-float {
+  position: fixed;
+  right: 16px;
+  bottom: 22px;
+  top: auto;
+  transform: none;
+  z-index: 9985;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--clr-surface);
+  color: var(--clr-navy);
+  border: 2px solid var(--clr-saffron);
+  box-shadow: 0 10px 24px rgba(16, 43, 85, 0.22);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+
+/* WhatsApp बटन के साथ ओवरलैप न हो इसके लिए थोड़ा ऊपर-बाएँ संतुलन */
+.whatsapp-float {
+  bottom: 22px;
+  left: 16px;
+  right: auto;
+}
     :root {
-      --fs-body: clamp(0.95rem, 0.28vw + 0.9rem, 1.15rem);
-      --fs-small: clamp(0.84rem, 0.18vw + 0.8rem, 0.98rem);
-      --fs-h1: clamp(1.75rem, 2.5vw + 1.05rem, 3.05rem);
-      --fs-h2: clamp(1.35rem, 1.5vw + 0.95rem, 2.2rem);
-      --fs-h3: clamp(1.08rem, 0.65vw + 0.92rem, 1.38rem);
+      --font-consumer: "Hind", "Manrope", system-ui, -apple-system, sans-serif;
+      --fs-body: clamp(1rem, 0.28vw + 0.94rem, 1.16rem);
+      --fs-small: clamp(0.88rem, 0.2vw + 0.82rem, 1rem);
+      --fs-h1: clamp(1.85rem, 2.6vw + 1.05rem, 3.1rem);
+      --fs-h2: clamp(1.42rem, 1.55vw + 0.98rem, 2.25rem);
+      --fs-h3: clamp(1.12rem, 0.65vw + 0.95rem, 1.42rem);
       --clr-navy: #102b55;
+      --clr-navy-soft: #1e3a6e;
       --clr-saffron: #f59a23;
-      --clr-saffron-dark: #d97706;
+      --clr-saffron-dark: #c86400;
       --clr-body: #1e293b;
       --clr-muted: #475569;
+      --clr-surface: #ffffff;
+      --clr-surface-alt: #f8fafc;
+      --clr-border: #cbd5e1;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
+      font-family: var(--font-consumer);
       font-size: var(--fs-body);
+      line-height: 1.65;
       color: var(--clr-body);
+      background-color: var(--clr-surface-alt);
+    }
+
+    button,
+    input,
+    select,
+    textarea,
+    a {
+      font-family: var(--font-consumer);
+    }
+
+    .topbar {
+      background: var(--clr-navy);
+      border-bottom: 2px solid var(--clr-saffron);
     }
 
     .topbar .topbar-inner {
@@ -37,17 +202,17 @@
       text-align: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 8px;
-      padding-bottom: 8px;
+      padding-top: 9px;
+      padding-bottom: 9px;
     }
 
     .topbar-appeal-text {
       width: 100%;
       text-align: center;
-      font-size: clamp(0.9rem, 0.35vw + 0.82rem, 1.12rem);
+      font-size: clamp(0.95rem, 0.35vw + 0.86rem, 1.14rem);
       font-weight: 600;
       color: #fef08a;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .topbar-map-link {
@@ -55,27 +220,38 @@
       text-decoration: none;
       font-size: var(--fs-small);
       font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .topbar-map-link:hover {
+      background: rgba(245, 154, 35, 0.25);
+      color: #fef08a;
+    }
+
+    .header {
+      background: var(--clr-surface);
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .brand-copy strong {
-      font-size: clamp(1.05rem, 0.5vw + 0.92rem, 1.32rem);
+      font-size: clamp(1.08rem, 0.5vw + 0.95rem, 1.35rem);
       color: var(--clr-navy);
+      letter-spacing: 0.2px;
     }
 
     .brand-copy small {
-      font-size: clamp(0.72rem, 0.2vw + 0.68rem, 0.86rem);
+      font-size: clamp(0.75rem, 0.2vw + 0.7rem, 0.88rem);
       color: var(--clr-muted);
-    }
-
-    .nav a {
-      font-size: var(--fs-small);
-      color: var(--clr-navy);
+      font-weight: 600;
     }
 
     .hero-content h1 {
       font-size: var(--fs-h1);
       color: #ffffff;
-      line-height: 1.2;
+      line-height: 1.24;
+      font-weight: 700;
     }
 
     .hero-content h1 span {
@@ -83,18 +259,39 @@
     }
 
     .hero-description {
-      font-size: clamp(1rem, 0.4vw + 0.9rem, 1.24rem);
-      color: #e2e8f0;
+      font-size: clamp(1.02rem, 0.4vw + 0.92rem, 1.25rem);
+      color: #f1f5f9;
+      line-height: 1.65;
     }
 
     .hero-points {
       font-size: var(--fs-small);
       color: #fde68a;
+      font-weight: 600;
+    }
+
+    .trust-strip {
+      background: var(--clr-surface);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .trust-grid b {
+      font-size: var(--fs-body);
+      color: var(--clr-navy);
+      display: block;
+    }
+
+    .trust-grid small {
+      font-size: var(--fs-small);
+      color: var(--clr-muted);
+      font-weight: 500;
     }
 
     .section-heading h2 {
       font-size: var(--fs-h2);
       color: var(--clr-navy);
+      line-height: 1.3;
+      font-weight: 700;
     }
 
     .section-heading h2 span {
@@ -104,21 +301,29 @@
     .section-heading p {
       font-size: var(--fs-body);
       color: var(--clr-muted);
+      line-height: 1.65;
     }
 
-    .service-card h3 {
+    .booking-copy h2 {
+      font-size: var(--fs-h2);
+      line-height: 1.28;
+    }
+
+    .booking-copy p,
+    .booking-benefit small {
+      font-size: var(--fs-body);
+      line-height: 1.6;
+    }
+
+    .booking-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: 18px;
+    }
+
+    .form-heading h3 {
       font-size: var(--fs-h3);
       color: var(--clr-navy);
-    }
-
-    .service-card p {
-      font-size: var(--fs-small);
-      color: var(--clr-muted);
-    }
-
-    .service-card a {
-      font-size: var(--fs-small);
-      color: #0f3b82;
       font-weight: 700;
     }
 
@@ -126,6 +331,8 @@
       font-size: var(--fs-small);
       color: var(--clr-navy);
       font-weight: 700;
+      margin-bottom: 6px;
+      display: inline-block;
     }
 
     .form-group input,
@@ -133,13 +340,65 @@
     .form-group textarea {
       font-size: var(--fs-body);
       color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--clr-navy);
+      box-shadow: 0 0 0 3px rgba(16, 43, 85, 0.14);
+    }
+
+    .form-privacy {
+      display: block;
+      margin-top: 10px;
+      font-size: var(--fs-small);
+      color: var(--clr-muted);
+      line-height: 1.5;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 14px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-left: 4px solid var(--clr-saffron);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(16, 43, 85, 0.05);
+    }
+
+    .faq-item summary {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      color: var(--clr-navy);
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .faq-item p {
+      margin-top: 10px;
+      margin-bottom: 0;
+      font-size: var(--fs-body);
+      color: var(--clr-body);
+      line-height: 1.65;
     }
 
     .review-cta-box {
       margin-top: 44px;
-      background: linear-gradient(135deg, #102b55 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, var(--clr-navy) 0%, var(--clr-navy-soft) 100%);
       color: #ffffff;
-      border: 2px solid #f59a23;
+      border: 2px solid var(--clr-saffron);
       border-radius: 18px;
       padding: clamp(20px, 3vw, 34px);
       display: flex;
@@ -152,7 +411,7 @@
 
     .review-cta-stars {
       color: #fbbf24;
-      font-size: clamp(1.2rem, 1vw + 0.95rem, 1.65rem);
+      font-size: clamp(1.25rem, 1vw + 0.95rem, 1.7rem);
       letter-spacing: 3px;
       margin-bottom: 6px;
     }
@@ -161,6 +420,7 @@
       font-size: var(--fs-h2);
       color: #ffffff;
       margin-bottom: 6px;
+      line-height: 1.3;
     }
 
     .review-cta-box p {
@@ -168,44 +428,154 @@
       color: #e2e8f0;
       max-width: 660px;
       margin: 0;
+      line-height: 1.6;
     }
 
     .review-cta-btn {
       font-size: var(--fs-body);
       padding: 12px 22px;
       white-space: nowrap;
-    }
-
-    .quick-review-float {
-      position: fixed;
-      right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 9990;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: clamp(9px, 0.6vw + 7px, 13px) clamp(13px, 1vw + 10px, 18px);
-      border-radius: 999px;
-      background: #ffffff;
-      color: #102b55;
-      border: 2px solid #f59a23;
-      box-shadow: 0 12px 28px rgba(16, 43, 85, 0.24);
-      text-decoration: none;
       font-weight: 700;
-      font-size: var(--fs-small);
     }
 
-    @media (max-width: 640px) {
-      .quick-review-float {
-        top: auto;
-        bottom: 84px;
-        transform: none;
-      }
+    .footer {
+      background: var(--clr-navy);
+      color: #f8fafc;
     }
+
+    .footer .brand-copy strong {
+      color: #ffffff;
+    }
+
+    .footer .brand-copy small {
+      color: #cbd5e1;
+    }
+
+    .footer p,
+    .footer a,
+    .footer b {
+      font-size: var(--fs-small);
+      line-height: 1.65;
+    }
+
+    /* दाईं ओर Review बटन — हल्का बड़ा और साफ़ आकार */
+a.quick-review-float,
+.quick-review-float {
+  position: fixed !important;
+  right: 18px !important;
+  top: 52% !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  transform: translateY(-50%) !important;
+  z-index: 9985 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 11px 18px !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #102b55 !important;
+  border: 2px solid #f59a23 !important;
+  box-shadow: 0 12px 26px rgba(16, 43, 85, 0.24) !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+a.quick-review-float:hover,
+.quick-review-float:hover {
+  background: #102b55 !important;
+  color: #ffffff !important;
+}
+
+/* नीचे दाईं ओर WhatsApp / Call बटन */
+a.bottom-wa-float,
+.bottom-wa-float {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  top: auto !important;
+  left: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  transform: none !important;
+  z-index: 9985 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.32) !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+a.bottom-wa-float:hover,
+.bottom-wa-float:hover {
+  background: #15803d !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 640px) {
+  a.quick-review-float,
+  .quick-review-float {
+    top: auto !important;
+    bottom: 76px !important;
+    right: 14px !important;
+    transform: none !important;
+    padding: 9px 15px !important;
+    font-size: 14px !important;
+  }
+
+  a.bottom-wa-float,
+  .bottom-wa-float {
+    bottom: 16px !important;
+    right: 14px !important;
+    padding: 9px 14px !important;
+    font-size: 13.5px !important;
+  }
+}
+    
   </style>
 </head>
 <body>
+  <a
+    href="https://g.page/r/CZn1i3nVxgv7EBM/review"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Google Review दें"
+    class="quick-review-float"
+  >
+    <span>⭐</span>
+    <span>Review दें ↗</span>
+  </a>
+
+  <a
+    href="https://wa.me/9194687578488"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp पर संपर्क करें"
+    class="bottom-wa-float"
+  >
+    <span>💬</span>
+    <span>WhatsApp</span>
+  </a>
 
   <div class="topbar">
     <div class="container topbar-inner">
@@ -218,7 +588,7 @@
 
   <header class="header">
     <div class="container nav-wrap">
-      <a class="brand" href="#home">
+      <a class="brand" href="index.html">
         <span class="brand-logo">
           <img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" class="brand-logo-img" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; display: block;">
         </span>
@@ -233,14 +603,18 @@
       </button>
 
       <nav class="nav" id="mainNav">
-        <a href="#home">Home</a>
-        <a href="#services">Our Services</a>
-        <a href="#about">About Us</a>
-        <a href="#booking">Appointment</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="#booking">Book Now <span>↗</span></a>
-        <a class="nav-cta" href="/admin.html">Admin Login <span>↗</span></a>
-        <a class="nav-cta" href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer">Rajasthan SSO Login <span>↗</span></a>
+        <a href="index.html">Home</a>
+        <a href="services.html">Our Services</a>
+        <a href="portals.html">Portals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-cta-row">
+          <a class="nav-cta" href="#booking">Book Now <span>↗</span></a>
+          <div class="nav-admin-col">
+            <a class="nav-cta" href="/admin.html">Admin Login <span>↗</span></a>
+            <a class="nav-cta" href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer">Rajasthan SSO Login <span>↗</span></a>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -260,7 +634,7 @@
 
           <div class="hero-actions">
             <a href="#booking" class="btn btn-saffron">अपॉइंटमेंट बुक करें <span>↗</span></a>
-            <a href="#services" class="btn btn-outline">हमारी सेवाएँ देखें</a>
+            <a href="services.html" class="btn btn-outline">हमारी सेवाएँ देखें</a>
             <a href="https://g.page/r/CZn1i3nVxgv7EBM/review" target="_blank" rel="noopener noreferrer" class="btn btn-outline">⭐ Google Review दें</a>
             <a href="/admin.html" class="btn btn-outline">Admin Login</a>
           </div>
@@ -304,7 +678,7 @@
         <div><span class="trust-icon">🏛️</span><div><b>Digital Services</b><small>डिजिटल सेवाएँ</small></div></div>
         <div><span class="trust-icon">📄</span><div><b>Document Help</b><small>दस्तावेज़ सहायता</small></div></div>
         <div><span class="trust-icon">💻</span><div><b>Online Assistance</b><small>ऑनलाइन सहायता</small></div></div>
-        <a href="#customer-support" id="customerSupportLink" style="display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: underline; cursor: pointer;">
+        <a href="#customer-support" id="customerSupportLink" style="display: flex; align-items: center; gap: 10px; color: var(--clr-navy); text-decoration: underline; cursor: pointer;">
           <span class="trust-icon">🤝</span>
           <div><b>Customer Support</b><small>ग्राहक सहयोग ↗</small></div>
         </a>
@@ -370,7 +744,7 @@
               <div class="form-group">
                 <label for="date">अपॉइंटमेंट की तारीख (dd/mm/yy) <em>*</em></label>
                 <input type="date" id="date" name="date" required>
-                <small id="formattedDatePreview" style="display: block; margin-top: 4px; font-weight: 600;">चयनित तारीख (dd/mm/yy): --/--/--</small>
+                <small id="formattedDatePreview" style="display: block; margin-top: 4px; font-weight: 600; color: var(--clr-muted);">चयनित तारीख (dd/mm/yy): --/--/--</small>
               </div>
               <div class="form-group">
                 <label for="time">समय <em>*</em></label>
@@ -402,281 +776,9 @@
       </div>
     </section>
 
-    <section class="section services-section" id="services">
+    <section class="section" style="padding-top: 28px; padding-bottom: 48px;">
       <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">WHAT WE OFFER</span>
-          <h2>हमारी <span>प्रमुख सेवाएँ</span></h2>
-          <p>आपकी जरूरत के अनुसार विभिन्न डिजिटल और ऑनलाइन सेवाओं में सहायता। किसी भी सेवा पर क्लिक करके विवरण व ज़रूरी दस्तावेज़ देखें।</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card" data-service-key="aadhaar">
-            <div class="service-icon icon-blue">🪪</div>
-            <h3>आधार सेवाएँ</h3>
-            <p>आधार से संबंधित उपलब्ध सेवाओं और प्रक्रिया में सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="aadhaar">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="pan">
-            <div class="service-icon icon-orange">📋</div>
-            <h3>पैन कार्ड सेवाएँ</h3>
-            <p>पैन कार्ड आवेदन और संबंधित ऑनलाइन प्रक्रिया में मदद।</p>
-            <a href="#booking" class="service-info-link" data-service-key="pan">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="schemes">
-            <div class="service-icon icon-green">🏛️</div>
-            <h3>सरकारी योजनाएँ</h3>
-            <p>विभिन्न सरकारी योजनाओं की जानकारी और आवेदन सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="schemes">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="certificates">
-            <div class="service-icon icon-purple">📜</div>
-            <h3>प्रमाण पत्र सेवाएँ</h3>
-            <p>उपलब्ध प्रमाण पत्रों के आवेदन की प्रक्रिया में सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="certificates">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="online-forms">
-            <div class="service-icon icon-pink">📝</div>
-            <h3>ऑनलाइन फॉर्म</h3>
-            <p>विभिन्न ऑनलाइन फॉर्म भरने और आवेदन करने में सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="online-forms">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="digital-pay">
-            <div class="service-icon icon-cyan">💳</div>
-            <h3>डिजिटल भुगतान</h3>
-            <p>उपलब्ध डिजिटल भुगतान और ऑनलाइन सेवाओं में सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="digital-pay">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="print-copy">
-            <div class="service-icon icon-yellow">🖨️</div>
-            <h3>प्रिंट एवं फोटो कॉपी</h3>
-            <p>प्रिंटिंग, स्कैनिंग और दस्तावेज़ संबंधी सेवाएँ।</p>
-            <a href="#booking" class="service-info-link" data-service-key="print-copy">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card service-card-highlight" data-service-key="other-services">
-            <div class="service-icon icon-white">✨</div>
-            <h3>अन्य ऑनलाइन सेवाएँ</h3>
-            <p>अन्य उपलब्ध डिजिटल सेवाओं के लिए हमसे संपर्क करें।</p>
-            <a href="#booking" class="service-info-link" data-service-key="other-services">जानकारी लें <span>→</span></a>
-          </article>
-        </div>
-
-        <div class="section-heading" style="margin-top: 40px;">
-          <span class="section-kicker">RAJASTHAN SPECIAL SERVICES</span>
-          <h2>राजस्थान विशेष <span>सेवाएँ व योजनाएँ</span></h2>
-          <p>राजस्थान नागरिकों के लिए जन आधार, राशन, पेंशन, छात्रवृत्ति, बिल व प्रमुख योजनाओं की सहायता।</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card" data-service-key="jan-aadhaar">
-            <div class="service-icon icon-green">👨‍👩‍👧‍👦</div>
-            <h3>जन आधार सेवाएँ</h3>
-            <p>जन आधार पंजीकरण, सदस्य जोड़ना/हटाना और ई-केवाईसी अपडेट।</p>
-            <a href="#booking" class="service-info-link" data-service-key="jan-aadhaar">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="ration-card">
-            <div class="service-icon icon-orange">🌾</div>
-            <h3>राशन कार्ड सेवाएँ</h3>
-            <p>नया राशन कार्ड, खाद्य सुरक्षा आवेदन और नाम सुधार/जोड़ने की मदद।</p>
-            <a href="#booking" class="service-info-link" data-service-key="ration-card">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="pension-scholarship">
-            <div class="service-icon icon-purple">🎓</div>
-            <h3>पेंशन व छात्रवृत्ति सेवाएँ</h3>
-            <p>सामाजिक सुरक्षा पेंशन सत्यापन और छात्रवृत्ति फॉर्म में सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="pension-scholarship">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="utility-bills">
-            <div class="service-icon icon-cyan">⚡</div>
-            <h3>बिजली व पानी बिल सेवाएँ</h3>
-            <p>JVVNL बिजली व PHED पानी बिल भुगतान और नए कनेक्शन आवेदन।</p>
-            <a href="#booking" class="service-info-link" data-service-key="utility-bills">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="ayushman-kisan">
-            <div class="service-icon icon-blue">🏥</div>
-            <h3>आयुष्मान व किसान योजनाएँ</h3>
-            <p>आयुष्मान भारत (PM-JAY) कार्ड व PM-KISAN योजना से जुड़ी सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="ayushman-kisan">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="banking-aeps">
-            <div class="service-icon icon-pink">🏦</div>
-            <h3>बैंकिंग व AEPS सेवाएँ</h3>
-            <p>आधार बैंकिंग (AEPS), मनी ट्रांसफर, मिनी एटीएम व बीमा सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="banking-aeps">जानकारी लें <span>→</span></a>
-          </article>
-        </div>
-
-        <div class="section-heading" style="margin-top: 40px;">
-          <span class="section-kicker">TRAVEL & TICKETS</span>
-          <h2>यात्रा और <span>टिकट बुकिंग</span></h2>
-          <p>ट्रेन, बस व फ्लाइट टिकट तथा पासपोर्ट अपॉइंटमेंट की सुविधा।</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card" data-service-key="travel-tickets">
-            <div class="service-icon icon-blue">🚆</div>
-            <h3>ट्रेन, बस व फ्लाइट टिकट</h3>
-            <p>IRCTC रेल टिकट, RSRTC बस और फ्लाइट टिकट बुकिंग सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="travel-tickets">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="passport">
-            <div class="service-icon icon-orange">🛂</div>
-            <h3>पासपोर्ट सेवाएँ</h3>
-            <p>नए पासपोर्ट व रिन्यूअल आवेदन तथा PSK अपॉइंटमेंट सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="passport">जानकारी लें <span>→</span></a>
-          </article>
-        </div>
-
-        <div class="section-heading" style="margin-top: 40px;">
-          <span class="section-kicker">BUSINESS & TAX</span>
-          <h2>व्यापार और <span>टैक्स सेवाएँ</span></h2>
-          <p>ITR, GST, व्यापार लाइसेंस और ई-स्टाम्प से जुड़ी सेवाएँ।</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card" data-service-key="itr-gst">
-            <div class="service-icon icon-purple">🧾</div>
-            <h3>ITR व GST सेवाएँ</h3>
-            <p>आयकर रिटर्न (ITR) फाइलिंग, नया GST पंजीकरण व रिटर्न सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="itr-gst">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="business-licence">
-            <div class="service-icon icon-green">🍽️</div>
-            <h3>व्यापार व फूड लाइसेंस सेवाएँ</h3>
-            <p>उद्योग आधार (MSME) और FSSAI फूड लाइसेंस/रजिस्ट्रेशन सहायता।</p>
-            <a href="#booking" class="service-info-link" data-service-key="business-licence">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="estamp-agreement">
-            <div class="service-icon icon-cyan">📄</div>
-            <h3>ई-स्टाम्प व एग्रीमेंट सेवाएँ</h3>
-            <p>ई-स्टाम्प पेपर, रेंट एग्रीमेंट और शपथ पत्र (Affidavit) कार्य।</p>
-            <a href="#booking" class="service-info-link" data-service-key="estamp-agreement">जानकारी लें <span>→</span></a>
-          </article>
-        </div>
-
-        <div class="section-heading" style="margin-top: 40px;">
-          <span class="section-kicker">VALUE-ADDED SERVICES</span>
-          <h2>अन्य उपयोगी <span>सेवाएँ</span></h2>
-          <p>FASTag, रिचार्ज और PVC कार्ड प्रिंटिंग जैसी रोज़मर्रा की सुविधाएँ।</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card" data-service-key="fastag">
-            <div class="service-icon icon-yellow">🛣️</div>
-            <h3>FASTag सेवाएँ</h3>
-            <p>नया फास्टैग जारी करना और फास्टैग रिचार्ज की आसान सुविधा।</p>
-            <a href="#booking" class="service-info-link" data-service-key="fastag">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="recharge">
-            <div class="service-icon icon-pink">📱</div>
-            <h3>मोबाइल व DTH रिचार्ज</h3>
-            <p>सभी नेटवर्क के प्रीपेड/पोस्टपेड मोबाइल और DTH रिचार्ज।</p>
-            <a href="#booking" class="service-info-link" data-service-key="recharge">जानकारी लें <span>→</span></a>
-          </article>
-          <article class="service-card" data-service-key="pvc-lamination">
-            <div class="service-icon icon-blue">💳</div>
-            <h3>PVC कार्ड व लेमिनेशन</h3>
-            <p>आधार, पैन व अन्य कार्ड की PVC प्रिंटिंग और लेमिनेशन सेवा।</p>
-            <a href="#booking" class="service-info-link" data-service-key="pvc-lamination">जानकारी लें <span>→</span></a>
-          </article>
-        </div>
-
-        <div class="section-heading" style="margin-top: 40px;">
-          <span class="section-kicker">OFFICIAL PORTALS</span>
-          <h2>उपयोगी <span>ऑनलाइन पोर्टल लिंक्स</span></h2>
-          <p>ई-मित्र और नागरिक सेवाओं के लिए सीधे आधिकारिक पोर्टल खोलें।</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-icon icon-blue">🔐</div>
-            <h3>Rajasthan SSO Login</h3>
-            <p>राजस्थान SSO पोर्टल पर लॉगिन करने के लिए आधिकारिक लिंक।</p>
-            <a href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer">पोर्टल खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-orange">🔎</div>
-            <h3>PAN Status Check</h3>
-            <p>पैन कार्ड आवेदन की स्थिति ऑनलाइन जाँचें।</p>
-            <a href="https://tin.tin.proteantech.in/pantan/StatusTrack.html" target="_blank" rel="noopener noreferrer">स्टेटस देखें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-green">🚆</div>
-            <h3>IRCTC Agent Login Portal</h3>
-            <p>एजेंट ट्रेन बुकिंग लॉगिन पोर्टल खोलें।</p>
-            <a href="https://www.operations.irctc.co.in/AgentInterface/loginHome.jsf" target="_blank" rel="noopener noreferrer">लॉगिन खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-purple">👵</div>
-            <h3>RajSSP Pension</h3>
-            <p>सामाजिक सुरक्षा पेंशन पोर्टल लॉगिन करें।</p>
-            <a href="https://ssp.rajasthan.gov.in/LoginContent/MidLogin.aspx" target="_blank" rel="noopener noreferrer">पोर्टल खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-pink">🍽️</div>
-            <h3>Food Licence</h3>
-            <p>FSSAI खाद्य लाइसेंस एवं पंजीकरण आवेदन पोर्टल।</p>
-            <a href="https://foscos.fssai.gov.in/apply-for-lic-and-reg" target="_blank" rel="noopener noreferrer">आवेदन खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-cyan">🗳️</div>
-            <h3>Voter ID</h3>
-            <p>मतदाता सेवा पोर्टल पर जाएं।</p>
-            <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer">पोर्टल खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-yellow">🪪</div>
-            <h3>Aadhaar</h3>
-            <p>UIDAI myAadhaar आधिकारिक पोर्टल खोलें।</p>
-            <a href="https://myaadhaarbeta.uidai.gov.in/" target="_blank" rel="noopener noreferrer">Aadhaar <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-blue">📣</div>
-            <h3>Rajasthan Sampark</h3>
-            <p>राजस्थान संपर्क पोर्टल पर शिकायत/प्रतिक्रिया दर्ज करें।</p>
-            <a href="https://sampark.rajasthan.gov.in/" target="_blank" rel="noopener noreferrer">पोर्टल खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-green">👨‍👩‍👧‍👦</div>
-            <h3>Jan Aadhaar</h3>
-            <p>जन आधार पोर्टल से संबंधित जानकारी और सेवाएँ।</p>
-            <a href="https://janaadhaar.rajasthan.gov.in/" target="_blank" rel="noopener noreferrer">पोर्टल खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-orange">🧾</div>
-            <h3>Income Tax Portal</h3>
-            <p>आयकर ई-फ़ाइलिंग आधिकारिक पोर्टल खोलें।</p>
-            <a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer">पोर्टल खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-purple">📁</div>
-            <h3>DigiLocker</h3>
-            <p>डिजिटल दस्तावेज़ सुरक्षित रखने के लिए DigiLocker खोलें।</p>
-            <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener noreferrer">पोर्टल खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-pink">🏦</div>
-            <h3>EPFO Passbook</h3>
-            <p>EPFO सदस्य पासबुक लॉगिन पोर्टल खोलें।</p>
-            <a href="https://passbook.epfindia.gov.in/MemberPassBook/Login" target="_blank" rel="noopener noreferrer">लॉगिन खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-cyan">🚌</div>
-            <h3>RSRTC Online</h3>
-            <p>राजस्थान रोडवेज ऑनलाइन बस टिकट पोर्टल।</p>
-            <a href="https://rsrtconline.rajasthan.gov.in/" target="_blank" rel="noopener noreferrer">पोर्टल खोलें <span>→</span></a>
-          </article>
-          <article class="service-card">
-            <div class="service-icon icon-yellow">🎓</div>
-            <h3>Rajasthan Scholarship</h3>
-            <p>राजस्थान छात्रवृत्ति पोर्टल खोलें।</p>
-            <a href="https://sjms.rajasthan.gov.in/" target="_blank" rel="noopener noreferrer">पोर्टल खोलें <span>→</span></a>
-          </article>
-        </div>
-
-        <p class="service-note">नोट: सभी सेवाएँ संबंधित विभाग की पात्रता, नियमों और उपलब्धता के अनुसार प्रदान की जाती हैं।</p>
-
-        <div class="review-cta-box" id="google-review">
+        <div class="review-cta-box" id="google-review" style="margin-top: 0;">
           <div>
             <div class="review-cta-stars">★★★★★</div>
             <h3>हमें Google पर अपना Review दें!</h3>
@@ -688,100 +790,65 @@
         </div>
       </div>
     </section>
-
-    <section class="why-section" id="about">
-      <div class="container why-grid">
-        <div class="why-art">
-          <div class="art-backdrop"></div>
-          <div class="art-card">
-            <div class="art-logo">✦</div>
-            <span class="art-small">WELCOME TO</span>
-            <h2>SHREE SHYAM</h2>
-            <p>E-MITRA & CSC JAN SEVA KENDRA</p>
-            <div class="art-divider"></div>
-            <span class="art-hindi">सेवा • विश्वास • सहयोग</span>
-          </div>
-          <div class="art-stamp">आपका<br>अपना<br>सेवा केंद्र</div>
-        </div>
-        <div class="why-content">
-          <span class="section-kicker">ABOUT OUR CENTER</span>
-          <h2>डिजिटल सेवाओं को<br><span>बनाएँ आसान।</span></h2>
-          <p>
-            श्री श्याम ई-मित्र एवं CSC जन सेवा केंद्र, मानसरोवर जयपुर में
-            आपका स्वागत है। हमारा उद्देश्य ग्राहकों को डिजिटल और ऑनलाइन
-            सेवाओं के लिए सरल मार्गदर्शन एवं सहायता उपलब्ध कराना है।
-          </p>
-          <div class="why-list">
-            <div><span>✓</span><div><b>सही मार्गदर्शन</b><small>सेवा की प्रक्रिया को समझने में मदद।</small></div></div>
-            <div><span>✓</span><div><b>ग्राहक केंद्रित सेवा</b><small>आपकी जरूरत को प्राथमिकता।</small></div></div>
-            <div><span>✓</span><div><b>आसान अपॉइंटमेंट</b><small>आने से पहले ऑनलाइन समय का अनुरोध।</small></div></div>
-          </div>
-          <a href="#contact" class="btn btn-primary">हमसे संपर्क करें <span>↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-kicker">GET IN TOUCH</span>
-          <h2>हमसे <span>संपर्क करें</span></h2>
-          <p>किसी भी सेवा की जानकारी के लिए हमसे बात करें या केंद्र पर आएँ।</p>
-        </div>
-        <div class="contact-grid">
-          <a class="contact-card" href="tel:94687578488">
-            <span class="contact-icon">📞</span>
-            <small>CALL US</small>
-            <b>94687578488</b>
-            <span>कॉल करने के लिए क्लिक करें →</span>
-          </a>
-          <a class="contact-card" href="tel:9351177062">
-            <span class="contact-icon">📱</span>
-            <small>ALTERNATE NUMBER</small>
-            <b>9351177062</b>
-            <span>कॉल करने के लिए क्लिक करें →</span>
-          </a>
-          <a class="contact-card" href="https://wa.me/9194687578488" target="_blank" rel="noopener">
-            <span class="contact-icon">💬</span>
-            <small>WHATSAPP</small>
-            <b>Chat with us</b>
-            <span>WhatsApp पर संदेश भेजें →</span>
-          </a>
-          <a class="contact-card address-card" href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
-            <span class="contact-icon">📍</span>
-            <small>VISIT OUR CENTER</small>
-            <b>मानसरोवर, जयपुर</b>
-            <span>50/209-210, Shipra Path, Ward 27, Mansarovar Sector 5, Jaipur 302020 • मार्थोमा चर्च के पास ↗</span>
-          </a>
-        </div>
-        <div class="address-banner">
-          <div>
-            <span class="address-pin">📍</span>
-            <div>
-              <b>हमारे केंद्र का पता</b>
-              <p>50/209-210, Shipra Path, Ward 27, Mansarovar Sector 5, Mansarovar, Jaipur, Rajasthan 302020</p>
-              <small>पहचान: मार्थोमा चर्च के पास, चर्च की बाईं तरफ वाली गली में, दूसरा मकान।</small>
-            </div>
-          </div>
-          <a href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Google Maps पर देखें ↗
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
+
+  <section class="section" id="faq" style="padding-top: 24px; padding-bottom: 44px;">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-kicker">HELP & TIMING</span>
+        <h2>अक्सर पूछे जाने वाले <span>सवाल (FAQ)</span></h2>
+        <p>केंद्र के समय और सेवाओं से जुड़ी सामान्य जानकारी।</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>केंद्र का समय और पता क्या है?</summary>
+          <p>
+            हमारा केंद्र मानसरोवर सेक्टर 5, शिप्रा पथ, वार्ड 27, जयपुर (मार्थोमा चर्च के पास) में स्थित है। समय व उपलब्धता के लिए कॉल या WhatsApp पर पुष्टि कर सकते हैं।
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>क्या आने से पहले अपॉइंटमेंट लेना ज़रूरी है?</summary>
+          <p>
+            अपॉइंटमेंट लेने से आपके काम और दस्तावेज़ों की पहले से तैयारी हो जाती है, जिससे आपका समय बचता है।
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>काम करवाते समय क्या साथ लाना चाहिए?</summary>
+          <p>
+            संबंधित सेवा के मान्य पहचान/निवास/अन्य दस्तावेज़, फ़ोटो और OTP के लिए सक्रिय मोबाइल नंबर साथ लाना उपयोगी रहता है।
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="container footer-main">
       <div class="footer-brand">
-        <a class="brand footer-logo" href="#home">
+        <a class="brand footer-logo" href="index.html">
           <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" class="brand-logo-img" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; display: block;"></span>
           <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA & CSC JAN SEVA KENDRA</small></span>
         </a>
         <p>आपकी हर डिजिटल जरूरत के लिए सरल मार्गदर्शन और भरोसेमंद सहायता।</p>
       </div>
-      <div class="footer-links"><b>Quick Links</b><a href="#home">Home</a><a href="#services">Our Services</a><a href="#about">About Us</a><a href="#booking">Appointment</a></div>
-      <div class="footer-links"><b>Contact</b><a href="tel:94687578488">94687578488</a><a href="tel:9351177062">9351177062</a><a href="https://wa.me/9194687578488" target="_blank" rel="noopener">WhatsApp</a><a href="#contact">Our Location</a></div>
+      <div class="footer-links">
+        <b>Quick Links</b>
+        <a href="index.html">Home</a>
+        <a href="services.html">Our Services</a>
+        <a href="portals.html">Portals</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <b>Contact</b>
+        <a href="tel:94687578488">94687578488</a>
+        <a href="tel:9351177062">9351177062</a>
+        <a href="https://wa.me/9194687578488" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="contact.html">Our Location</a>
+      </div>
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
@@ -795,17 +862,17 @@
 
   <!-- Customer Support Details Pop-up -->
   <div id="customerSupportModal" style="display: none; position: fixed; inset: 0; background: rgba(12, 35, 70, 0.65); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
-    <div style="background: #ffffff; color: #17243a; width: 100%; max-width: 430px; border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); position: relative;">
+    <div style="background: #ffffff; color: #17243a; width: 100%; max-width: 430px; border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); position: relative; font-size: var(--fs-body);">
       <button type="button" id="closeSupportModal" aria-label="बंद करें" style="position: absolute; top: 14px; right: 14px; border: 0; background: #eef2f7; color: #17243a; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; cursor: pointer;">✕</button>
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
         <img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 56px; height: 56px; object-fit: cover; border-radius: 50%; border: 2px solid #f59a23;">
         <div>
           <small style="display: block; font-weight: 700; color: #5b6b84;">CUSTOMER SUPPORT / ग्राहक सहयोग</small>
-          <h3 style="margin: 2px 0 0; font-size: 20px; color: #102b55;">Himanshu Rathore</h3>
+          <h3 style="margin: 2px 0 0; font-size: var(--fs-h3); color: #102b55;">Himanshu Rathore</h3>
           <small style="color: #4b5d78;">Shree Shyam E-Mitra & CSC Jan Seva Kendra</small>
         </div>
       </div>
-      <div style="display: grid; gap: 10px; font-size: 14px;">
+      <div style="display: grid; gap: 10px; font-size: var(--fs-small);">
         <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
           <b>नाम:</b> Himanshu Rathore
         </div>
@@ -826,45 +893,6 @@
     </div>
   </div>
 
-  <!-- Service Details & Required Documents Modal Pop-up -->
-  <div class="service-modal-backdrop" id="serviceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalServiceTitle">
-    <div class="service-modal-dialog">
-      <div class="service-modal-header">
-        <div class="service-modal-title-wrap">
-          <span class="service-modal-badge" id="modalServiceIcon">🪪</span>
-          <div>
-            <span class="service-modal-kicker" id="modalServiceEnglish">SERVICE DETAILS</span>
-            <h3 id="modalServiceTitle">सेवा का नाम</h3>
-          </div>
-        </div>
-        <button type="button" class="service-modal-close" id="closeServiceModal" aria-label="बंद करें">✕</button>
-      </div>
-
-      <div class="service-modal-body">
-        <div class="modal-tabs" role="tablist">
-          <button type="button" class="modal-tab active" data-modal-tab="overview">योजना व सेवा विवरण / Overview</button>
-          <button type="button" class="modal-tab" data-modal-tab="documents">ज़रूरी दस्तावेज़ / Required Docs</button>
-        </div>
-
-        <div class="modal-tab-panel active" id="panelOverview">
-          <p class="modal-desc-hi" id="modalDescHi"></p>
-          <p class="modal-desc-en" id="modalDescEn"></p>
-        </div>
-
-        <div class="modal-tab-panel" id="panelDocuments">
-          <p class="modal-docs-note">कृपया अपॉइंटमेंट या केंद्र पर आते समय नीचे दिए गए दस्तावेज़ साथ लाएँ (Bring these documents when visiting):</p>
-          <ul class="modal-docs-list" id="modalDocsList"></ul>
-        </div>
-      </div>
-
-      <div class="service-modal-footer">
-        <button type="button" class="btn btn-outline modal-docs-btn" id="openDocsTabBtn">ज़रूरी दस्तावेज़ देखें</button>
-        <a href="https://wa.me/9194687578488" target="_blank" rel="noopener noreferrer" class="btn btn-outline modal-wa-btn" id="modalWhatsAppDocsBtn">💬 WhatsApp पर दस्तावेज़ पूछें</a>
-        <a href="#booking" class="btn btn-saffron" id="modalBookBtn">अपॉइंटमेंट बुक करें <span>→</span></a>
-      </div>
-    </div>
-  </div>
-
   <a
     href="https://g.page/r/CZn1i3nVxgv7EBM/review"
     target="_blank"
@@ -876,6 +904,76 @@
     <span>Review दें ↗</span>
   </a>
 
+  <script>
+    (function prefillServiceFromUrl() {
+      const hash = window.location.hash || "";
+      const queryPart = hash.includes("?") ? hash.split("?")[1] : window.location.search.replace(/^\?/, "");
+      if (!queryPart) return;
+
+      const params = new URLSearchParams(queryPart);
+      const selectedService = params.get("service");
+      if (!selectedService) return;
+
+      const serviceSelect = document.getElementById("bookingServiceSelect") || document.getElementById("service");
+      const serviceInput = document.getElementById("bookingServiceInput");
+
+      if (serviceSelect) {
+        let matchedOption = Array.from(serviceSelect.options).find(
+          opt => opt.value === selectedService || opt.textContent.trim() === selectedService
+        );
+        if (!matchedOption) {
+          matchedOption = document.createElement("option");
+          matchedOption.value = selectedService;
+          matchedOption.textContent = selectedService;
+          serviceSelect.appendChild(matchedOption);
+        }
+        serviceSelect.value = matchedOption.value;
+      }
+
+      if (serviceInput) {
+        serviceInput.value = selectedService;
+      }
+    })();
+
+    (function setupWhatsAppBookingButton() {
+      const form = document.getElementById("appointmentForm");
+      if (!form) return;
+
+      const submitBtn = document.getElementById("submitBtn");
+      if (submitBtn && !document.getElementById("sendWhatsAppBookingBtn")) {
+        const waBtn = document.createElement("button");
+        waBtn.type = "button";
+        waBtn.id = "sendWhatsAppBookingBtn";
+        waBtn.className = "btn btn-outline";
+        waBtn.style.marginTop = "10px";
+        waBtn.style.width = "100%";
+        waBtn.textContent = "💬 WhatsApp पर अपॉइंटमेंट विवरण भेजें";
+        submitBtn.insertAdjacentElement("afterend", waBtn);
+
+        waBtn.addEventListener("click", function () {
+          const name = (document.getElementById("name")?.value || "").trim();
+          const mobile = (document.getElementById("mobile")?.value || "").trim();
+          const service = (document.getElementById("service")?.value || "").trim();
+          const date = (document.getElementById("date")?.value || "").trim();
+          const time = (document.getElementById("time")?.value || "").trim();
+          const message = (document.getElementById("message")?.value || "").trim();
+
+          const text =
+            "नमस्ते श्री श्याम ई-मित्र (मानसरोवर, जयपुर),\n" +
+            "मुझे अपॉइंटमेंट के लिए जानकारी भेजनी है:\n" +
+            "• नाम: " + (name || "-") + "\n" +
+            "• मोबाइल: " + (mobile || "-") + "\n" +
+            "• सेवा: " + (service || "-") + "\n" +
+            "• तारीख: " + (date || "-") + "\n" +
+            "• समय: " + (time || "-") +
+            (message ? "\n• अतिरिक्त जानकारी: " + message : "");
+
+          const url = "https://wa.me/9194687578488?text=" + encodeURIComponent(text);
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      }
+    })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
