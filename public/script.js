@@ -1,5 +1,94 @@
 (function () {
-  const WHATSAPP_NUMBER = "919468578488";
+  const WHATSAPP_NUMBER = "9194687578488";
+
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Customer Support लिंक क्लिक करने पर डिटेल कार्ड/मोडल खोलना
+  const customerSupportLink = document.getElementById("customerSupportLink");
+  const customerSupportModal = document.getElementById("customerSupportModal");
+  const closeSupportModal = document.getElementById("closeSupportModal");
+
+  function openCustomerSupportModal(e) {
+    if (e) e.preventDefault();
+    if (!customerSupportModal) return;
+    customerSupportModal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCustomerSupportModal() {
+    if (!customerSupportModal) return;
+    customerSupportModal.style.display = "none";
+    document.body.style.overflow = "";
+  }
+
+  if (customerSupportLink) {
+    customerSupportLink.addEventListener("click", openCustomerSupportModal);
+  }
+  if (closeSupportModal) {
+    closeSupportModal.addEventListener("click", closeCustomerSupportModal);
+  }
+  if (customerSupportModal) {
+    customerSupportModal.addEventListener("click", (e) => {
+      if (e.target === customerSupportModal) {
+        closeCustomerSupportModal();
+      }
+    });
+  }
+
+  function isoToDdMmYy(isoValue) {
+    if (!isoValue || !/^\d{4}-\d{2}-\d{2}$/.test(isoValue)) return "";
+    const [yyyy, mm, dd] = isoValue.split("-");
+    return `${dd}/${mm}/${yyyy.slice(-2)}`;
+  }
+
+  function getTodayIso() {
+    const now = new Date();
+    const yyyy = String(now.getFullYear());
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  const dateInput = document.getElementById("date");
+  const formattedDatePreview = document.getElementById("formattedDatePreview");
+
+  function syncFormattedDate() {
+    if (!dateInput) return;
+    const formatted = isoToDdMmYy(dateInput.value);
+    if (formattedDatePreview) {
+      formattedDatePreview.textContent = `चयनित तारीख (dd/mm/yy): ${formatted || "--/--/--"}`;
+    }
+  }
+
+  if (dateInput) {
+    const todayIso = getTodayIso();
+    dateInput.min = todayIso;
+    if (!dateInput.value) {
+      dateInput.value = todayIso;
+    }
+    syncFormattedDate();
+    dateInput.addEventListener("change", syncFormattedDate);
+    dateInput.addEventListener("input", syncFormattedDate);
+  }
 
   const SERVICES_POPUP_DATA = {
     aadhaar: {
@@ -333,9 +422,8 @@
   const panelOverview = document.getElementById("panelOverview");
   const panelDocuments = document.getElementById("panelDocuments");
 
-  if (!modal) return;
-
   function switchTab(tabName) {
+    if (!modal) return;
     tabs.forEach((t) => t.classList.toggle("active", t.dataset.modalTab === tabName));
     if (panelOverview && panelDocuments) {
       panelOverview.classList.toggle("active", tabName === "overview");
@@ -344,6 +432,7 @@
   }
 
   function openServiceModal(key, initialTab = "overview") {
+    if (!modal) return;
     const data = SERVICES_POPUP_DATA[key];
     if (!data) return;
 
@@ -382,6 +471,7 @@
   }
 
   function closeServiceModal() {
+    if (!modal) return;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -420,15 +510,22 @@
     closeBtn.addEventListener("click", closeServiceModal);
   }
 
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      closeServiceModal();
-    }
-  });
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeServiceModal();
+      }
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("is-open")) {
-      closeServiceModal();
+    if (e.key === "Escape") {
+      if (modal && modal.classList.contains("is-open")) {
+        closeServiceModal();
+      }
+      if (customerSupportModal && customerSupportModal.style.display === "flex") {
+        closeCustomerSupportModal();
+      }
     }
   });
 
@@ -443,6 +540,88 @@
         }
       }
       closeServiceModal();
+    });
+  }
+
+  const bookingForm = document.getElementById("appointmentForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const formMessage = document.getElementById("formMessage");
+
+  function showWhatsAppOption(data) {
+    if (!formMessage) return;
+    const containerId = "bookingInstantAlertActions";
+    let box = document.getElementById(containerId);
+    if (!box) {
+      box = document.createElement("div");
+      box.id = containerId;
+      box.style.marginTop = "10px";
+      box.style.display = "flex";
+      box.style.gap = "8px";
+      box.style.flexWrap = "wrap";
+      formMessage.insertAdjacentElement("afterend", box);
+    }
+
+    const lines = [
+      "नई अपॉइंटमेंट रिक्वेस्ट (Shree Shyam E-Mitra):",
+      `नाम: ${data.name}`,
+      `मोबाइल: ${data.mobile}`,
+      `सेवा: ${data.service}`,
+      `तारीख (dd/mm/yy): ${data.date}`,
+      `समय: ${data.time}`,
+      data.message ? `अतिरिक्त जानकारी: ${data.message}` : ""
+    ].filter(Boolean).join("\n");
+
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
+
+    box.innerHTML = `
+      <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 8px 14px; font-size: 13px;">
+        💬 WhatsApp पर भेजें
+      </a>
+    `;
+  }
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const rawDate = dateInput?.value.trim() || "";
+      const ddMmYyDate = isoToDdMmYy(rawDate) || rawDate;
+
+      const payload = {
+        name: document.getElementById("name")?.value.trim() || "",
+        mobile: document.getElementById("mobile")?.value.trim() || "",
+        service: document.getElementById("service")?.value.trim() || "",
+        date: ddMmYyDate,
+        time: document.getElementById("time")?.value.trim() || "",
+        message: document.getElementById("message")?.value.trim() || ""
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (formMessage) {
+        formMessage.textContent = "अपॉइंटमेंट रिक्वेस्ट Admin Panel के लिए दर्ज की जा रही है...";
+      }
+
+      try {
+        const res = await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json().catch(() => ({}));
+
+        if (formMessage) {
+          formMessage.textContent = res.ok && result.success
+            ? `आपकी अपॉइंटमेंट रिक्वेस्ट (${ddMmYyDate}) Admin Panel में दर्ज हो गई है। WhatsApp विकल्प नीचे उपलब्ध है:`
+            : (result.message || "रिक्वेस्ट भेजी गई। WhatsApp विकल्प नीचे उपलब्ध है:");
+        }
+      } catch (_err) {
+        if (formMessage) {
+          formMessage.textContent = "सर्वर से संपर्क नहीं हो सका, लेकिन आप नीचे WhatsApp विकल्प से विवरण भेज सकते हैं:";
+        }
+      } finally {
+        showWhatsAppOption(payload);
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 })();
