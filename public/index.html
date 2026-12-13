@@ -13,13 +13,204 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --fs-body: clamp(0.95rem, 0.28vw + 0.9rem, 1.15rem);
+      --fs-small: clamp(0.84rem, 0.18vw + 0.8rem, 0.98rem);
+      --fs-h1: clamp(1.75rem, 2.5vw + 1.05rem, 3.05rem);
+      --fs-h2: clamp(1.35rem, 1.5vw + 0.95rem, 2.2rem);
+      --fs-h3: clamp(1.08rem, 0.65vw + 0.92rem, 1.38rem);
+      --clr-navy: #102b55;
+      --clr-saffron: #f59a23;
+      --clr-saffron-dark: #d97706;
+      --clr-body: #1e293b;
+      --clr-muted: #475569;
+    }
+
+    body {
+      font-size: var(--fs-body);
+      color: var(--clr-body);
+    }
+
+    .topbar .topbar-inner {
+      justify-content: center;
+      text-align: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .topbar-appeal-text {
+      width: 100%;
+      text-align: center;
+      font-size: clamp(0.9rem, 0.35vw + 0.82rem, 1.12rem);
+      font-weight: 600;
+      color: #fef08a;
+      line-height: 1.45;
+    }
+
+    .topbar-map-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: var(--fs-small);
+      font-weight: 700;
+    }
+
+    .brand-copy strong {
+      font-size: clamp(1.05rem, 0.5vw + 0.92rem, 1.32rem);
+      color: var(--clr-navy);
+    }
+
+    .brand-copy small {
+      font-size: clamp(0.72rem, 0.2vw + 0.68rem, 0.86rem);
+      color: var(--clr-muted);
+    }
+
+    .nav a {
+      font-size: var(--fs-small);
+      color: var(--clr-navy);
+    }
+
+    .hero-content h1 {
+      font-size: var(--fs-h1);
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .hero-content h1 span {
+      color: #fbbf24;
+    }
+
+    .hero-description {
+      font-size: clamp(1rem, 0.4vw + 0.9rem, 1.24rem);
+      color: #e2e8f0;
+    }
+
+    .hero-points {
+      font-size: var(--fs-small);
+      color: #fde68a;
+    }
+
+    .section-heading h2 {
+      font-size: var(--fs-h2);
+      color: var(--clr-navy);
+    }
+
+    .section-heading h2 span {
+      color: var(--clr-saffron-dark);
+    }
+
+    .section-heading p {
+      font-size: var(--fs-body);
+      color: var(--clr-muted);
+    }
+
+    .service-card h3 {
+      font-size: var(--fs-h3);
+      color: var(--clr-navy);
+    }
+
+    .service-card p {
+      font-size: var(--fs-small);
+      color: var(--clr-muted);
+    }
+
+    .service-card a {
+      font-size: var(--fs-small);
+      color: #0f3b82;
+      font-weight: 700;
+    }
+
+    .form-group label {
+      font-size: var(--fs-small);
+      color: var(--clr-navy);
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-size: var(--fs-body);
+      color: #0f172a;
+    }
+
+    .review-cta-box {
+      margin-top: 44px;
+      background: linear-gradient(135deg, #102b55 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 2px solid #f59a23;
+      border-radius: 18px;
+      padding: clamp(20px, 3vw, 34px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 14px 32px rgba(16, 43, 85, 0.2);
+    }
+
+    .review-cta-stars {
+      color: #fbbf24;
+      font-size: clamp(1.2rem, 1vw + 0.95rem, 1.65rem);
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    .review-cta-box h3 {
+      font-size: var(--fs-h2);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .review-cta-box p {
+      font-size: var(--fs-body);
+      color: #e2e8f0;
+      max-width: 660px;
+      margin: 0;
+    }
+
+    .review-cta-btn {
+      font-size: var(--fs-body);
+      padding: 12px 22px;
+      white-space: nowrap;
+    }
+
+    .quick-review-float {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 9990;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(9px, 0.6vw + 7px, 13px) clamp(13px, 1vw + 10px, 18px);
+      border-radius: 999px;
+      background: #ffffff;
+      color: #102b55;
+      border: 2px solid #f59a23;
+      box-shadow: 0 12px 28px rgba(16, 43, 85, 0.24);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: var(--fs-small);
+    }
+
+    @media (max-width: 640px) {
+      .quick-review-float {
+        top: auto;
+        bottom: 84px;
+        transform: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="container topbar-inner" style="justify-content: center; text-align: center; flex-wrap: wrap; gap: 10px;">
-      <span style="width: 100%; text-align: center;">कृपया हमें एक बार सेवा का अवसर ज़रूर दें। हम अपनी तरफ़ से आपके काम को सुलझाने और सही मार्गदर्शन देने का पूरा प्रयास करेंगे।</span>
-      <a href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
+    <div class="container topbar-inner">
+      <span class="topbar-appeal-text">कृपया हमें एक बार सेवा का अवसर ज़रूर दें। हम अपनी तरफ़ से आपके काम को सुलझाने और सही मार्गदर्शन देने का पूरा प्रयास करेंगे।</span>
+      <a href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="topbar-map-link">
         📍 Map (मानसरोवर, जयपुर) ↗
       </a>
     </div>
@@ -70,6 +261,7 @@
           <div class="hero-actions">
             <a href="#booking" class="btn btn-saffron">अपॉइंटमेंट बुक करें <span>↗</span></a>
             <a href="#services" class="btn btn-outline">हमारी सेवाएँ देखें</a>
+            <a href="https://g.page/r/CZn1i3nVxgv7EBM/review" target="_blank" rel="noopener noreferrer" class="btn btn-outline">⭐ Google Review दें</a>
             <a href="/admin.html" class="btn btn-outline">Admin Login</a>
           </div>
 
@@ -483,6 +675,17 @@
         </div>
 
         <p class="service-note">नोट: सभी सेवाएँ संबंधित विभाग की पात्रता, नियमों और उपलब्धता के अनुसार प्रदान की जाती हैं।</p>
+
+        <div class="review-cta-box" id="google-review">
+          <div>
+            <div class="review-cta-stars">★★★★★</div>
+            <h3>हमें Google पर अपना Review दें!</h3>
+            <p>यदि आपको हमारी सेवा, मार्गदर्शन या कार्यशैली पसंद आई हो, तो कृपया Google पर अपना मूल्यवान रिव्यू ज़रूर दें।</p>
+          </div>
+          <a href="https://g.page/r/CZn1i3nVxgv7EBM/review" target="_blank" rel="noopener noreferrer" class="btn btn-saffron review-cta-btn">
+            ⭐ Google Review दें <span>↗</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -661,16 +864,18 @@
       </div>
     </div>
   </div>
+
   <a
-     href="https://wa.me/9194687578488"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="Fast Assistance Quick support"
-     style="position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 9990; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; background: #ffffff; color: #102b55; border: 2px solid #f59a23; box-shadow: 0 12px 28px rgba(16, 43, 85, 0.24); text-decoration: none; font-weight: 700; font-size: 13px;"
-   >
-  <span>⚡</span>
-  <span>Quick support ↗</span>
-</a>
+    href="https://g.page/r/CZn1i3nVxgv7EBM/review"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Google Review दें"
+    class="quick-review-float"
+  >
+    <span>⭐</span>
+    <span>Review दें ↗</span>
+  </a>
+
   <script src="script.js"></script>
 </body>
 </html>
