@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Shree Shyam E-Mitra and CSC Jan Seva Kendra, Mansarovar Jaipur. Online government services, digital services and appointment booking.">
   <meta name="theme-color" content="#102b55">
-  <title>Shree Shyam E-Mitra | CSC Jan Seva Kendra Jaipur</title>
+  <title>Shree Shyam E-Mitra | Jaipur</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="apple-touch-icon" href="logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,8 +27,7 @@
     <div class="container nav-wrap">
       <a class="brand" href="#home">
         <span class="brand-logo">
-          <span class="logo-sun">✦</span>
-          <span class="logo-text">SS</span>
+          <img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" class="brand-logo-img" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; display: block;">
         </span>
         <span class="brand-copy">
           <strong>SHREE SHYAM</strong>
@@ -109,7 +111,10 @@
         <div><span class="trust-icon">🏛️</span><div><b>Digital Services</b><small>डिजिटल सेवाएँ</small></div></div>
         <div><span class="trust-icon">📄</span><div><b>Document Help</b><small>दस्तावेज़ सहायता</small></div></div>
         <div><span class="trust-icon">💻</span><div><b>Online Assistance</b><small>ऑनलाइन सहायता</small></div></div>
-        <div><span class="trust-icon">🤝</span><div><b>Customer Support</b><small>ग्राहक सहयोग</small></div></div>
+        <a href="#customer-support" id="customerSupportLink" style="display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: underline; cursor: pointer;">
+          <span class="trust-icon">🤝</span>
+          <div><b>Customer Support</b><small>ग्राहक सहयोग ↗</small></div>
+        </a>
       </div>
     </section>
 
@@ -170,8 +175,9 @@
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label for="date">अपॉइंटमेंट की तारीख <em>*</em></label>
+                <label for="date">अपॉइंटमेंट की तारीख (dd/mm/yy) <em>*</em></label>
                 <input type="date" id="date" name="date" required>
+                <small id="formattedDatePreview" style="display: block; margin-top: 4px; font-weight: 600;">चयनित तारीख (dd/mm/yy): --/--/--</small>
               </div>
               <div class="form-group">
                 <label for="time">समय <em>*</em></label>
@@ -519,10 +525,10 @@
           <p>किसी भी सेवा की जानकारी के लिए हमसे बात करें या केंद्र पर आएँ।</p>
         </div>
         <div class="contact-grid">
-          <a class="contact-card" href="tel:9468578488">
+          <a class="contact-card" href="tel:94687578488">
             <span class="contact-icon">📞</span>
             <small>CALL US</small>
-            <b>9468578488</b>
+            <b>94687578488</b>
             <span>कॉल करने के लिए क्लिक करें →</span>
           </a>
           <a class="contact-card" href="tel:9351177062">
@@ -531,7 +537,7 @@
             <b>9351177062</b>
             <span>कॉल करने के लिए क्लिक करें →</span>
           </a>
-          <a class="contact-card" href="https://wa.me/919468578488" target="_blank" rel="noopener">
+          <a class="contact-card" href="https://wa.me/9194687578488" target="_blank" rel="noopener">
             <span class="contact-icon">💬</span>
             <small>WHATSAPP</small>
             <b>Chat with us</b>
@@ -556,13 +562,13 @@
     <div class="container footer-main">
       <div class="footer-brand">
         <a class="brand footer-logo" href="#home">
-          <span class="brand-logo"><span class="logo-sun">✦</span><span class="logo-text">SS</span></span>
+          <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" class="brand-logo-img" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; display: block;"></span>
           <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA & CSC JAN SEVA KENDRA</small></span>
         </a>
         <p>आपकी हर डिजिटल जरूरत के लिए सरल मार्गदर्शन और भरोसेमंद सहायता।</p>
       </div>
       <div class="footer-links"><b>Quick Links</b><a href="#home">Home</a><a href="#services">Our Services</a><a href="#about">About Us</a><a href="#booking">Appointment</a></div>
-      <div class="footer-links"><b>Contact</b><a href="tel:9468578488">9468578488</a><a href="tel:9351177062">9351177062</a><a href="https://wa.me/919468578488" target="_blank" rel="noopener">WhatsApp</a><a href="#contact">Our Location</a></div>
+      <div class="footer-links"><b>Contact</b><a href="tel:94687578488">94687578488</a><a href="tel:9351177062">9351177062</a><a href="https://wa.me/9194687578488" target="_blank" rel="noopener">WhatsApp</a><a href="#contact">Our Location</a></div>
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
@@ -572,7 +578,40 @@
     </div>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/919468578488" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
+  <a class="whatsapp-float" href="https://wa.me/9194687578488" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
+
+  <!-- Customer Support Details Pop-up -->
+  <div id="customerSupportModal" style="display: none; position: fixed; inset: 0; background: rgba(12, 35, 70, 0.65); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+    <div style="background: #ffffff; color: #17243a; width: 100%; max-width: 430px; border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); position: relative;">
+      <button type="button" id="closeSupportModal" aria-label="बंद करें" style="position: absolute; top: 14px; right: 14px; border: 0; background: #eef2f7; color: #17243a; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; cursor: pointer;">✕</button>
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+        <img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 56px; height: 56px; object-fit: cover; border-radius: 50%; border: 2px solid #f59a23;">
+        <div>
+          <small style="display: block; font-weight: 700; color: #5b6b84;">CUSTOMER SUPPORT / ग्राहक सहयोग</small>
+          <h3 style="margin: 2px 0 0; font-size: 20px; color: #102b55;">Himanshu Rathore</h3>
+          <small style="color: #4b5d78;">Shree Shyam E-Mitra & CSC Jan Seva Kendra</small>
+        </div>
+      </div>
+      <div style="display: grid; gap: 10px; font-size: 14px;">
+        <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
+          <b>नाम:</b> Himanshu Rathore
+        </div>
+        <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
+          <b>मोबाइल नंबर:</b>
+          <a href="tel:94687578488" style="color: #102b55; font-weight: 700; margin-left: 6px;">94687578488</a> |
+          <a href="tel:9351177062" style="color: #102b55; font-weight: 700; margin-left: 4px;">9351177062</a>
+        </div>
+        <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
+          <b>ईमेल:</b>
+          <a href="mailto:himanshurathore5595@gmail.com" style="color: #102b55; font-weight: 700; margin-left: 6px;">himanshurathore5595@gmail.com</a>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
+        <a href="https://wa.me/9194687578488" target="_blank" rel="noopener noreferrer" class="btn btn-saffron" style="flex: 1; text-align: center;">WhatsApp करें</a>
+        <a href="mailto:himanshurathore5595@gmail.com" class="btn btn-primary" style="flex: 1; text-align: center;">Email भेजें</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Service Details & Required Documents Modal Pop-up -->
   <div class="service-modal-backdrop" id="serviceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalServiceTitle">
@@ -607,7 +646,7 @@
 
       <div class="service-modal-footer">
         <button type="button" class="btn btn-outline modal-docs-btn" id="openDocsTabBtn">ज़रूरी दस्तावेज़ देखें</button>
-        <a href="https://wa.me/919468578488" target="_blank" rel="noopener noreferrer" class="btn btn-outline modal-wa-btn" id="modalWhatsAppDocsBtn">💬 WhatsApp पर दस्तावेज़ पूछें</a>
+        <a href="https://wa.me/9194687578488" target="_blank" rel="noopener noreferrer" class="btn btn-outline modal-wa-btn" id="modalWhatsAppDocsBtn">💬 WhatsApp पर दस्तावेज़ पूछें</a>
         <a href="#booking" class="btn btn-saffron" id="modalBookBtn">अपॉइंटमेंट बुक करें <span>→</span></a>
       </div>
     </div>
