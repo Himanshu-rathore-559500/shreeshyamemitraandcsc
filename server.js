@@ -76,11 +76,96 @@ async function sendInstantWhatsAppLead(booking, bookingId = "") {
   }
 }
 
+async function sendEmailViaResend({ to, subject, text, html, fromOverride }) {
+  const resendApiKey = String(process.env.RESEND_API_KEY || "").trim();
+  if (!resendApiKey) {
+    return { attempted: false, sent: false, reason: "RESEND_API_KEY not configured" };
+  }
+
+  const fromAddress = String(
+    fromOverride ||
+    process.env.EMAIL_FROM ||
+    process.env.RESEND_FROM ||
+    "Shree Shyam E-Mitra <onboarding@resend.dev>"
+  ).trim();
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${resendApiKey}`
+      },
+      body: JSON.stringify({
+        from: fromAddress,
+        to: Array.isArray(to) ? to : [to],
+        subject,
+        text,
+        html
+      }),
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+
+    if (!response.ok) {
+      const errBody = await response.text().catch(() => "");
+      console.error("Resend API error:", response.status, errBody);
+      return { attempted: true, sent: false, reason: `Resend HTTP ${response.status}` };
+    }
+
+    return { attempted: true, sent: true };
+  } catch (err) {
+    console.error("Resend request failed:", err);
+    return { attempted: true, sent: false, reason: "Resend request error" };
+  }
+}
+
 async function sendBookingEmailNotification(booking, bookingId = "") {
   const emailUser = String(process.env.EMAIL_USER || process.env.GMAIL_USER || "").trim();
   const emailPass = String(process.env.EMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "").trim();
-  const targetEmail = String(process.env.BOOKING_NOTIFY_EMAIL || emailUser || "himanshurathore5595@gmail.com").trim();
+  const targetEmail = String(
+    process.env.BOOKING_NOTIFY_EMAIL || emailUser || "himanshurathore5595@gmail.com"
+  ).trim();
 
+  const subject = `नई अपॉइंटमेंट रिक्वेस्ट${bookingId ? ` #${bookingId}` : ""} - ${booking.name} (${booking.service})`;
+  const text = [
+    "नई अपॉइंटमेंट रिक्वेस्ट (Shree Shyam E-Mitra & CSC Jan Seva Kendra):",
+    bookingId ? `बुकिंग ID: #${bookingId}` : "",
+    `ग्राहक का नाम: ${booking.name}`,
+    `मोबाइल नंबर: ${booking.mobile}`,
+    `सेवा: ${booking.service}`,
+    `अपॉइंटमेंट तारीख: ${booking.date}`,
+    `अपॉइंटमेंट समय: ${booking.time}`,
+    booking.message ? `अतिरिक्त जानकारी: ${booking.message}` : ""
+  ].filter(Boolean).join("\n");
+
+  const html = `
+    <h3>नई अपॉइंटमेंट रिक्वेस्ट (Shree Shyam E-Mitra)</h3>
+    ${bookingId ? `<p><b>बुकिंग ID:</b> #${bookingId}</p>` : ""}
+    <p><b>ग्राहक का नाम:</b> ${booking.name}</p>
+    <p><b>मोबाइल नंबर:</b> ${booking.mobile}</p>
+    <p><b>सेवा:</b> ${booking.service}</p>
+    <p><b>अपॉइंटमेंट तारीख:</b> ${booking.date}</p>
+    <p><b>अपॉइंटमेंट समय:</b> ${booking.time}</p>
+    ${booking.message ? `<p><b>अतिरिक्त जानकारी:</b> ${booking.message}</p>` : ""}
+  `;
+
+  // 1. Try Resend HTTP API first if configured (reliable on cloud hosts where SMTP ports time out)
+  const resendResult = await sendEmailViaResend({
+    to: targetEmail,
+    subject,
+    text,
+    html
+  });
+  if (resendResult.sent) {
+    return { sent: true, provider: "resend" };
+  }
+
+  // 2. Fallback to Nodemailer Gmail SMTP if credentials are set
   if (!emailUser || !emailPass) {
     return { sent: false, reason: "EMAIL_USER or EMAIL_PASS not configured" };
   }
@@ -91,30 +176,12 @@ async function sendBookingEmailNotification(booking, bookingId = "") {
     await transporter.sendMail({
       from: `"Shree Shyam E-Mitra" <${emailUser}>`,
       to: targetEmail,
-      subject: `नई अपॉइंटमेंट रिक्वेस्ट${bookingId ? ` #${bookingId}` : ""} - ${booking.name} (${booking.service})`,
-      text: [
-        "नई अपॉइंटमेंट रिक्वेस्ट (Shree Shyam E-Mitra & CSC Jan Seva Kendra):",
-        bookingId ? `बुकिंग ID: #${bookingId}` : "",
-        `ग्राहक का नाम: ${booking.name}`,
-        `मोबाइल नंबर: ${booking.mobile}`,
-        `सेवा: ${booking.service}`,
-        `अपॉइंटमेंट तारीख: ${booking.date}`,
-        `अपॉइंटमेंट समय: ${booking.time}`,
-        booking.message ? `अतिरिक्त जानकारी: ${booking.message}` : ""
-      ].filter(Boolean).join("\n"),
-      html: `
-        <h3>नई अपॉइंटमेंट रिक्वेस्ट (Shree Shyam E-Mitra)</h3>
-        ${bookingId ? `<p><b>बुकिंग ID:</b> #${bookingId}</p>` : ""}
-        <p><b>ग्राहक का नाम:</b> ${booking.name}</p>
-        <p><b>मोबाइल नंबर:</b> ${booking.mobile}</p>
-        <p><b>सेवा:</b> ${booking.service}</p>
-        <p><b>अपॉइंटमेंट तारीख:</b> ${booking.date}</p>
-        <p><b>अपॉइंटमेंट समय:</b> ${booking.time}</p>
-        ${booking.message ? `<p><b>अतिरिक्त जानकारी:</b> ${booking.message}</p>` : ""}
-      `
+      subject,
+      text,
+      html
     });
 
-    return { sent: true };
+    return { sent: true, provider: "gmail-smtp" };
   } catch (err) {
     console.error("Booking email notification error:", err);
     return { sent: false, reason: "Email send failed" };
@@ -220,7 +287,42 @@ app.post("/api/send-email", async (req, res) => {
     const { to, name, mobile, service, message } = req.body || {};
     const emailUser = String(process.env.EMAIL_USER || process.env.GMAIL_USER || "").trim();
     const emailPass = String(process.env.EMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "").trim();
-    const targetEmail = String(to || emailUser || "himanshurathore5595@gmail.com").trim();
+    const targetEmail = String(to || process.env.BOOKING_NOTIFY_EMAIL || emailUser || "himanshurathore5595@gmail.com").trim();
+
+    const cleanName = String(name || "").trim().slice(0, 100) || "ग्राहक";
+    const cleanMobile = String(mobile || "").trim().slice(0, 20) || "-";
+    const cleanService = String(service || "").trim().slice(0, 150) || "Shree Shyam E-Mitra";
+    const cleanMessage = String(message || "").trim().slice(0, 2000) || "Customer Support से संपर्क अनुरोध";
+
+    const subject = `Customer Support - ${cleanName} (${cleanService})`;
+    const text = [
+      "नई सहायता / ईमेल रिक्वेस्ट (Shree Shyam E-Mitra & CSC Jan Seva Kendra):",
+      `नाम: ${cleanName}`,
+      `मोबाइल: ${cleanMobile}`,
+      `सेवा: ${cleanService}`,
+      `संदेश: ${cleanMessage}`
+    ].join("\n");
+
+    const html = `
+      <h3>नई सहायता / ईमेल रिक्वेस्ट (Shree Shyam E-Mitra)</h3>
+      <p><b>नाम:</b> ${cleanName}</p>
+      <p><b>मोबाइल:</b> ${cleanMobile}</p>
+      <p><b>सेवा:</b> ${cleanService}</p>
+      <p><b>संदेश:</b> ${cleanMessage}</p>
+    `;
+
+    const resendResult = await sendEmailViaResend({
+      to: targetEmail,
+      subject,
+      text,
+      html
+    });
+    if (resendResult.sent) {
+      return res.json({
+        success: true,
+        message: "ईमेल सफलतापूर्वक भेज दिया गया है।"
+      });
+    }
 
     if (!emailUser || !emailPass) {
       return res.status(503).json({
@@ -231,22 +333,12 @@ app.post("/api/send-email", async (req, res) => {
 
     const transporter = createGmailTransporter(emailUser, emailPass);
 
-    const cleanName = String(name || "").trim().slice(0, 100) || "ग्राहक";
-    const cleanMobile = String(mobile || "").trim().slice(0, 20) || "-";
-    const cleanService = String(service || "").trim().slice(0, 150) || "Shree Shyam E-Mitra";
-    const cleanMessage = String(message || "").trim().slice(0, 2000) || "Customer Support से संपर्क अनुरोध";
-
     await transporter.sendMail({
       from: `"Shree Shyam E-Mitra" <${emailUser}>`,
       to: targetEmail,
-      subject: `Customer Support - ${cleanName} (${cleanService})`,
-      text: [
-        "नई सहायता / ईमेल रिक्वेस्ट (Shree Shyam E-Mitra & CSC Jan Seva Kendra):",
-        `नाम: ${cleanName}`,
-        `मोबाइल: ${cleanMobile}`,
-        `सेवा: ${cleanService}`,
-        `संदेश: ${cleanMessage}`
-      ].join("\n")
+      subject,
+      text,
+      html
     });
 
     return res.json({
