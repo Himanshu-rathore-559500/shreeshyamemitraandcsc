@@ -1,9 +1,15 @@
 (function () {
-  const WHATSAPP_NUMBER = "9194687578488";
+  const WHATSAPP_NUMBER = "919468578488";
+  const SUPPORT_EMAIL = "himanshurathore5595@gmail.com";
+  const MOBILE_REGEX = /^[6-9][0-9]{9}$/;
+
+  let isSubmittingBooking = false;
+  let isSendingSupportEmail = false;
+  let lastFocusedElement = null;
 
   const yearEl = document.getElementById("year");
   if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
+    yearEl.textContent = String(new Date().getFullYear());
   }
 
   const menuToggle = document.getElementById("menuToggle");
@@ -20,24 +26,69 @@
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
+
+    document.addEventListener("click", (e) => {
+      if (
+        mainNav.classList.contains("open") &&
+        !mainNav.contains(e.target) &&
+        !menuToggle.contains(e.target)
+      ) {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
   }
 
   // Customer Support लिंक क्लिक करने पर डिटेल कार्ड/मोडल खोलना
   const customerSupportLink = document.getElementById("customerSupportLink");
   const customerSupportModal = document.getElementById("customerSupportModal");
   const closeSupportModal = document.getElementById("closeSupportModal");
+  const supportEmailBtn = document.getElementById("supportEmailBtn");
+  const supportEmailMessage = document.getElementById("supportEmailMessage");
+  const supportEmailStatus = document.getElementById("supportEmailStatus");
 
   function openCustomerSupportModal(e) {
     if (e) e.preventDefault();
     if (!customerSupportModal) return;
+    lastFocusedElement = document.activeElement;
     customerSupportModal.style.display = "flex";
     document.body.style.overflow = "hidden";
+    if (closeSupportModal) {
+      closeSupportModal.focus();
+    }
   }
 
   function closeCustomerSupportModal() {
     if (!customerSupportModal) return;
     customerSupportModal.style.display = "none";
     document.body.style.overflow = "";
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+      lastFocusedElement = null;
+    }
+  }
+
+  function openGmailOrMailtoFallback(customMessage) {
+    const subjectText = "Customer Support - Shree Shyam E-Mitra (Jaipur)";
+    const bodyText =
+      customMessage ||
+      "नमस्ते Himanshu Rathore,\n\nमुझे Shree Shyam E-Mitra & CSC Jan Seva Kendra की सेवाओं के संबंध में जानकारी चाहिए।\n\nनाम:\nमोबाइल नंबर:\nसेवा:";
+
+    const subject = encodeURIComponent(subjectText);
+    const body = encodeURIComponent(bodyText);
+    const mailtoUrl = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+    const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${SUPPORT_EMAIL}&su=${subject}&body=${body}`;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+
+    if (supportEmailBtn) {
+      supportEmailBtn.href = mailtoUrl;
+    }
+
+    if (!isMobile) {
+      window.open(gmailWebUrl, "_blank", "noopener,noreferrer");
+    } else {
+      window.location.href = mailtoUrl;
+    }
   }
 
   if (customerSupportLink) {
@@ -50,6 +101,65 @@
     customerSupportModal.addEventListener("click", (e) => {
       if (e.target === customerSupportModal) {
         closeCustomerSupportModal();
+      }
+    });
+  }
+
+  if (supportEmailBtn) {
+    supportEmailBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (isSendingSupportEmail) return;
+
+      const typedMsg = (supportEmailMessage?.value || "").trim();
+      const senderName = (document.getElementById("name")?.value || "").trim();
+      const senderMobile = (document.getElementById("mobile")?.value || "").trim();
+      const selectedService = (document.getElementById("service")?.value || "").trim();
+
+      isSendingSupportEmail = true;
+      if (supportEmailStatus) {
+        supportEmailStatus.style.color = "#102b55";
+        supportEmailStatus.textContent = "ईमेल भेजा जा रहा है...";
+      }
+
+      try {
+        const res = await fetch("/api/send-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            to: SUPPORT_EMAIL,
+            name: senderName,
+            mobile: senderMobile,
+            service: selectedService,
+            message: typedMsg || "Customer Support से संपर्क अनुरोध"
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.success) {
+          if (supportEmailStatus) {
+            supportEmailStatus.style.color = "#14875d";
+            supportEmailStatus.textContent = data.message || "ईमेल सफलतापूर्वक भेज दिया गया है!";
+          }
+          if (supportEmailMessage) {
+            supportEmailMessage.value = "";
+          }
+          return;
+        }
+
+        if (supportEmailStatus) {
+          supportEmailStatus.style.color = "#b45309";
+          supportEmailStatus.textContent =
+            (data && data.message) || "Email API उपलब्ध नहीं है—Gmail / मेल ऐप खोला जा रहा है...";
+        }
+        openGmailOrMailtoFallback(typedMsg);
+      } catch (_err) {
+        if (supportEmailStatus) {
+          supportEmailStatus.style.color = "#b45309";
+          supportEmailStatus.textContent = "सर्वर से ईमेल नहीं जा सका—Gmail / मेल ऐप खोला जा रहा है...";
+        }
+        openGmailOrMailtoFallback(typedMsg);
+      } finally {
+        isSendingSupportEmail = false;
       }
     });
   }
@@ -424,7 +534,11 @@
 
   function switchTab(tabName) {
     if (!modal) return;
-    tabs.forEach((t) => t.classList.toggle("active", t.dataset.modalTab === tabName));
+    tabs.forEach((t) => {
+      const isActive = t.dataset.modalTab === tabName;
+      t.classList.toggle("active", isActive);
+      t.setAttribute("aria-selected", String(isActive));
+    });
     if (panelOverview && panelDocuments) {
       panelOverview.classList.toggle("active", tabName === "overview");
       panelDocuments.classList.toggle("active", tabName === "documents");
@@ -436,19 +550,32 @@
     const data = SERVICES_POPUP_DATA[key];
     if (!data) return;
 
-    document.getElementById("modalServiceIcon").textContent = data.icon;
-    document.getElementById("modalServiceEnglish").textContent = data.english;
-    document.getElementById("modalServiceTitle").textContent = data.title;
-    document.getElementById("modalDescHi").textContent = data.descHi;
-    document.getElementById("modalDescEn").textContent = data.descEn;
+    lastFocusedElement = document.activeElement;
 
+    const iconEl = document.getElementById("modalServiceIcon");
+    const englishEl = document.getElementById("modalServiceEnglish");
+    const titleEl = document.getElementById("modalServiceTitle");
+    const descHiEl = document.getElementById("modalDescHi");
+    const descEnEl = document.getElementById("modalDescEn");
     const docsList = document.getElementById("modalDocsList");
-    docsList.innerHTML = "";
-    data.docs.forEach((doc) => {
-      const li = document.createElement("li");
-      li.innerHTML = `${doc.hi}<small>${doc.en}</small>`;
-      docsList.appendChild(li);
-    });
+
+    if (iconEl) iconEl.textContent = data.icon;
+    if (englishEl) englishEl.textContent = data.english;
+    if (titleEl) titleEl.textContent = data.title;
+    if (descHiEl) descHiEl.textContent = data.descHi;
+    if (descEnEl) descEnEl.textContent = data.descEn;
+
+    if (docsList) {
+      docsList.innerHTML = "";
+      data.docs.forEach((doc) => {
+        const li = document.createElement("li");
+        li.textContent = doc.hi;
+        const small = document.createElement("small");
+        small.textContent = doc.en;
+        li.appendChild(small);
+        docsList.appendChild(li);
+      });
+    }
 
     if (modalWhatsAppDocsBtn) {
       const serviceLabel = data.english ? `${data.title} (${data.english})` : data.title;
@@ -468,6 +595,9 @@
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if (closeBtn) {
+      closeBtn.focus();
+    }
   }
 
   function closeServiceModal() {
@@ -475,6 +605,10 @@
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+      lastFocusedElement.focus();
+      lastFocusedElement = null;
+    }
   }
 
   document.addEventListener("click", (e) => {
@@ -547,6 +681,15 @@
   const submitBtn = document.getElementById("submitBtn");
   const formMessage = document.getElementById("formMessage");
 
+  function setFormStatus(text, type = "") {
+    if (!formMessage) return;
+    formMessage.textContent = text;
+    formMessage.classList.remove("success", "error");
+    if (type) {
+      formMessage.classList.add(type);
+    }
+  }
+
   function showWhatsAppOption(data) {
     if (!formMessage) return;
     const containerId = "bookingInstantAlertActions";
@@ -573,16 +716,22 @@
 
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
 
-    box.innerHTML = `
-      <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 8px 14px; font-size: 13px;">
-        💬 WhatsApp पर भेजें
-      </a>
-    `;
+    box.innerHTML = "";
+    const anchor = document.createElement("a");
+    anchor.href = waUrl;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    anchor.className = "btn btn-outline";
+    anchor.style.padding = "8px 14px";
+    anchor.style.fontSize = "13px";
+    anchor.textContent = "💬 WhatsApp पर भेजें";
+    box.appendChild(anchor);
   }
 
   if (bookingForm) {
     bookingForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isSubmittingBooking) return;
 
       const rawDate = dateInput?.value.trim() || "";
       const ddMmYyDate = isoToDdMmYy(rawDate) || rawDate;
@@ -592,14 +741,31 @@
         mobile: document.getElementById("mobile")?.value.trim() || "",
         service: document.getElementById("service")?.value.trim() || "",
         date: ddMmYyDate,
+        isoDate: rawDate,
         time: document.getElementById("time")?.value.trim() || "",
         message: document.getElementById("message")?.value.trim() || ""
       };
 
-      if (submitBtn) submitBtn.disabled = true;
-      if (formMessage) {
-        formMessage.textContent = "अपॉइंटमेंट रिक्वेस्ट Admin Panel के लिए दर्ज की जा रही है...";
+      if (!payload.name) {
+        setFormStatus("कृपया अपना पूरा नाम लिखें।", "error");
+        document.getElementById("name")?.focus();
+        return;
       }
+
+      if (!MOBILE_REGEX.test(payload.mobile)) {
+        setFormStatus("कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।", "error");
+        document.getElementById("mobile")?.focus();
+        return;
+      }
+
+      if (!payload.service || !rawDate || !payload.time) {
+        setFormStatus("कृपया सेवा, तारीख और समय चुनें।", "error");
+        return;
+      }
+
+      isSubmittingBooking = true;
+      if (submitBtn) submitBtn.disabled = true;
+      setFormStatus("अपॉइंटमेंट रिक्वेस्ट Admin Panel के लिए दर्ज की जा रही है...");
 
       try {
         const res = await fetch("/api/bookings", {
@@ -609,18 +775,27 @@
         });
         const result = await res.json().catch(() => ({}));
 
-        if (formMessage) {
-          formMessage.textContent = res.ok && result.success
-            ? `आपकी अपॉइंटमेंट रिक्वेस्ट (${ddMmYyDate}) Admin Panel में दर्ज हो गई है। WhatsApp विकल्प नीचे उपलब्ध है:`
-            : (result.message || "रिक्वेस्ट भेजी गई। WhatsApp विकल्प नीचे उपलब्ध है:");
+        if (res.ok && result.success !== false) {
+          setFormStatus(
+            result.message ||
+              `आपकी अपॉइंटमेंट रिक्वेस्ट (${ddMmYyDate}) Admin Panel में दर्ज हो गई है। WhatsApp विकल्प नीचे उपलब्ध है:`,
+            "success"
+          );
+        } else {
+          setFormStatus(
+            result.message || "रिक्वेस्ट भेजी गई। WhatsApp विकल्प नीचे उपलब्ध है:",
+            "error"
+          );
         }
       } catch (_err) {
-        if (formMessage) {
-          formMessage.textContent = "सर्वर से संपर्क नहीं हो सका, लेकिन आप नीचे WhatsApp विकल्प से विवरण भेज सकते हैं:";
-        }
+        setFormStatus(
+          "सर्वर से संपर्क नहीं हो सका, लेकिन आप नीचे WhatsApp विकल्प से विवरण भेज सकते हैं:",
+          "error"
+        );
       } finally {
         showWhatsAppOption(payload);
         if (submitBtn) submitBtn.disabled = false;
+        isSubmittingBooking = false;
       }
     });
   }
