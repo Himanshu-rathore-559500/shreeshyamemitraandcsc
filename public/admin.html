@@ -11,6 +11,8 @@
       font-family: "Hind", sans-serif;
       background: #f4f7fb;
       color: #17243a;
+      font-size: 16px;
+      line-height: 1.55;
       min-height: 100vh;
     }
     .topbar {
@@ -23,44 +25,68 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .topbar h1 { font-size: 20px; font-family: "Manrope", sans-serif; }
+    .topbar h1 { font-size: 22px; font-family: "Manrope", sans-serif; }
     .topbar-actions { display: flex; gap: 10px; align-items: center; }
     .btn {
       border: 0;
       border-radius: 8px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 14.5px;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .btn-primary { background: #f59a23; color: #17243a; }
     .btn-light { background: #e8eef7; color: #17243a; }
     .btn-danger { background: #d64c43; color: #fff; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 13.5px; }
+    .history-toggle-btn {
+      background: #102b55;
+      color: #fff;
+      border: 1px solid #102b55;
+    }
+    .history-toggle-btn.active {
+      background: #f59a23;
+      color: #17243a;
+      border-color: #f59a23;
+    }
+    .history-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .history-toggle-btn.active .history-pill {
+      background: rgba(23, 36, 58, 0.15);
+    }
     .container {
-      width: min(1160px, calc(100% - 32px));
-      margin: 32px auto;
+      width: min(1280px, calc(100% - 32px));
+      margin: 26px auto;
     }
     .login-card {
-      max-width: 400px;
+      max-width: 420px;
       margin: 40px auto;
       background: #fff;
       padding: 28px;
       border-radius: 16px;
       box-shadow: 0 14px 36px rgba(16, 43, 85, 0.08);
     }
-    .login-card h2 { color: #102b55; margin-bottom: 18px; font-size: 22px; }
+    .login-card h2 { color: #102b55; margin-bottom: 18px; font-size: 24px; }
     .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #34445d; }
+    .form-group label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; color: #34445d; }
     .form-group input {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #d6dfec;
+      padding: 11px 13px;
+      border: 1px solid #cfd9e8;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 15.5px;
     }
-    .msg { margin-top: 10px; font-size: 13px; font-weight: 700; min-height: 20px; }
+    .msg { margin-top: 8px; font-size: 15px; font-weight: 700; min-height: 22px; }
     .error { color: #d64c43; }
     .success { color: #14875d; }
     .dashboard { display: none; }
@@ -70,28 +96,104 @@
       padding: 22px;
       box-shadow: 0 14px 36px rgba(16, 43, 85, 0.08);
       overflow-x: auto;
+      margin-bottom: 24px;
     }
+    #historyPanel { display: none; }
+    #historyPanel.open { display: block; }
     .panel-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       gap: 12px;
       flex-wrap: wrap;
     }
-    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    .panel-top h2 { font-size: 22px; color: #102b55; }
+    .panel-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      padding: 9px 13px;
+      border: 1px solid #cfd9e8;
+      border-radius: 8px;
+      font-size: 15px;
+      min-width: 220px;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .filter-btn {
+      border: 1px solid #cfd9e8;
+      background: #f8fafc;
+      color: #17243a;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #102b55;
+      color: #fff;
+      border-color: #102b55;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 960px; }
     th, td {
-      padding: 12px 10px;
+      padding: 11px 10px;
       border-bottom: 1px solid #edf1f7;
       text-align: left;
-      font-size: 13px;
+      font-size: 14.8px;
+      vertical-align: middle;
     }
-    th { background: #f7f9fc; color: #102b55; font-weight: 700; }
+    th {
+      background: #f7f9fc;
+      color: #102b55;
+      font-weight: 700;
+    }
+    .mobile-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .note-input {
+      width: 170px;
+      padding: 6px 9px;
+      border: 1px solid #cfd9e8;
+      border-radius: 7px;
+      font-size: 14px;
+      color: #17243a;
+      background: #fff;
+    }
     select.status-select {
-      padding: 6px 8px;
-      border-radius: 6px;
+      padding: 7px 9px;
+      border-radius: 7px;
       border: 1px solid #cfd9e8;
       background: #fff;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #17243a;
+    }
+    .badge-done {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .empty-row {
+      text-align: center;
+      color: #52637a;
+      font-size: 15.5px;
+      padding: 18px 12px;
     }
   </style>
 </head>
@@ -100,7 +202,7 @@
     <h1>Shree Shyam E-Mitra — Admin</h1>
     <div class="topbar-actions">
       <a href="/" class="btn btn-light">Website</a>
-      <button id="logoutBtn" class="btn btn-danger" style="display:none;">Logout</button>
+      <button id="logoutBtn" type="button" class="btn btn-danger" style="display:none;">Logout</button>
     </div>
   </header>
 
@@ -116,7 +218,7 @@
           <label for="password">Password</label>
           <input type="password" id="password" name="password" required autocomplete="current-password">
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;">Login</button>
         <p id="loginMsg" class="msg"></p>
       </form>
     </section>
@@ -125,142 +227,71 @@
       <div class="panel">
         <div class="panel-top">
           <h2>Appointment Bookings</h2>
-          <button id="refreshBtn" class="btn btn-light">Refresh</button>
+          <div class="panel-controls">
+            <input type="search" id="searchInput" class="search-input" placeholder="नाम, मोबाइल या सेवा खोजें...">
+            <button id="exportCsvBtn" type="button" class="btn btn-light">CSV Export</button>
+            <button id="toggleHistoryBtn" type="button" class="btn history-toggle-btn" aria-expanded="false" aria-controls="historyPanel">
+              History <span class="history-pill" id="historyBadgeCount">0</span>
+            </button>
+            <button id="refreshBtn" type="button" class="btn btn-light">Refresh</button>
+          </div>
         </div>
+
+        <div class="filter-bar" id="statusFilterBar">
+          <button type="button" class="filter-btn active" data-filter="All">All (0)</button>
+          <button type="button" class="filter-btn" data-filter="Pending">Pending (0)</button>
+          <button type="button" class="filter-btn" data-filter="Confirmed">Confirmed (0)</button>
+          <button type="button" class="filter-btn" data-filter="Cancelled">Cancelled (0)</button>
+        </div>
+
+        <p id="bookingMsg" class="msg" style="margin-bottom: 10px;"></p>
         <table>
           <thead>
             <tr>
-              <th>ID</th>
+              <th>#</th>
               <th>Name</th>
-              <th>Mobile</th>
+              <th>Mobile & WhatsApp</th>
               <th>Service</th>
               <th>Date</th>
               <th>Time</th>
               <th>Message</th>
+              <th>Admin Note</th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody id="bookingsBody"></tbody>
         </table>
       </div>
+
+      <div class="panel" id="historyPanel">
+        <div class="panel-top">
+          <h2>Appointment History (Completed)</h2>
+          <div class="panel-controls">
+            <span id="historyCount" style="font-size: 15px; font-weight: 700; color: #14875d;">कुल हिस्ट्री: 0</span>
+            <button id="clearHistoryBtn" type="button" class="btn btn-light btn-sm">History साफ़ करें</button>
+            <button id="closeHistoryBtn" type="button" class="btn btn-light btn-sm">बंद करें</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Mobile</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Admin Note</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
-  <script>
-    const loginSection = document.getElementById("loginSection");
-    const dashboardSection = document.getElementById("dashboardSection");
-    const loginForm = document.getElementById("loginForm");
-    const loginMsg = document.getElementById("loginMsg");
-    const bookingsBody = document.getElementById("bookingsBody");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const refreshBtn = document.getElementById("refreshBtn");
-
-    function showDashboard() {
-      loginSection.style.display = "none";
-      dashboardSection.style.display = "block";
-      logoutBtn.style.display = "inline-block";
-      loadBookings();
-    }
-
-    function showLogin() {
-      dashboardSection.style.display = "none";
-      logoutBtn.style.display = "none";
-      loginSection.style.display = "block";
-    }
-
-    async function checkSession() {
-      const res = await fetch("/api/admin/me");
-      if (res.ok) {
-        showDashboard();
-      } else {
-        showLogin();
-      }
-    }
-
-    async function loadBookings() {
-      const res = await fetch("/api/admin/bookings");
-      if (!res.ok) {
-        showLogin();
-        return;
-      }
-      const data = await res.json();
-      bookingsBody.innerHTML = "";
-
-      (data.bookings || []).forEach((b) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${b.id}</td>
-          <td>${escapeHtml(b.name)}</td>
-          <td>${escapeHtml(b.mobile)}</td>
-          <td>${escapeHtml(b.service)}</td>
-          <td>${escapeHtml(b.date)}</td>
-          <td>${escapeHtml(b.time)}</td>
-          <td>${escapeHtml(b.message || "-")}</td>
-          <td>
-            <select class="status-select" data-id="${b.id}">
-              <option value="Pending" ${b.status === "Pending" ? "selected" : ""}>Pending</option>
-              <option value="Confirmed" ${b.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
-              <option value="Completed" ${b.status === "Completed" ? "selected" : ""}>Completed</option>
-              <option value="Cancelled" ${b.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
-            </select>
-          </td>
-        `;
-        bookingsBody.appendChild(tr);
-      });
-
-      document.querySelectorAll(".status-select").forEach((sel) => {
-        sel.addEventListener("change", async (e) => {
-          const id = e.target.getAttribute("data-id");
-          const status = e.target.value;
-          await fetch(`/api/admin/bookings/${id}/status`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ status })
-          });
-        });
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      loginMsg.textContent = "";
-      loginMsg.className = "msg";
-
-      const username = document.getElementById("username").value.trim();
-      const password = document.getElementById("password").value.trim();
-
-      const res = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password })
-      });
-
-      const data = await res.json();
-      if (res.ok && data.success) {
-        loginForm.reset();
-        showDashboard();
-      } else {
-        loginMsg.textContent = data.message || "Incorrect username or password.";
-        loginMsg.classList.add("error");
-      }
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      await fetch("/api/admin/logout", { method: "POST" });
-      showLogin();
-    });
-
-    refreshBtn.addEventListener("click", loadBookings);
-
-    checkSession();
-  </script>
+  <script src="/admin.js"></script>
 </body>
 </html>
