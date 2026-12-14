@@ -3,12 +3,117 @@ require("dotenv").config({ override: true });
 const express = require("express");
 const session = require("express-session");
 const path = require("path");
+const fs = require("fs");
 const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
+const nodemailer = require("nodemailer");
 const db = require("./database");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const publicDir = path.join(__dirname, "public");
+const ADMIN_WHATSAPP_NUMBER = String(process.env.ADMIN_WHATSAPP_NUMBER || "919468578488").replace(/\D/g, "") || "919468578488";
+const WHATSAPP_WEBHOOK_URL = String(process.env.WHATSAPP_WEBHOOK_URL || "").trim();
+
+function buildAppointmentLeadMessage(booking, bookingId = "") {
+  return [
+    "🔔 *नई अपॉइंटमेंट लीड (Shree Shyam E-Mitra)*",
+    bookingId ? `• बुकिंग ID: #${bookingId}` : "",
+    `• नाम: ${booking.name}`,
+    `• मोबाइल: ${booking.mobile}`,
+    `• सेवा: ${booking.service}`,
+    `• तारीख: ${booking.date}`,
+    `• समय: ${booking.time}`,
+    booking.message ? `• अतिरिक्त जानकारी: ${booking.message}` : ""
+  ].filter(Boolean).join("\n");
+}
+
+async function sendInstantWhatsAppLead(booking, bookingId = "") {
+  const leadText = buildAppointmentLeadMessage(booking, bookingId);
+  const waDirectUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(leadText)}`;
+
+  if (!WHATSAPP_WEBHOOK_URL) {
+    return { sent: false, reason: "WHATSAPP_WEBHOOK_URL not configured", waDirectUrl };
+  }
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+    const response = await fetch(WHATSAPP_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to: ADMIN_WHATSAPP_NUMBER,
+        bookingId,
+        booking,
+        message: leadText,
+        waUrl: waDirectUrl
+      }),
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+    return { sent: response.ok, status: response.status, waDirectUrl };
+  } catch (err) {
+    console.error("Instant WhatsApp webhook error:", err);
+    return { sent: false, reason: "Webhook request failed", waDirectUrl };
+  }
+}
+
+async function sendBookingEmailNotification(booking, bookingId = "") {
+  const emailUser = String(process.env.EMAIL_USER || "").trim();
+  const emailPass = String(process.env.EMAIL_PASS || "").trim();
+  const targetEmail = String(process.env.BOOKING_NOTIFY_EMAIL || process.env.EMAIL_USER || "himanshurathore5595@gmail.com").trim();
+
+  if (!emailUser || !emailPass) {
+    return { sent: false, reason: "EMAIL_USER or EMAIL_PASS not configured" };
+  }
+
+  try {
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: emailUser,
+        pass: emailPass
+      }
+    });
+
+    await transporter.sendMail({
+      from: `"Shree Shyam E-Mitra" <${emailUser}>`,
+      to: targetEmail,
+      subject: `नई अपॉइंटमेंट रिक्वेस्ट${bookingId ? ` #${bookingId}` : ""} - ${booking.name} (${booking.service})`,
+      text: [
+        "नई अपॉइंटमेंट रिक्वेस्ट (Shree Shyam E-Mitra & CSC Jan Seva Kendra):",
+        bookingId ? `बुकिंग ID: #${bookingId}` : "",
+        `ग्राहक का नाम: ${booking.name}`,
+        `मोबाइल नंबर: ${booking.mobile}`,
+        `सेवा: ${booking.service}`,
+        `अपॉइंटमेंट तारीख: ${booking.date}`,
+        `अपॉइंटमेंट समय: ${booking.time}`,
+        booking.message ? `अतिरिक्त जानकारी: ${booking.message}` : ""
+      ].filter(Boolean).join("\n"),
+      html: `
+        <h3>नई अपॉइंटमेंट रिक्वेस्ट (Shree Shyam E-Mitra)</h3>
+        ${bookingId ? `<p><b>बुकिंग ID:</b> #${bookingId}</p>` : ""}
+        <p><b>ग्राहक का नाम:</b> ${booking.name}</p>
+        <p><b>मोबाइल नंबर:</b> ${booking.mobile}</p>
+        <p><b>सेवा:</b> ${booking.service}</p>
+        <p><b>अपॉइंटमेंट तारीख:</b> ${booking.date}</p>
+        <p><b>अपॉइंटमेंट समय:</b> ${booking.time}</p>
+        ${booking.message ? `<p><b>अतिरिक्त जानकारी:</b> ${booking.message}</p>` : ""}
+      `
+    });
+
+    return { sent: true };
+  } catch (err) {
+    console.error("Booking email notification error:", err);
+    return { sent: false, reason: "Email send failed" };
+  }
+}
+
+// Render / reverse proxy support for session cookies
+app.set("trust proxy", 1);
 
 // Basic security
 app.use(helmet({
@@ -26,7 +131,7 @@ app.use(session({
   cookie: {
     httpOnly: true,
     sameSite: "lax",
-    secure: false,
+    secure: "auto",
     maxAge: 1000 * 60 * 60 * 8
   }
 }));
@@ -39,8 +144,26 @@ const loginLimiter = rateLimit({
   legacyHeaders: false
 });
 
-// Serve website files from public folder
-app.use(express.static(path.join(__dirname, "public")));
+// Serve static website files from public folder
+app.use(express.static(publicDir));
+
+// Helper to safely send HTML pages from public directory
+function sendPublicPage(req, res, fileName) {
+  const filePath = path.join(publicDir, fileName);
+
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).send(`File not found in public folder: ${fileName}`);
+  }
+
+  return res.sendFile(filePath, (err) => {
+    if (err) {
+      console.error(`Error sending ${fileName}:`, err);
+      if (!res.headersSent) {
+        res.status(err.statusCode || 500).send(`Could not load ${fileName}.`);
+      }
+    }
+  });
+}
 
 function requireAdmin(req, res, next) {
   if (req.session && req.session.isAdmin) {
@@ -52,13 +175,92 @@ function requireAdmin(req, res, next) {
   });
 }
 
+// Page routes
+app.get(["/", "/index", "/index.html"], (req, res) => {
+  sendPublicPage(req, res, "index.html");
+});
+
+app.get(["/services", "/services.html"], (req, res) => {
+  sendPublicPage(req, res, "services.html");
+});
+
+app.get(["/portals", "/portals.html"], (req, res) => {
+  sendPublicPage(req, res, "portals.html");
+});
+
+app.get(["/about", "/about.html"], (req, res) => {
+  sendPublicPage(req, res, "about.html");
+});
+
+app.get(["/contact", "/contact.html"], (req, res) => {
+  sendPublicPage(req, res, "contact.html");
+});
+
+app.get(["/admin", "/admin.html"], (req, res) => {
+  sendPublicPage(req, res, "admin.html");
+});
+
 // Health check
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "Website server is running." });
 });
 
-// Create appointment booking
-app.post("/api/bookings", (req, res) => {
+// Customer support email API
+app.post("/api/send-email", async (req, res) => {
+  try {
+    const { to, name, mobile, service, message } = req.body || {};
+    const targetEmail = String(to || process.env.EMAIL_USER || "himanshurathore5595@gmail.com").trim();
+    const emailUser = String(process.env.EMAIL_USER || "").trim();
+    const emailPass = String(process.env.EMAIL_PASS || "").trim();
+
+    if (!emailUser || !emailPass) {
+      return res.status(503).json({
+        success: false,
+        message: "EMAIL_USER या EMAIL_PASS सेट नहीं है—Gmail / मेल ऐप खोला जा रहा है..."
+      });
+    }
+
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: emailUser,
+        pass: emailPass
+      }
+    });
+
+    const cleanName = String(name || "").trim().slice(0, 100) || "ग्राहक";
+    const cleanMobile = String(mobile || "").trim().slice(0, 20) || "-";
+    const cleanService = String(service || "").trim().slice(0, 150) || "Shree Shyam E-Mitra";
+    const cleanMessage = String(message || "").trim().slice(0, 2000) || "Customer Support से संपर्क अनुरोध";
+
+    await transporter.sendMail({
+      from: `"Shree Shyam E-Mitra" <${emailUser}>`,
+      to: targetEmail,
+      subject: `Customer Support - ${cleanName} (${cleanService})`,
+      text: [
+        "नई सहायता / ईमेल रिक्वेस्ट (Shree Shyam E-Mitra & CSC Jan Seva Kendra):",
+        `नाम: ${cleanName}`,
+        `मोबाइल: ${cleanMobile}`,
+        `सेवा: ${cleanService}`,
+        `संदेश: ${cleanMessage}`
+      ].join("\n")
+    });
+
+    return res.json({
+      success: true,
+      message: "ईमेल सफलतापूर्वक भेज दिया गया है।"
+    });
+  } catch (err) {
+    console.error("Error in /api/send-email:", err);
+    return res.status(500).json({
+      success: false,
+      message: "ईमेल भेजने में समस्या आई है—Gmail / मेल ऐप खोला जा रहा है..."
+    });
+  }
+});
+
+// Create appointment booking (saved for Admin Panel + instant WhatsApp lead + email)
+app.post("/api/bookings", async (req, res) => {
   try {
     const { name, mobile, service, date, time, message } = req.body;
 
@@ -72,6 +274,7 @@ app.post("/api/bookings", (req, res) => {
     const cleanName = String(name).trim();
     const cleanMobile = String(mobile).replace(/\D/g, "");
     const cleanService = String(service).trim();
+    const cleanMessage = String(message || "").trim().slice(0, 1000);
 
     if (cleanName.length < 2 || cleanName.length > 100) {
       return res.status(400).json({
@@ -106,15 +309,31 @@ app.post("/api/bookings", (req, res) => {
       cleanService,
       String(date),
       String(time),
-      String(message || "").trim().slice(0, 1000)
+      cleanMessage
     );
+
+    const bookingPayload = {
+      name: cleanName,
+      mobile: cleanMobile,
+      service: cleanService,
+      date: String(date),
+      time: String(time),
+      message: cleanMessage
+    };
+
+    const [leadResult, emailResult] = await Promise.all([
+      sendInstantWhatsAppLead(bookingPayload, result.lastInsertRowid),
+      sendBookingEmailNotification(bookingPayload, result.lastInsertRowid)
+    ]);
 
     res.status(201).json({
       success: true,
       message: "Your appointment request has been submitted.",
-      bookingId: result.lastInsertRowid
+      bookingId: result.lastInsertRowid,
+      whatsappLeadSent: Boolean(leadResult.sent),
+      whatsappUrl: leadResult.waDirectUrl,
+      emailSent: Boolean(emailResult.sent)
     });
-
   } catch (error) {
     console.error("Booking error:", error);
     res.status(500).json({
@@ -148,9 +367,17 @@ app.post("/api/admin/login", loginLimiter, (req, res) => {
     }
 
     req.session.isAdmin = true;
-    res.json({
-      success: true,
-      message: "Login successful."
+    req.session.save((saveErr) => {
+      if (saveErr) {
+        return res.status(500).json({
+          success: false,
+          message: "Could not save admin session."
+        });
+      }
+      res.json({
+        success: true,
+        message: "Login successful."
+      });
     });
   });
 });
