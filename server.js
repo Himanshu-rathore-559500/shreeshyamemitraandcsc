@@ -15,6 +15,21 @@ const publicDir = path.join(__dirname, "public");
 const ADMIN_WHATSAPP_NUMBER = String(process.env.ADMIN_WHATSAPP_NUMBER || "919468578488").replace(/\D/g, "") || "919468578488";
 const WHATSAPP_WEBHOOK_URL = String(process.env.WHATSAPP_WEBHOOK_URL || "").trim();
 
+function createGmailTransporter(emailUser, emailPass) {
+  return nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+    auth: {
+      user: emailUser,
+      pass: emailPass
+    }
+  });
+}
+
 function buildAppointmentLeadMessage(booking, bookingId = "") {
   return [
     "🔔 *नई अपॉइंटमेंट लीड (Shree Shyam E-Mitra)*",
@@ -62,22 +77,16 @@ async function sendInstantWhatsAppLead(booking, bookingId = "") {
 }
 
 async function sendBookingEmailNotification(booking, bookingId = "") {
-  const emailUser = String(process.env.EMAIL_USER || "").trim();
-  const emailPass = String(process.env.EMAIL_PASS || "").trim();
-  const targetEmail = String(process.env.BOOKING_NOTIFY_EMAIL || process.env.EMAIL_USER || "himanshurathore5595@gmail.com").trim();
+  const emailUser = String(process.env.EMAIL_USER || process.env.GMAIL_USER || "").trim();
+  const emailPass = String(process.env.EMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "").trim();
+  const targetEmail = String(process.env.BOOKING_NOTIFY_EMAIL || emailUser || "himanshurathore5595@gmail.com").trim();
 
   if (!emailUser || !emailPass) {
     return { sent: false, reason: "EMAIL_USER or EMAIL_PASS not configured" };
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: emailUser,
-        pass: emailPass
-      }
-    });
+    const transporter = createGmailTransporter(emailUser, emailPass);
 
     await transporter.sendMail({
       from: `"Shree Shyam E-Mitra" <${emailUser}>`,
@@ -209,9 +218,9 @@ app.get("/api/health", (req, res) => {
 app.post("/api/send-email", async (req, res) => {
   try {
     const { to, name, mobile, service, message } = req.body || {};
-    const targetEmail = String(to || process.env.EMAIL_USER || "himanshurathore5595@gmail.com").trim();
-    const emailUser = String(process.env.EMAIL_USER || "").trim();
-    const emailPass = String(process.env.EMAIL_PASS || "").trim();
+    const emailUser = String(process.env.EMAIL_USER || process.env.GMAIL_USER || "").trim();
+    const emailPass = String(process.env.EMAIL_PASS || process.env.GMAIL_APP_PASSWORD || "").trim();
+    const targetEmail = String(to || emailUser || "himanshurathore5595@gmail.com").trim();
 
     if (!emailUser || !emailPass) {
       return res.status(503).json({
@@ -220,13 +229,7 @@ app.post("/api/send-email", async (req, res) => {
       });
     }
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: emailUser,
-        pass: emailPass
-      }
-    });
+    const transporter = createGmailTransporter(emailUser, emailPass);
 
     const cleanName = String(name || "").trim().slice(0, 100) || "ग्राहक";
     const cleanMobile = String(mobile || "").trim().slice(0, 20) || "-";
@@ -259,7 +262,7 @@ app.post("/api/send-email", async (req, res) => {
   }
 });
 
-// Create appointment booking (saved for Admin Panel + instant WhatsApp lead + email)
+// Create appointment booking (saved for Admin Panel + instant WhatsApp lead + non-blocking email)
 app.post("/api/bookings", async (req, res) => {
   try {
     const { name, mobile, service, date, time, message } = req.body;
@@ -312,6 +315,7 @@ app.post("/api/bookings", async (req, res) => {
       cleanMessage
     );
 
+    const bookingId = result.lastInsertRowid;
     const bookingPayload = {
       name: cleanName,
       mobile: cleanMobile,
@@ -321,18 +325,22 @@ app.post("/api/bookings", async (req, res) => {
       message: cleanMessage
     };
 
-    const [leadResult, emailResult] = await Promise.all([
-      sendInstantWhatsAppLead(bookingPayload, result.lastInsertRowid),
-      sendBookingEmailNotification(bookingPayload, result.lastInsertRowid)
+    const leadText = buildAppointmentLeadMessage(bookingPayload, bookingId);
+    const waDirectUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(leadText)}`;
+
+    // Notifications run in background so booking submission never hangs on slow SMTP/webhook
+    void Promise.allSettled([
+      sendInstantWhatsAppLead(bookingPayload, bookingId),
+      sendBookingEmailNotification(bookingPayload, bookingId)
     ]);
 
     res.status(201).json({
       success: true,
       message: "Your appointment request has been submitted.",
-      bookingId: result.lastInsertRowid,
-      whatsappLeadSent: Boolean(leadResult.sent),
-      whatsappUrl: leadResult.waDirectUrl,
-      emailSent: Boolean(emailResult.sent)
+      bookingId,
+      whatsappLeadSent: false,
+      whatsappUrl: waDirectUrl,
+      emailSent: false
     });
   } catch (error) {
     console.error("Booking error:", error);
