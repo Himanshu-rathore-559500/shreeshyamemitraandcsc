@@ -690,7 +690,7 @@
     }
   }
 
-  function showWhatsAppOption(data) {
+  function showWhatsAppOption(data, serverWaUrl = "", autoSent = false) {
     if (!formMessage) return;
     const containerId = "bookingInstantAlertActions";
     let box = document.getElementById(containerId);
@@ -714,7 +714,7 @@
       data.message ? `अतिरिक्त जानकारी: ${data.message}` : ""
     ].filter(Boolean).join("\n");
 
-    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
+    const waUrl = serverWaUrl || `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
 
     box.innerHTML = "";
     const anchor = document.createElement("a");
@@ -724,8 +724,17 @@
     anchor.className = "btn btn-outline";
     anchor.style.padding = "8px 14px";
     anchor.style.fontSize = "13px";
-    anchor.textContent = "💬 WhatsApp पर भेजें";
+    anchor.textContent = autoSent ? "✅ WhatsApp लीड भेजी गई (खोलें)" : "💬 WhatsApp लीड खोलें";
     box.appendChild(anchor);
+  }
+
+  function clearBookingFormData() {
+    if (!bookingForm) return;
+    bookingForm.reset();
+    if (dateInput) {
+      dateInput.value = getTodayIso();
+      syncFormattedDate();
+    }
   }
 
   if (bookingForm) {
@@ -765,7 +774,11 @@
 
       isSubmittingBooking = true;
       if (submitBtn) submitBtn.disabled = true;
-      setFormStatus("अपॉइंटमेंट रिक्वेस्ट Admin Panel के लिए दर्ज की जा रही है...");
+      setFormStatus("अपॉइंटमेंट रिक्वेस्ट दर्ज की जा रही है और लीड भेजी जा रही है...");
+
+      let serverWaUrl = "";
+      let autoSent = false;
+      let shouldResetAndReload = false;
 
       try {
         const res = await fetch("/api/bookings", {
@@ -774,11 +787,16 @@
           body: JSON.stringify(payload)
         });
         const result = await res.json().catch(() => ({}));
+        serverWaUrl = result.whatsappUrl || "";
+        autoSent = Boolean(result.whatsappLeadSent);
 
         if (res.ok && result.success !== false) {
+          shouldResetAndReload = true;
+          clearBookingFormData();
           setFormStatus(
-            result.message ||
-              `आपकी अपॉइंटमेंट रिक्वेस्ट (${ddMmYyDate}) Admin Panel में दर्ज हो गई है। WhatsApp विकल्प नीचे उपलब्ध है:`,
+            autoSent
+              ? `आपकी अपॉइंटमेंट रिक्वेस्ट (${ddMmYyDate}) दर्ज हो गई है और WhatsApp लीड भेज दी गई है! फ़ॉर्म रीसेट हो रहा है...`
+              : (result.message || `आपकी अपॉइंटमेंट रिक्वेस्ट (${ddMmYyDate}) दर्ज हो गई है।`) + " फ़ॉर्म रीसेट हो रहा है...",
             "success"
           );
         } else {
@@ -793,9 +811,15 @@
           "error"
         );
       } finally {
-        showWhatsAppOption(payload);
+        showWhatsAppOption(payload, serverWaUrl, autoSent);
         if (submitBtn) submitBtn.disabled = false;
         isSubmittingBooking = false;
+
+        if (shouldResetAndReload) {
+          setTimeout(() => {
+            window.location.reload();
+          }, 1200);
+        }
       }
     });
   }
