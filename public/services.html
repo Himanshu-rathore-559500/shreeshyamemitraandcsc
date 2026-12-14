@@ -250,25 +250,40 @@
       border-top-color: var(--saffron);
     }
 
+    /* कार्ड 32 और 38 के लिए ग्राहकों के पढ़ने लायक स्पष्ट फ़ॉन्ट और रंग */
     .service-card-highlight {
-      background: linear-gradient(160deg, #0f2952 0%, #1a3f7a 100%);
+      background: linear-gradient(160deg, #0f2952 0%, #17386b 100%);
       color: #ffffff;
-      border-color: #1a3f7a;
-      border-top-color: #fbbf24;
+      border: 2px solid #f59a23;
+      border-top: 5px solid #fbbf24;
+      box-shadow: 0 12px 28px rgba(15, 41, 82, 0.18);
     }
 
-    .service-card-highlight h3,
-    .service-card-highlight p,
-    .service-card-highlight small.en-sub {
-      color: #ffffff;
+    .service-card-highlight h3 {
+      color: #ffffff !important;
+      font-size: clamp(1.2rem, 0.4vw + 1.08rem, 1.4rem) !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.01em;
     }
 
     .service-card-highlight small.en-sub {
-      color: #fde68a;
+      color: #fde047 !important;
+      font-size: clamp(0.98rem, 0.22vw + 0.92rem, 1.08rem) !important;
+      font-weight: 700 !important;
+    }
+
+    .service-card-highlight p {
+      color: #f8fafc !important;
+      font-size: clamp(1.02rem, 0.25vw + 0.96rem, 1.14rem) !important;
+      font-weight: 500 !important;
+      line-height: 1.65 !important;
     }
 
     .service-card-highlight .card-open-popup-btn {
-      color: #fbbf24;
+      color: #fef08a !important;
+      font-size: clamp(0.98rem, 0.22vw + 0.94rem, 1.08rem) !important;
+      font-weight: 800 !important;
+      border-top-color: rgba(251, 191, 36, 0.35);
     }
 
     .service-card h3 {
