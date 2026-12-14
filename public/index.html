@@ -14,7 +14,114 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
- /* 1. हेडर के CTA बटनों को साफ़ और व्यवस्थित रखें */
+/* "अपॉइंटमेंट बुक करें" का फ़ॉन्ट साइज थोड़ा बड़ा और स्पष्ट */
+.hero-actions .btn.btn-saffron.appointment-hero-btn {
+  font-size: clamp(1.12rem, 0.45vw + 1.04rem, 1.32rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .hero-actions .btn.btn-saffron.appointment-hero-btn {
+    font-size: 1.15rem;
+  }
+}
+
+/* ग्राहक को आकर्षित करने के लिए Hero व मुख्य बटनों के अलग-अलग रंग */
+.hero-actions .btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.hero-actions .btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero-actions a[href="services.html"] {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff;
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+}
+
+.hero-actions a[href="services.html"]:hover {
+  box-shadow: 0 12px 26px rgba(14, 165, 233, 0.5);
+}
+
+.hero-actions a[href*="review"] {
+  background: linear-gradient(135deg, #fef08a 0%, #facc15 100%);
+  color: #1e293b;
+  border: 1.5px solid #eab308;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.32);
+}
+
+.hero-actions a[href*="review"]:hover {
+  box-shadow: 0 12px 26px rgba(250, 204, 21, 0.5);
+}
+
+.hero-actions a[href="/admin.html"] {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  color: #ffffff;
+  border: 1.5px solid #a78bfa;
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+}
+
+.hero-actions a[href="/admin.html"]:hover {
+  box-shadow: 0 12px 26px rgba(139, 92, 246, 0.5);
+}
+
+/* अपॉइंटमेंट फ़ॉर्म के मुख्य बटन (#submitBtn) को चमकने वाला बनाएं */
+#submitBtn {
+  position: relative;
+  overflow: hidden;
+  font-size: clamp(1.06rem, 0.35vw + 1rem, 1.24rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #f59a23 0%, #fbbf24 50%, #f59a23 100%);
+  background-size: 200% 200%;
+  color: #0f172a;
+  border: 1.5px solid #d97706;
+  animation: appointmentGlow 2.2s ease-in-out infinite;
+}
+
+#submitBtn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -65%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(22deg);
+  animation: appointmentShimmer 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes appointmentGlow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(245, 154, 35, 0.55), 0 8px 20px rgba(217, 119, 6, 0.35);
+    background-position: 0% 50%;
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.95), 0 10px 28px rgba(245, 154, 35, 0.65);
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes appointmentShimmer {
+  0% {
+    left: -65%;
+  }
+  55%, 100% {
+    left: 130%;
+  }
+}
+
+/* 1. हेडर के CTA बटनों को साफ़ और व्यवस्थित रखें */
 .nav {
   display: flex;
   align-items: flex-start;
@@ -94,16 +201,17 @@ a[href^="tel:"] {
   transform: translateY(0);
 }
 
-/* Contact के ठीक दाईं ओर Book Now, उसके दाईं ओर Admin Login (लगभग 4 स्पेस दाईं ओर), और उसके नीचे Rajasthan SSO Login */
+/* Contact के ठीक दाईं ओर Book Now, उसके दाईं ओर Admin Login, और उसके नीचे Rajasthan SSO Login */
 .nav-cta-row {
-margin-left: 32px;
+  margin-left: 32px;
   display: inline-flex;
   align-items: flex-start;
   gap: 10px;
   flex-shrink: 0;
 }
 
-.nav-admin-col {margin-left: 12px;
+.nav-admin-col {
+  margin-left: 12px;
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
@@ -113,7 +221,9 @@ margin-left: 32px;
 .nav-admin-col > a:first-child {
   margin-left: 12px;
 }
-.nav-admin-col > a:nth-child(2) {margin-left: 180px;
+
+.nav-admin-col > a:nth-child(2) {
+  margin-left: 180px;
   margin-top: -50px;
 }
 
@@ -122,7 +232,7 @@ margin-left: 32px;
   font-size: clamp(0.8rem, 0.16vw + 0.75rem, 0.9rem);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1100px) and (min-width: 761px) {
   .nav {
     flex-wrap: wrap;
     align-items: center;
@@ -148,12 +258,12 @@ margin-left: 32px;
   font-size: var(--fs-small);
 }
 
-/* WhatsApp बटन के साथ ओवरलैप न हो इसके लिए थोड़ा ऊपर-बाएँ संतुलन */
 .whatsapp-float {
   bottom: 22px;
   left: 16px;
   right: auto;
 }
+
     :root {
       --font-consumer: "Hind", "Manrope", system-ui, -apple-system, sans-serif;
       --fs-body: clamp(1rem, 0.28vw + 0.94rem, 1.16rem);
@@ -174,6 +284,7 @@ margin-left: 32px;
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -182,6 +293,65 @@ margin-left: 32px;
       line-height: 1.65;
       color: var(--clr-body);
       background-color: var(--clr-surface-alt);
+      overflow-x: hidden;
+    }
+
+    /* डेस्कटॉप पर बाईं ओर खाली जगह न दिखे इसके लिए कंटेनर को संतुलित फैलाएं */
+    .container {
+      width: min(1360px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      justify-content: flex-start;
+      gap: 18px;
+    }
+
+    /* हीरो सेक्शन में बाईं ओर शॉप का आकर्षक परिचय कार्ड */
+    .hero-shop-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 16px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef08a;
+      font-size: var(--fs-small);
+      font-weight: 600;
+    }
+
+    .hero-shop-badge strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .hero-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .hero-quick-tags span,
+    .hero-quick-tags a {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hero-quick-tags a:hover {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: #fbbf24;
+      color: #fef08a;
     }
 
     button,
@@ -459,99 +629,122 @@ margin-left: 32px;
     }
 
     /* दाईं ओर Review बटन — हल्का बड़ा और साफ़ आकार */
-a.quick-review-float,
-.quick-review-float {
-  position: fixed !important;
-  right: 18px !important;
-  top: 52% !important;
-  bottom: auto !important;
-  left: auto !important;
-  width: auto !important;
-  height: auto !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  transform: translateY(-50%) !important;
-  z-index: 9985 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  padding: 11px 18px !important;
-  border-radius: 999px !important;
-  background: #ffffff !important;
-  color: #102b55 !important;
-  border: 2px solid #f59a23 !important;
-  box-shadow: 0 12px 26px rgba(16, 43, 85, 0.24) !important;
-  text-decoration: none !important;
-  font-weight: 700 !important;
-  font-size: 15px !important;
-  line-height: 1.2 !important;
-  white-space: nowrap !important;
-}
+    a.quick-review-float,
+    .quick-review-float {
+      position: fixed !important;
+      right: 18px !important;
+      top: 52% !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: auto !important;
+      height: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      transform: translateY(-50%) !important;
+      z-index: 9985 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 11px 18px !important;
+      border-radius: 999px !important;
+      background: #fef08a !important;
+      color: #102b55 !important;
+      border: 2px solid #f59a23 !important;
+      box-shadow: 0 12px 26px rgba(16, 43, 85, 0.24) !important;
+      text-decoration: none !important;
+      font-weight: 700 !important;
+      font-size: 15px !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+    }
 
-a.quick-review-float:hover,
-.quick-review-float:hover {
-  background: #102b55 !important;
-  color: #ffffff !important;
-}
+    a.quick-review-float:hover,
+    .quick-review-float:hover {
+      background: #102b55 !important;
+      color: #ffffff !important;
+    }
 
-/* नीचे दाईं ओर WhatsApp / Call बटन */
-a.bottom-wa-float,
-.bottom-wa-float {
-  position: fixed !important;
-  right: 18px !important;
-  bottom: 18px !important;
-  top: auto !important;
-  left: auto !important;
-  width: auto !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  transform: none !important;
-  z-index: 9985 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 7px !important;
-  padding: 10px 16px !important;
-  border-radius: 999px !important;
-  background: #16a34a !important;
-  color: #ffffff !important;
-  border: 2px solid #ffffff !important;
-  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.32) !important;
-  text-decoration: none !important;
-  font-weight: 700 !important;
-  font-size: 14px !important;
-  line-height: 1.2 !important;
-  white-space: nowrap !important;
-}
+    /* नीचे दाईं ओर पूरा गोल WhatsApp बटन */
+    a.bottom-wa-float,
+    .bottom-wa-float {
+      position: fixed !important;
+      right: 18px !important;
+      bottom: 18px !important;
+      top: auto !important;
+      left: auto !important;
+      width: 58px !important;
+      height: 58px !important;
+      min-width: 58px !important;
+      max-width: 58px !important;
+      min-height: 58px !important;
+      max-height: 58px !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      transform: none !important;
+      z-index: 9985 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%) !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.38) !important;
+      text-decoration: none !important;
+      line-height: 1 !important;
+    }
 
-a.bottom-wa-float:hover,
-.bottom-wa-float:hover {
-  background: #15803d !important;
-  color: #ffffff !important;
-}
+    a.bottom-wa-float:hover,
+    .bottom-wa-float:hover {
+      background: #15803d !important;
+      color: #ffffff !important;
+      transform: scale(1.05) !important;
+    }
 
-@media (max-width: 640px) {
-  a.quick-review-float,
-  .quick-review-float {
-    top: auto !important;
-    bottom: 76px !important;
-    right: 14px !important;
-    transform: none !important;
-    padding: 9px 15px !important;
-    font-size: 14px !important;
-  }
+    /* मोबाइल / छोटी स्क्रीन पर केवल ऊपर के 5 लिंक (Home, Our Services, Portals, About Us, Contact) सेंटर में रहें */
+    @media (max-width: 760px) {
+      .nav-wrap {
+        justify-content: space-between;
+      }
 
-  a.bottom-wa-float,
-  .bottom-wa-float {
-    bottom: 16px !important;
-    right: 14px !important;
-    padding: 9px 14px !important;
-    font-size: 13.5px !important;
-  }
-}
-    
+      .nav > a:not(.nav-cta) {
+        margin-top: 0;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+
+      a[href^="tel:"] {
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      a.quick-review-float,
+      .quick-review-float {
+        top: auto !important;
+        bottom: 78px !important;
+        right: 12px !important;
+        transform: none !important;
+        padding: 8px 13px !important;
+        font-size: 13px !important;
+      }
+
+      a.bottom-wa-float,
+      .bottom-wa-float {
+        bottom: 14px !important;
+        right: 12px !important;
+        width: 52px !important;
+        height: 52px !important;
+        min-width: 52px !important;
+        max-width: 52px !important;
+        min-height: 52px !important;
+        max-height: 52px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -567,14 +760,16 @@ a.bottom-wa-float:hover,
   </a>
 
   <a
-    href="https://wa.me/9194687578488"
+    href="https://wa.me/919468578488"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="WhatsApp पर संपर्क करें"
+    title="WhatsApp पर संपर्क करें"
     class="bottom-wa-float"
   >
-    <span>💬</span>
-    <span>WhatsApp</span>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.75 14.07c-.24.68-1.41 1.3-1.94 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4.01.58.02.19.01.44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.63.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.36.08.13.08.76-.16 1.44z"/>
+    </svg>
   </a>
 
   <div class="topbar">
@@ -625,6 +820,10 @@ a.bottom-wa-float:hover,
       <div class="hero-glow glow-two"></div>
       <div class="container hero-grid">
         <div class="hero-content">
+          <div class="hero-shop-badge">
+            <span>🏛️ <strong>श्री श्याम ई-मित्र एवं CSC जन सेवा केंद्र</strong></span>
+            <span>• मानसरोवर, जयपुर</span>
+          </div>
           <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR TRUSTED DIGITAL SERVICE CENTER</div>
           <h1>आपकी हर डिजिटल जरूरत का <span>एक ही समाधान।</span></h1>
           <p class="hero-description">
@@ -632,8 +831,15 @@ a.bottom-wa-float:hover,
             आसान प्रक्रिया, सही मार्गदर्शन और बेहतर सेवा।
           </p>
 
+          <div class="hero-quick-tags">
+            <span>🪪 आधार व पैन कार्ड</span>
+            <span>📄 जन आधार व राशन कार्ड</span>
+            <a href="services.html">🏛️ प्रमाण पत्र व सरकारी योजनाएँ</a>
+            <span>💳 डिजिटल भुगतान व टिकट</span>
+          </div>
+
           <div class="hero-actions">
-            <a href="#booking" class="btn btn-saffron">अपॉइंटमेंट बुक करें <span>↗</span></a>
+            <a href="#booking" class="btn btn-saffron appointment-hero-btn">अपॉइंटमेंट बुक करें</a>
             <a href="services.html" class="btn btn-outline">हमारी सेवाएँ देखें</a>
             <a href="https://g.page/r/CZn1i3nVxgv7EBM/review" target="_blank" rel="noopener noreferrer" class="btn btn-outline">⭐ Google Review दें</a>
             <a href="/admin.html" class="btn btn-outline">Admin Login</a>
@@ -690,9 +896,9 @@ a.bottom-wa-float:hover,
         <div class="booking-copy">
           <span class="section-kicker light-kicker">BOOK YOUR VISIT</span>
           <h2>आने से पहले<br><span>अपॉइंटमेंट बुक करें।</span></h2>
-          <p>अपनी जानकारी और आवश्यक सेवा भरें। आपकी रिक्वेस्ट हमारे पास पहुँचेगी। हम आपसे संपर्क करेंगे।</p>
+          <p>अपनी जानकारी और आवश्यक सेवा भरें। आपकी अपॉइंटमेंट रिक्वेस्ट हमारे पास पहुँचेगी। हम आपसे संपर्क करेंगे।</p>
           <div class="booking-benefit"><span>01</span><div><b>फॉर्म भरें</b><small>अपनी सही जानकारी दर्ज करें।</small></div></div>
-          <div class="booking-benefit"><span>02</span><div><b>रिक्वेस्ट सबमिट करें</b><small>आपकी रिक्वेस्ट सुरक्षित रूप से दर्ज होगी।</small></div></div>
+          <div class="booking-benefit"><span>02</span><div><b>अपॉइंटमेंट रिक्वेस्ट भेजें</b><small>आपकी अपॉइंटमेंट रिक्वेस्ट सुरक्षित रूप से दर्ज होगी।</small></div></div>
           <div class="booking-benefit"><span>03</span><div><b>हमसे पुष्टि प्राप्त करें</b><small>समय की पुष्टि के लिए हम संपर्क करेंगे।</small></div></div>
         </div>
 
@@ -767,7 +973,7 @@ a.bottom-wa-float:hover,
               <textarea id="message" name="message" rows="3" placeholder="अपनी जरूरत के बारे में लिखें..."></textarea>
             </div>
             <button class="btn btn-saffron submit-btn" type="submit" id="submitBtn">
-              अपॉइंटमेंट रिक्वेस्ट भेजें <span>→</span>
+              अपॉइंटमेंट बुक करें <span>→</span>
             </button>
             <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
             <small class="form-privacy">🔒 आपकी जानकारी केवल अपॉइंटमेंट अनुरोध के लिए उपयोग की जाएगी।</small>
@@ -844,9 +1050,9 @@ a.bottom-wa-float:hover,
       </div>
       <div class="footer-links">
         <b>Contact</b>
-        <a href="tel:94687578488">94687578488</a>
+        <a href="tel:9468578488">9468578488</a>
         <a href="tel:9351177062">9351177062</a>
-        <a href="https://wa.me/9194687578488" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://wa.me/919468578488" target="_blank" rel="noopener">WhatsApp</a>
         <a href="contact.html">Our Location</a>
       </div>
     </div>
@@ -858,11 +1064,9 @@ a.bottom-wa-float:hover,
     </div>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/9194687578488" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
-
   <!-- Customer Support Details Pop-up -->
   <div id="customerSupportModal" style="display: none; position: fixed; inset: 0; background: rgba(12, 35, 70, 0.65); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
-    <div style="background: #ffffff; color: #17243a; width: 100%; max-width: 430px; border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); position: relative; font-size: var(--fs-body);">
+    <div style="background: #ffffff; color: #17243a; width: 100%; max-width: 440px; border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); position: relative; font-size: var(--fs-body); max-height: 90vh; overflow-y: auto;">
       <button type="button" id="closeSupportModal" aria-label="बंद करें" style="position: absolute; top: 14px; right: 14px; border: 0; background: #eef2f7; color: #17243a; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; cursor: pointer;">✕</button>
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
         <img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 56px; height: 56px; object-fit: cover; border-radius: 50%; border: 2px solid #f59a23;">
@@ -878,31 +1082,25 @@ a.bottom-wa-float:hover,
         </div>
         <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
           <b>मोबाइल नंबर:</b>
-          <a href="tel:94687578488" style="color: #102b55; font-weight: 700; margin-left: 6px;">94687578488</a> |
+          <a href="tel:9468578488" style="color: #102b55; font-weight: 700; margin-left: 6px;">9468578488</a> |
           <a href="tel:9351177062" style="color: #102b55; font-weight: 700; margin-left: 4px;">9351177062</a>
         </div>
         <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
           <b>ईमेल:</b>
           <a href="mailto:himanshurathore5595@gmail.com" style="color: #102b55; font-weight: 700; margin-left: 6px;">himanshurathore5595@gmail.com</a>
         </div>
+        <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
+          <label for="supportEmailMessage" style="display: block; font-weight: 700; color: #102b55; margin-bottom: 6px;">त्वरित ईमेल संदेश (वैकल्पिक):</label>
+          <textarea id="supportEmailMessage" rows="2" placeholder="अपना संदेश या सेवा लिखें..." style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #17243a; font-size: 13px;"></textarea>
+          <p id="supportEmailStatus" role="status" aria-live="polite" style="margin-top: 6px; font-size: 12px; font-weight: 700; color: #102b55;"></p>
+        </div>
       </div>
-      <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
-        <a href="https://wa.me/9194687578488" target="_blank" rel="noopener noreferrer" class="btn btn-saffron" style="flex: 1; text-align: center;">WhatsApp करें</a>
-        <a href="mailto:himanshurathore5595@gmail.com" class="btn btn-primary" style="flex: 1; text-align: center;">Email भेजें</a>
+      <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+        <a href="https://wa.me/919468578488" target="_blank" rel="noopener noreferrer" class="btn btn-saffron" style="flex: 1; text-align: center;">WhatsApp करें</a>
+        <a id="supportEmailBtn" href="mailto:himanshurathore5595@gmail.com?subject=Customer%20Support%20-%20Shree%20Shyam%20E-Mitra" class="btn btn-primary" style="flex: 1; text-align: center;">Email भेजें</a>
       </div>
     </div>
   </div>
-
-  <a
-    href="https://g.page/r/CZn1i3nVxgv7EBM/review"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Google Review दें"
-    class="quick-review-float"
-  >
-    <span>⭐</span>
-    <span>Review दें ↗</span>
-  </a>
 
   <script>
     (function prefillServiceFromUrl() {
@@ -945,9 +1143,27 @@ a.bottom-wa-float:hover,
         waBtn.type = "button";
         waBtn.id = "sendWhatsAppBookingBtn";
         waBtn.className = "btn btn-outline";
-        waBtn.style.marginTop = "10px";
+        waBtn.style.marginTop = "12px";
         waBtn.style.width = "100%";
-        waBtn.textContent = "💬 WhatsApp पर अपॉइंटमेंट विवरण भेजें";
+        waBtn.style.padding = "13px 18px";
+        waBtn.style.fontSize = "16px";
+        waBtn.style.fontWeight = "700";
+        waBtn.style.display = "inline-flex";
+        waBtn.style.alignItems = "center";
+        waBtn.style.justifyContent = "center";
+        waBtn.style.gap = "10px";
+        waBtn.style.background = "linear-gradient(135deg, #22c55e 0%, #15803d 100%)";
+        waBtn.style.color = "#ffffff";
+        waBtn.style.borderColor = "#15803d";
+        waBtn.style.boxShadow = "0 8px 20px rgba(22, 163, 74, 0.32)";
+
+        waBtn.innerHTML = `
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink: 0;">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.75 14.07c-.24.68-1.41 1.3-1.94 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4.01.58.02.19.01.44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.63.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.36.08.13.08.76-.16 1.44z"/>
+          </svg>
+          <span>WhatsApp पर अपॉइंटमेंट विवरण भेजें</span>
+        `;
+
         submitBtn.insertAdjacentElement("afterend", waBtn);
 
         waBtn.addEventListener("click", function () {
@@ -968,7 +1184,7 @@ a.bottom-wa-float:hover,
             "• समय: " + (time || "-") +
             (message ? "\n• अतिरिक्त जानकारी: " + message : "");
 
-          const url = "https://wa.me/9194687578488?text=" + encodeURIComponent(text);
+          const url = "https://wa.me/919468578488?text=" + encodeURIComponent(text);
           window.open(url, "_blank", "noopener,noreferrer");
         });
       }
