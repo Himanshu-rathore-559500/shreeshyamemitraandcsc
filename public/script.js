@@ -180,6 +180,8 @@
 
   const dateInput = document.getElementById("date");
   const formattedDatePreview = document.getElementById("formattedDatePreview");
+  const serviceSelectEl = document.getElementById("service");
+  const timeSelectEl = document.getElementById("time");
 
   function syncFormattedDate() {
     if (!dateInput) return;
@@ -198,6 +200,21 @@
     syncFormattedDate();
     dateInput.addEventListener("change", syncFormattedDate);
     dateInput.addEventListener("input", syncFormattedDate);
+  }
+
+  function clearStaleFormMessageOnSelection() {
+    const msgEl = document.getElementById("formMessage");
+    if (msgEl && msgEl.classList.contains("error")) {
+      msgEl.textContent = "";
+      msgEl.classList.remove("error");
+    }
+  }
+
+  if (serviceSelectEl) {
+    serviceSelectEl.addEventListener("change", clearStaleFormMessageOnSelection);
+  }
+  if (timeSelectEl) {
+    timeSelectEl.addEventListener("change", clearStaleFormMessageOnSelection);
   }
 
   const SERVICES_POPUP_DATA = {
@@ -671,6 +688,7 @@
         const optionExists = Array.from(serviceSelect.options).some((opt) => opt.value === chosen);
         if (optionExists) {
           serviceSelect.value = chosen;
+          serviceSelect.dispatchEvent(new Event("change", { bubbles: true }));
         }
       }
       closeServiceModal();
