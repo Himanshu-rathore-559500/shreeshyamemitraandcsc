@@ -2,6 +2,7 @@
   const WHATSAPP_NUMBER = "919468578488";
   const SUPPORT_EMAIL = "himanshurathore5595@gmail.com";
   const MOBILE_REGEX = /^[6-9][0-9]{9}$/;
+  const REQUEST_TIMEOUT_MS = 12000;
 
   let isSubmittingBooking = false;
   let isSendingSupportEmail = false;
@@ -10,6 +11,16 @@
   const yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
+    const controller = new AbortController();
+    const timerId = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timerId);
+    }
   }
 
   const menuToggle = document.getElementById("menuToggle");
@@ -52,6 +63,7 @@
     if (!customerSupportModal) return;
     lastFocusedElement = document.activeElement;
     customerSupportModal.style.display = "flex";
+    customerSupportModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     if (closeSupportModal) {
       closeSupportModal.focus();
@@ -61,6 +73,7 @@
   function closeCustomerSupportModal() {
     if (!customerSupportModal) return;
     customerSupportModal.style.display = "none";
+    customerSupportModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
       lastFocusedElement.focus();
@@ -116,13 +129,14 @@
       const selectedService = (document.getElementById("service")?.value || "").trim();
 
       isSendingSupportEmail = true;
+      supportEmailBtn.setAttribute("aria-disabled", "true");
       if (supportEmailStatus) {
         supportEmailStatus.style.color = "#102b55";
         supportEmailStatus.textContent = "ईमेल भेजा जा रहा है...";
       }
 
       try {
-        const res = await fetch("/api/send-email", {
+        const res = await fetchWithTimeout("/api/send-email", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -160,6 +174,7 @@
         openGmailOrMailtoFallback(typedMsg);
       } finally {
         isSendingSupportEmail = false;
+        supportEmailBtn.removeAttribute("aria-disabled");
       }
     });
   }
@@ -178,10 +193,100 @@
     return `${yyyy}-${mm}-${dd}`;
   }
 
+  function addDaysIso(isoDate, days) {
+    const [y, m, d] = isoDate.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + days);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  }
+
+  function parseSlotStartMinutes(labelText) {
+    const match = String(labelText || "")
+      .trim()
+      .match(/^(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    if (!match) return null;
+    let hours = Number(match[1]);
+    const minutes = Number(match[2]);
+    const period = match[3].toUpperCase();
+    if (period === "AM" && hours === 12) hours = 0;
+    if (period === "PM" && hours !== 12) hours += 12;
+    return hours * 60 + minutes;
+  }
+
+  function formatCurrentTimeLabel() {
+    const now = new Date();
+    const h24 = now.getHours();
+    const min = String(now.getMinutes()).padStart(2, "0");
+    const period = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${String(h12).padStart(2, "0")}:${min} ${period}`;
+  }
+
   const dateInput = document.getElementById("date");
   const formattedDatePreview = document.getElementById("formattedDatePreview");
   const serviceSelectEl = document.getElementById("service");
   const timeSelectEl = document.getElementById("time");
+  const slotStatusNoteEl = document.getElementById("slotStatusNote");
+
+  function syncTimeSlotsForDate() {
+    if (!dateInput || !timeSelectEl) return;
+
+    const todayIso = getTodayIso();
+    dateInput.min = todayIso;
+    if (!dateInput.value || dateInput.value < todayIso) {
+      dateInput.value = todayIso;
+    }
+
+    const selectedIso = dateInput.value;
+    const isToday = selectedIso === todayIso;
+    const now = new Date();
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+    let enabledCount = 0;
+
+    Array.from(timeSelectEl.options).forEach((opt, idx) => {
+      if (idx === 0) return;
+
+      const baseLabel =
+        opt.dataset.baseLabel || opt.textContent.replace(/\s*\(बीत चुका\)\s*$/, "").trim();
+      opt.dataset.baseLabel = baseLabel;
+      opt.textContent = baseLabel;
+
+      const attrMins = opt.dataset.startMinutes ? Number(opt.dataset.startMinutes) : null;
+      const startMinutes = Number.isFinite(attrMins) ? attrMins : parseSlotStartMinutes(baseLabel);
+      const isPast = isToday && startMinutes !== null && startMinutes <= currentMinutes + 15;
+
+      opt.disabled = isPast;
+      if (isPast) {
+        opt.textContent = `${baseLabel} (बीत चुका)`;
+        if (timeSelectEl.value === opt.value) {
+          timeSelectEl.value = "";
+        }
+      } else {
+        enabledCount += 1;
+      }
+    });
+
+    if (slotStatusNoteEl) {
+      if (isToday && enabledCount === 0) {
+        const tomorrowIso = addDaysIso(todayIso, 1);
+        slotStatusNoteEl.className = "slot-status-note is-tomorrow";
+        slotStatusNoteEl.innerHTML = `आज (${isoToDdMmYy(todayIso)}) के सभी स्लॉट पूरे हो चुके हैं। कृपया <strong>कल (${isoToDdMmYy(tomorrowIso)})</strong> का समय चुनें। <button type="button" id="scriptPickTomorrowBtn" style="margin-left:8px;padding:3px 9px;border-radius:6px;border:1px solid #d97706;background:#f59a23;color:#0f172a;font-weight:700;cursor:pointer;">कल चुनें</button>`;
+        const btn = document.getElementById("scriptPickTomorrowBtn");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            dateInput.value = tomorrowIso;
+            syncFormattedDate();
+            syncTimeSlotsForDate();
+          });
+        }
+      } else if (isToday) {
+        slotStatusNoteEl.className = "slot-status-note";
+        slotStatusNoteEl.textContent = `अभी समय ${formatCurrentTimeLabel()} है — आज के ${enabledCount} उपलब्ध स्लॉट दिखाए जा रहे हैं।`;
+      } else {
+        slotStatusNoteEl.className = "slot-status-note";
+        slotStatusNoteEl.textContent = `${isoToDdMmYy(selectedIso)} के लिए सभी ${enabledCount} स्लॉट उपलब्ध हैं।`;
+      }
+    }
+  }
 
   function syncFormattedDate() {
     if (!dateInput) return;
@@ -189,6 +294,7 @@
     if (formattedDatePreview) {
       formattedDatePreview.textContent = `चयनित तारीख (dd/mm/yy): ${formatted || "--/--/--"}`;
     }
+    syncTimeSlotsForDate();
   }
 
   if (dateInput) {
@@ -200,6 +306,27 @@
     syncFormattedDate();
     dateInput.addEventListener("change", syncFormattedDate);
     dateInput.addEventListener("input", syncFormattedDate);
+    setInterval(syncTimeSlotsForDate, 60000);
+  }
+
+  // Rate List से आया सेवा नाम सुरक्षित रूप से प्री-फ़िल करें
+  if (serviceSelectEl && !serviceSelectEl.value) {
+    try {
+      const savedService = JSON.parse(localStorage.getItem("selectedEmitraService") || "null");
+      if (savedService && savedService.name) {
+        const targetName = String(savedService.name).trim();
+        let matched = Array.from(serviceSelectEl.options).find(
+          (opt) => opt.value === targetName || opt.textContent.trim() === targetName
+        );
+        if (!matched) {
+          matched = document.createElement("option");
+          matched.value = targetName;
+          matched.textContent = targetName;
+          serviceSelectEl.appendChild(matched);
+        }
+        serviceSelectEl.value = matched.value;
+      }
+    } catch (_e) {}
   }
 
   function clearStaleFormMessageOnSelection() {
@@ -760,8 +887,11 @@
       e.preventDefault();
       if (isSubmittingBooking) return;
 
+      syncTimeSlotsForDate();
+
       const rawDate = dateInput?.value.trim() || "";
       const ddMmYyDate = isoToDdMmYy(rawDate) || rawDate;
+      const chosenOption = timeSelectEl?.options[timeSelectEl.selectedIndex];
 
       const payload = {
         name: document.getElementById("name")?.value.trim() || "",
@@ -769,7 +899,7 @@
         service: document.getElementById("service")?.value.trim() || "",
         date: ddMmYyDate,
         isoDate: rawDate,
-        time: document.getElementById("time")?.value.trim() || "",
+        time: timeSelectEl?.value.trim() || "",
         message: document.getElementById("message")?.value.trim() || ""
       };
 
@@ -790,6 +920,12 @@
         return;
       }
 
+      if (chosenOption && chosenOption.disabled) {
+        setFormStatus("यह समय बीत चुका है। कृपया वर्तमान समय के बाद का स्लॉट चुनें।", "error");
+        timeSelectEl?.focus();
+        return;
+      }
+
       isSubmittingBooking = true;
       if (submitBtn) submitBtn.disabled = true;
       setFormStatus("अपॉइंटमेंट रिक्वेस्ट दर्ज की जा रही है और लीड भेजी जा रही है...");
@@ -799,7 +935,7 @@
       let shouldResetAndReload = false;
 
       try {
-        const res = await fetch("/api/bookings", {
+        const res = await fetchWithTimeout("/api/bookings", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
