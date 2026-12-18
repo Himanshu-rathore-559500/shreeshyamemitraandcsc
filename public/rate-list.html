@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shree Shyam E-Mitra & CSC Jan Seva Kendra, Mansarovar Jaipur — सभी सेवाओं की पूरी रेट लिस्ट (Rate List), लाभ और आवश्यक दस्तावेज़।">
+  <meta name="theme-color" content="#102b55">
+  <title>Rate List | Shree Shyam E-Mitra Jaipur</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --rl-navy: #102b55;
+      --rl-navy-light: #1e3a6e;
+      --rl-saffron: #f59a23;
+      --rl-saffron-dark: #c86400;
+      --rl-bg: #f8fafc;
+      --rl-surface: #ffffff;
+      --rl-border: #cbd5e1;
+      --rl-text: #1e293b;
+      --rl-muted: #475569;
+
+      --fs-body: clamp(1.02rem, 0.35vw + 0.94rem, 1.18rem);
+      --fs-small: clamp(0.92rem, 0.25vw + 0.86rem, 1.05rem);
+      --fs-title: clamp(1.16rem, 0.55vw + 1.02rem, 1.38rem);
+      --fs-price: clamp(1.12rem, 0.45vw + 1rem, 1.3rem);
+      --fs-h1: clamp(1.7rem, 2.8vw + 0.95rem, 2.6rem);
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Hind", "Manrope", system-ui, sans-serif;
+      background: var(--rl-bg);
+      color: var(--rl-text);
+      margin: 0;
+      font-size: var(--fs-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .rl-container {
+      width: min(1240px, calc(100% - 24px));
+      margin: 0 auto;
+    }
+
+    .rl-topbar {
+      background: var(--rl-navy);
+      color: #fef08a;
+      border-bottom: 2px solid var(--rl-saffron);
+      text-align: center;
+      padding: 9px 14px;
+      font-size: var(--fs-small);
+      font-weight: 600;
+    }
+
+    .rl-header {
+      background: var(--rl-surface);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(16, 43, 85, 0.06);
+    }
+
+    .rl-nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rl-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--rl-navy);
+    }
+
+    .rl-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--rl-saffron);
+      flex-shrink: 0;
+    }
+
+    .rl-brand strong { display: block; font-size: clamp(1.1rem, 0.4vw + 1rem, 1.28rem); line-height: 1.15; }
+    .rl-brand small { display: block; font-size: clamp(0.75rem, 0.2vw + 0.7rem, 0.85rem); color: var(--rl-muted); font-weight: 600; }
+
+    .rl-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .rl-nav-links a {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: var(--fs-small);
+      color: var(--rl-navy);
+      background: #f1f5f9;
+      border: 1px solid var(--rl-border);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .rl-nav-links a:hover, .rl-nav-links a.active {
+      background: var(--rl-navy);
+      color: #ffffff;
+      border-color: var(--rl-navy);
+    }
+
+    .rl-nav-links a.cta {
+      background: var(--rl-saffron);
+      color: #0f172a;
+      border-color: #d97706;
+    }
+
+    .rl-hero {
+      background: linear-gradient(135deg, var(--rl-navy) 0%, var(--rl-navy-light) 100%);
+      color: #ffffff;
+      padding: clamp(28px, 4vw, 44px) 0;
+      border-bottom: 3px solid var(--rl-saffron);
+    }
+
+    .rl-hero h1 {
+      margin: 0 0 10px;
+      font-size: var(--fs-h1);
+      line-height: 1.25;
+    }
+
+    .rl-hero h1 span { color: #fbbf24; }
+    .rl-hero p { margin: 0 0 18px; color: #e2e8f0; max-width: 840px; font-size: var(--fs-body); }
+
+    .rl-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .rl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: var(--fs-body);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .rl-btn-saffron { background: var(--rl-saffron); color: #0f172a; border-color: #d97706; }
+    .rl-btn-light { background: #ffffff; color: var(--rl-navy); border-color: var(--rl-border); }
+    .rl-btn-wa { background: #16a34a; color: #ffffff; border-color: #15803d; }
+    .rl-btn-wa-alt { background: #0f766e; color: #ffffff; border-color: #115e59; }
+
+    .rl-controls {
+      background: var(--rl-surface);
+      border: 1.5px solid var(--rl-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 20px 0 18px;
+      box-shadow: 0 6px 18px rgba(16, 43, 85, 0.05);
+    }
+
+    .rl-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    #rateSearch {
+      flex: 1 1 260px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-size: var(--fs-body);
+      font-family: inherit;
+      min-height: 50px;
+    }
+
+    #rateSearch:focus {
+      outline: none;
+      border-color: var(--rl-navy);
+      box-shadow: 0 0 0 3px rgba(16, 43, 85, 0.14);
+    }
+
+    #resultCount {
+      font-size: var(--fs-small);
+      font-weight: 700;
+      color: var(--rl-navy);
+      background: #e0f2fe;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .rl-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rl-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--rl-border);
+      background: #f8fafc;
+      color: var(--rl-navy);
+      font-weight: 700;
+      font-size: var(--fs-small);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      min-height: 42px;
+    }
+
+    .rl-chip:hover { border-color: var(--rl-navy); background: #eef2f7; }
+    .rl-chip.active {
+      background: var(--rl-navy);
+      color: #ffffff;
+      border-color: var(--rl-navy);
+    }
+
+    .rl-table-card {
+      background: var(--rl-surface);
+      border: 1.5px solid var(--rl-border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(16, 43, 85, 0.06);
+    }
+
+    .rl-table-wrap { overflow-x: auto; }
+
+    table.rl-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    .rl-table th, .rl-table td {
+      padding: 15px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .rl-table thead th {
+      background: var(--rl-navy);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: var(--fs-body);
+      position: sticky;
+      top: 0;
+    }
+
+    .rl-table tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .rl-table tbody tr:hover { background: #eff6ff; }
+
+    .rl-service-cell {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .rl-thumb {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .rl-service-title {
+      font-weight: 700;
+      color: var(--rl-navy);
+      font-size: var(--fs-title);
+      margin-bottom: 4px;
+      line-height: 1.38;
+    }
+
+    .rl-service-desc {
+      font-size: var(--fs-small);
+      color: var(--rl-muted);
+      margin-bottom: 6px;
+    }
+
+    .rl-service-docs {
+      font-size: var(--fs-small);
+      color: #0f172a;
+      background: #f8fafc;
+      border-left: 3.5px solid var(--rl-saffron);
+      padding: 8px 11px;
+      border-radius: 6px;
+      line-height: 1.55;
+    }
+
+    .rl-cat-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: var(--fs-small);
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      white-space: nowrap;
+    }
+
+    .rl-price {
+      font-weight: 800;
+      font-size: var(--fs-price);
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .rl-detail-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--rl-navy);
+      background: #ffffff;
+      color: var(--rl-navy);
+      font-size: var(--fs-small);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .rl-detail-btn:hover {
+      background: var(--rl-navy);
+      color: #ffffff;
+    }
+
+    /* Modal */
+    .rl-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 35, 70, 0.72);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .rl-modal-backdrop.open { display: flex; }
+
+    .rl-modal {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 640px;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.3);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+      font-size: var(--fs-body);
+    }
+
+    .rl-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: #eef2f7;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .rl-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .rl-modal-actions .rl-btn-appointment {
+      grid-column: 1 / -1;
+    }
+
+    .rl-note {
+      margin: 20px 0 36px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1.5px solid #f59a23;
+      color: #78350f;
+      font-size: var(--fs-body);
+    }
+
+    .rl-footer {
+      background: var(--rl-navy);
+      color: #e2e8f0;
+      padding: 22px 0;
+      text-align: center;
+      font-size: var(--fs-small);
+    }
+
+    .rl-footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+
+    /* मोबाइल और छोटी स्क्रीन (<= 768px): Card Layout */
+    @media (max-width: 768px) {
+      .rl-container { width: calc(100% - 16px); }
+
+      .rl-nav-wrap { justify-content: center; }
+      .rl-nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .rl-hero-actions .rl-btn { flex: 1 1 100%; }
+
+      .rl-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .rl-chip { flex: 0 0 auto; }
+
+      .rl-table-card {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .rl-table-wrap { overflow-x: visible; }
+
+      table.rl-table,
+      .rl-table thead,
+      .rl-table tbody,
+      .rl-table th,
+      .rl-table td,
+      .rl-table tr {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .rl-table thead { display: none; }
+
+      .rl-table tbody {
+        display: grid;
+        gap: 12px;
+      }
+
+      .rl-table tbody tr {
+        background: var(--rl-surface);
+        border: 1.5px solid var(--rl-border);
+        border-radius: 14px;
+        padding: 15px;
+        box-shadow: 0 4px 14px rgba(16, 43, 85, 0.06);
+      }
+
+      .rl-table td {
+        border: 0;
+        padding: 0;
+      }
+
+      .rl-table td:nth-child(2) {
+        margin-top: 10px;
+      }
+
+      .rl-table td:nth-child(3) {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .rl-detail-btn { margin-top: 0; }
+      .rl-price { white-space: normal; }
+      .rl-modal-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rl-topbar">
+    कृपया हमें एक बार सेवा का अवसर ज़रूर दें। • मानसरोवर सेक्टर 5, शिप्रा पथ, वार्ड 27, जयपुर
+  </div>
+
+  <header class="rl-header">
+    <div class="rl-container rl-nav-wrap">
+      <a class="rl-brand" href="index.html">
+        <img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo">
+        <span>
+          <strong>SHREE SHYAM</strong>
+          <small>E-MITRA & CSC JAN SEVA KENDRA</small>
+        </span>
+      </a>
+      <nav class="rl-nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="rate-list.html" class="active">Rate List</a>
+        <a href="portals.html">Portals</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#booking" class="cta">Book Now ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="rl-hero">
+    <div class="rl-container">
+      <h1>सभी सेवाओं की <span>Rate List</span></h1>
+      <p>श्री श्याम ई-मित्र एवं CSC जन सेवा केंद्र, मानसरोवर, जयपुर — किसी भी सेवा पर क्लिक करके पूरा Rate Card, विवरण, Appointment और WhatsApp विकल्प देखें।</p>
+      <div class="rl-hero-actions">
+        <a href="index.html#booking" class="rl-btn rl-btn-saffron">अपॉइंटमेंट बुक करें →</a>
+        <a href="https://wa.me/919468578488" target="_blank" rel="noopener noreferrer" class="rl-btn rl-btn-light">💬 WhatsApp 1: 9468578488</a>
+        <a href="https://wa.me/919351177062" target="_blank" rel="noopener noreferrer" class="rl-btn rl-btn-light">💬 WhatsApp 2: 9351177062</a>
+        <a href="tel:9468578488" class="rl-btn rl-btn-light">📞 कॉल करें: 9468578488</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="rl-container">
+    <div class="rl-controls">
+      <div class="rl-search-row">
+        <input type="search" id="rateSearch" placeholder="सेवा, लाभ या दस्तावेज़ खोजें (जैसे: Police, Jan Aadhaar, Birth, Marriage, PAN, EPFO, PM Vishwakarma, OTR)...">
+        <span id="resultCount">सभी सेवाएँ</span>
+      </div>
+      <div class="rl-chips" id="chipContainer">
+        <button type="button" class="rl-chip active" data-cat="all">सभी (All)</button>
+        <button type="button" class="rl-chip" data-cat="Police Services">Police Services</button>
+        <button type="button" class="rl-chip" data-cat="Jan Aadhaar">Jan Aadhaar</button>
+        <button type="button" class="rl-chip" data-cat="Aadhaar">Aadhaar</button>
+        <button type="button" class="rl-chip" data-cat="Birth/Death/Marriage">Birth & Marriage</button>
+        <button type="button" class="rl-chip" data-cat="Ration Card">Ration Card</button>
+        <button type="button" class="rl-chip" data-cat="Pension">Pension</button>
+        <button type="button" class="rl-chip" data-cat="PM Vishwakarma">PM Vishwakarma</button>
+        <button type="button" class="rl-chip" data-cat="Print & Photo">Print & Photo</button>
+        <button type="button" class="rl-chip" data-cat="Jobs & OTR">Jobs & OTR</button>
+        <button type="button" class="rl-chip" data-cat="EPFO (PF)">EPFO (PF)</button>
+        <button type="button" class="rl-chip" data-cat="Voter ID">Voter ID</button>
+        <button type="button" class="rl-chip" data-cat="PAN Card">PAN Card</button>
+        <button type="button" class="rl-chip" data-cat="Passport/FSSAI/Udyam/LSG">Passport / FSSAI / LSG</button>
+        <button type="button" class="rl-chip" data-cat="IRCTC & Bus">IRCTC & Bus</button>
+        <button type="button" class="rl-chip" data-cat="RGHS">RGHS</button>
+        <button type="button" class="rl-chip" data-cat="e-Mitra Services">e-Mitra Services</button>
+        <button type="button" class="rl-chip" data-cat="Utility & Bills">Utility & Bills</button>
+        <button type="button" class="rl-chip" data-cat="SSO ID">SSO ID</button>
+        <button type="button" class="rl-chip" data-cat="Dogma Soft">Dogma Soft</button>
+      </div>
+    </div>
+
+    <div class="rl-table-card">
+      <div class="rl-table-wrap">
+        <table class="rl-table">
+          <thead>
+            <tr>
+              <th style="width: 64%;">सेवा, लाभ व आवश्यक दस्तावेज़</th>
+              <th style="width: 16%;">श्रेणी</th>
+              <th style="width: 20%;">रेट / विवरण</th>
+            </tr>
+          </thead>
+          <tbody id="rateTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rl-note">
+      <strong>महत्वपूर्ण नोट:</strong>
+      <ul style="margin: 8px 0 0; padding-left: 18px;">
+        <li><strong>Birth Certificate</strong> और <strong>Marriage Certificate</strong> की प्रक्रिया में लगभग <strong>1 से 3 दिन</strong> लगते हैं; इनके लिए सभी मान्य दस्तावेज़ अनिवार्य हैं और रेट अलग रहेगा।</li>
+        <li><strong>Police Verification</strong> के लिए Voter ID, Passport, Ration Card, Arms Licence, Jan Aadhaar, PAN Card या Driving Licence में से कोई एक + फ़ोटो, मोबाइल नंबर, आधार, रहने के पते व अवधि तथा संबंधित Police Station का नाम साथ लाएं।</li>
+        <li><strong>भर्ती / ऑनलाइन फ़ॉर्म</strong> के लिए फ़ोटो, हस्ताक्षर, ईमेल, मोबाइल नंबर, 10वीं/12वीं/ग्रेजुएशन मार्कशीट, जाति व मूल निवास प्रमाण पत्र आदि साथ लाएं।</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Rate Card Detail Modal -->
+  <div class="rl-modal-backdrop" id="rlModal" aria-hidden="true">
+    <div class="rl-modal" role="dialog" aria-modal="true" aria-labelledby="rlModalTitle">
+      <button type="button" class="rl-modal-close" id="rlModalClose" aria-label="बंद करें">✕</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-right:34px;">
+        <div class="rl-thumb" id="rlModalIcon">📄</div>
+        <div>
+          <span class="rl-cat-badge" id="rlModalCat"></span>
+          <h3 id="rlModalTitle" style="margin:6px 0 0;color:#102b55;font-size:var(--fs-title);line-height:1.35;"></h3>
+        </div>
+      </div>
+
+      <div id="rlModalRate" style="font-weight:800;font-size:var(--fs-price);color:#0f172a;background:#fef3c7;border:1px solid #f59a23;padding:12px 14px;border-radius:10px;margin-bottom:12px;"></div>
+
+      <div style="background:#f1f5f9;border-radius:10px;padding:13px 14px;margin-bottom:12px;">
+        <strong style="color:#102b55;display:block;margin-bottom:4px;">विवरण व लाभ (Description & Benefit):</strong>
+        <p id="rlModalDesc" style="margin:0;color:#334155;"></p>
+      </div>
+
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid var(--rl-saffron);border-radius:10px;padding:13px 14px;">
+        <strong style="color:#102b55;display:block;margin-bottom:4px;">आवश्यक दस्तावेज़ (Required Documents):</strong>
+        <p id="rlModalDocs" style="margin:0;color:#1e293b;"></p>
+      </div>
+
+      <div class="rl-modal-actions">
+        <a id="rlModalBooking" href="index.html#booking" class="rl-btn rl-btn-saffron rl-btn-appointment">📅 Appointment बुक करें (Booking Section) →</a>
+        <a id="rlModalWa1" href="https://wa.me/919468578488" target="_blank" rel="noopener noreferrer" class="rl-btn rl-btn-wa">💬 WhatsApp 1 (9468578488)</a>
+        <a id="rlModalWa2" href="https://wa.me/919351177062" target="_blank" rel="noopener noreferrer" class="rl-btn rl-btn-wa-alt">💬 WhatsApp 2 (9351177062)</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rl-footer">
+    <div class="rl-container">
+      © <span id="rlYear"></span> Shree Shyam E-Mitra & CSC Jan Seva Kendra, Mansarovar, Jaipur |
+      <a href="tel:9468578488">9468578488</a> • <a href="tel:9351177062">9351177062</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("rlYear").textContent = new Date().getFullYear();
+
+    const DOCS = {
+      police: "Voter ID / Passport / Ration Card / Arms Licence / Jan Aadhaar / PAN Card / Driving Licence में से कोई एक + पासपोर्ट फ़ोटो, मोबाइल नंबर, आधार, रहने के पते व समय-अवधि तथा संबंधित Police Station का नाम।",
+      form: "पासपोर्ट फ़ोटो, हस्ताक्षर, ईमेल, मोबाइल नंबर, व्यक्तिगत विवरण, 10वीं/12वीं/ग्रेजुएशन मार्कशीट, जाति प्रमाण पत्र, मूल निवास प्रमाण पत्र व अतिरिक्त पात्रता दस्तावेज़।",
+      janaadhaar: "परिवार के सभी सदस्यों के आधार कार्ड, मुखिया/सदस्यों के फ़ोटो, बैंक पासबुक, सक्रिय मोबाइल नंबर व संबंधित जन्म/विवाह/मृत्यु प्रमाण पत्र।",
+      aadhaar: "आधार कार्ड, मान्य पता/पहचान प्रमाण, OTP के लिए सक्रिय मोबाइल नंबर/ईमेल व पुराना कार्ड/प्रिंट।",
+      cert: "आधार कार्ड, जन आधार, फ़ोटो, शपथ पत्र/घोषणा पत्र, आय/निवास/जाति प्रमाण व संबंधित विभागीय दस्तावेज़ (अतिरिक्त दस्तावेज़ नियम अनुसार)।",
+      pension: "जन आधार, आधार कार्ड, बैंक पासबुक, PPO/पेंशन आईडी, वार्षिक सत्यापन/दिव्यांग प्रमाण व सक्रिय मोबाइल नंबर।",
+      vishwakarma: "आधार कार्ड, जन आधार, बैंक पासबुक, मोबाइल नंबर, कार्य/कौशल विवरण व संबंधित प्रमाण पत्र।",
+      print: "प्रिंट/कॉपी/लेमिनेशन के लिए मूल दस्तावेज़, कार्ड या स्पष्ट PDF/फ़ोटो फ़ाइल।",
+      epfo: "UAN नंबर, आधार-लिंक्ड मोबाइल, पैन कार्ड, बैंक पासबुक/कैंसिल चेक व नियोक्ता विवरण।",
+      voter: "आधार कार्ड, फ़ोटो, आयु/निवास प्रमाण, पुराना EPIC (सुधार पर) व सक्रिय मोबाइल नंबर।",
+      pan: "आधार कार्ड, फ़ोटो, हस्ताक्षर, पुराना पैन (सुधार पर) व मोबाइल/ईमेल।",
+      passport: "आधार, पैन/वोटर/जन्म प्रमाण, 10वीं मार्कशीट, पुराना पासपोर्ट (रिन्यूअल पर), मोबाइल व ईमेल।",
+      business: "आधार, पैन, फ़ोटो, व्यापार/दुकान का पता प्रमाण (बिजली बिल/रेंट एग्रीमेंट), बैंक विवरण व ईमेल/मोबाइल।",
+      travel: "यात्रियों के नाम, उम्र, लिंग, यात्रा तारीख, रूट व मान्य पहचान पत्र।",
+      rghs: "RGHS कार्ड/आईडी, जन आधार, डिस्चार्ज/बिल/मेडिकल पर्ची व परिवार विवरण।",
+      utility: "बिल/कंज्यूमर नंबर, चालान/आवेदन संख्या, कार्ड/अकाउंट विवरण व मोबाइल नंबर।",
+      portal: "संबंधित पोर्टल आईडी/विवरण, आधार, मोबाइल नंबर व आवश्यक विभागीय कागज़ात।"
+    };
+
+    const BENEFIT = {
+      "Police Services": "कानूनी सत्यापन, नौकरी/किराया/सुरक्षा व रिकॉर्ड के लिए उपयोगी; इससे भरोसा और त्वरित स्वीकृति मिलती है।",
+      "Jan Aadhaar": "राज्य की योजनाओं, छात्रवृत्ति, सब्सिडी व परिवार पहचान का मुख्य आधार है।",
+      "Aadhaar": "पहचान, बैंकिंग, सिम, सब्सिडी व KYC के लिए अनिवार्य दस्तावेज़ है।",
+      "Birth/Death/Marriage": "कानूनी रिकॉर्ड, स्कूल/पासपोर्ट/बीमा/संपत्ति व पारिवारिक दावों के लिए ज़रूरी है।",
+      "Ration Card": "खाद्य सुरक्षा, राशन व पात्रता आधारित योजनाओं का लाभ दिलाता है।",
+      "Pension": "बुज़ुर्गों, विधवाओं व दिव्यांगों को नियमित आर्थिक सहायता जारी रखने के लिए आवश्यक है।",
+      "PM Vishwakarma": "कारीगरों व शिल्पकारों को प्रशिक्षण, टूलकिट व ऋण सहायता का लाभ मिलता है।",
+      "Print & Photo": "आवेदन, फ़ाइलिंग व कार्ड सुरक्षा के लिए स्पष्ट और टिकाऊ प्रतियाँ उपलब्ध कराता है।",
+      "Jobs & OTR": "सरकारी भर्ती व परीक्षा आवेदन को सही और समय पर पूरा करने में मदद करता है।",
+      "EPFO (PF)": "नौकरी के दौरान व बाद में PF बचत, ट्रांसफ़र व निकासी सुरक्षित रखता है।",
+      "Voter ID": "मतदान अधिकार व अतिरिक्त पहचान प्रमाण के रूप में उपयोगी है।",
+      "PAN Card": "टैक्स, बैंक खाता, लोन व बड़े वित्तीय लेन-देन के लिए अनिवार्य है।",
+      "Passport/FSSAI/Udyam/LSG": "विदेश यात्रा, खाद्य व्यापार, MSME लाभ व शहरी/नगर निगम अनुपालन के लिए ज़रूरी है।",
+      "IRCTC & Bus": "यात्रा की अग्रिम योजना व कन्फ़र्म सीट के लिए सुविधाजनक है।",
+      "RGHS": "चिकित्सा दावे, परिवार जोड़ने व शिकायत निवारण में सहायक है।",
+      "e-Mitra Services": "सरकारी योजनाओं, प्रमाण पत्रों व विभागीय सेवाओं का एकीकृत लाभ दिलाता है।",
+      "Utility & Bills": "समय पर बिल/रिचार्ज व लेन-देन से लेट फ़ीस व सेवा बाधित होने से बचाव होता है।",
+      "SSO ID": "राजस्थान के विभिन्न विभागों की सेवाओं तक एकल लॉगिन से पहुँच देता है।",
+      "Dogma Soft": "स्थानीय बैंकिंग, भुगतान, यात्रा व डिजिटल सेवाओं को आसान बनाता है।"
+    };
+
+    const RAW_ITEMS = [
+      ["Police Verification / Character Certificate (पुलिस सत्यापन / चरित्र प्रमाण पत्र)", "Police Services", "₹270 / नियमानुसार", "🚔", DOCS.police],
+      ["Tenant Verification (किरायेदार सत्यापन)", "Police Services", "नियमानुसार / पूछें", "🏠", DOCS.police],
+      ["Servant / Domestic Help Verification (नौकर / घरेलू सहायक सत्यापन)", "Police Services", "नियमानुसार / पूछें", "🧑‍💼", DOCS.police],
+      ["Lost Article Report (खोया-पाया / दस्तावेज़ गुमशुदगी रिपोर्ट)", "Police Services", "नियमानुसार / पूछें", "🔎", DOCS.police],
+      ["Online Complaint / e-FIR (ऑनलाइन शिकायत / ई-एफआईआर)", "Police Services", "नियमानुसार / पूछें", "📝", DOCS.police],
+      ["View / Download FIR Copy (FIR की कॉपी देखना / डाउनलोड)", "Police Services", "नियमानुसार / पूछें", "📄", DOCS.police],
+      ["Vehicle NOC / Theft Status (वाहन एनओसी / चोरी रिपोर्ट)", "Police Services", "नियमानुसार / पूछें", "🚗", DOCS.police],
+      ["Missing Person Report (गुमशुदा व्यक्ति रिपोर्ट)", "Police Services", "नियमानुसार / पूछें", "🚨", DOCS.police],
+      ["Procession / Event / Protest Permission (जुलूस / कार्यक्रम अनुमति)", "Police Services", "नियमानुसार / पूछें", "📢", DOCS.police],
+      ["Senior Citizen Registration (वरिष्ठ नागरिक पंजीकरण)", "Police Services", "नियमानुसार / पूछें", "👴", DOCS.police],
+      ["Cyber Crime Complaint Assistance (साइबर क्राइम शिकायत सहायता)", "Police Services", "नियमानुसार / पूछें", "🛡️", DOCS.police],
+
+      ["Family Enrollment (नया परिवार नामांकन)", "Jan Aadhaar", "रसीद के अनुसार", "👨‍👩‍👧‍👦", DOCS.janaadhaar],
+      ["Add Member (नया सदस्य जोड़ना)", "Jan Aadhaar", "रसीद के अनुसार", "➕", DOCS.janaadhaar],
+      ["Profile Update (प्रोफ़ाइल / विवरण अपडेट)", "Jan Aadhaar", "रसीद के अनुसार", "✏️", DOCS.janaadhaar],
+      ["Transfer Member / HoF (सदस्य या मुखिया ट्रांसफर)", "Jan Aadhaar", "रसीद के अनुसार", "🔁", DOCS.janaadhaar],
+      ["Split Family (परिवार विभाजन / अलग कार्ड)", "Jan Aadhaar", "रसीद के अनुसार", "✂️", DOCS.janaadhaar],
+      ["Change HoF (परिवार का मुखिया बदलना)", "Jan Aadhaar", "रसीद के अनुसार", "👑", DOCS.janaadhaar],
+      ["Delete Member / HoF (सदस्य या मुखिया का नाम हटाना)", "Jan Aadhaar", "रसीद के अनुसार", "🗑️", DOCS.janaadhaar],
+      ["Family Status (परिवार / कार्ड स्टेटस जाँच)", "Jan Aadhaar", "रसीद के अनुसार", "🔍", DOCS.janaadhaar],
+      ["Generic Search (सामान्य खोज)", "Jan Aadhaar", "रसीद के अनुसार", "🧭", DOCS.janaadhaar],
+      ["Family eKYC (परिवार ई-केवाईसी)", "Jan Aadhaar", "रसीद के अनुसार", "✅", DOCS.janaadhaar],
+      ["Pehchan Photo Upload (पहचान फ़ोटो अपलोड)", "Jan Aadhaar", "रसीद के अनुसार", "🖼️", DOCS.janaadhaar],
+      ["Jan Aadhaar Enroll 2", "Jan Aadhaar", "रसीद के अनुसार", "🪪", DOCS.janaadhaar],
+      ["Mobile Registration for Jan Aadhaar Services", "Jan Aadhaar", "रसीद के अनुसार", "📱", DOCS.janaadhaar],
+
+      ["आधार प्रिंट व लेमिनेशन", "Aadhaar", "₹70", "🪪", DOCS.aadhaar],
+      ["Address Update (पता अपडेट)", "Aadhaar", "नियमानुसार / रसीद के अनुसार", "📍", DOCS.aadhaar],
+      ["Mobile Number Change Update", "Aadhaar", "नियमानुसार / रसीद के अनुसार", "📲", DOCS.aadhaar],
+      ["Email Change Update", "Aadhaar", "नियमानुसार / रसीद के अनुसार", "✉️", DOCS.aadhaar],
+      ["PVC Card Order", "Aadhaar", "₹30 (सरकारी) / नियमानुसार", "💳", DOCS.aadhaar],
+      ["Download e-Aadhaar", "Aadhaar", "नियमानुसार", "⬇️", DOCS.aadhaar],
+      ["Check the Aadhaar link status for specified person", "Aadhaar", "नियमानुसार", "🔗", DOCS.aadhaar],
+
+      ["Birth Certificate (जन्म प्रमाण पत्र — 1 से 3 दिन में, सभी दस्तावेज़ आवश्यक)", "Birth/Death/Marriage", "अलग रेट / दस्तावेज़ अनुसार पूछें", "👶", DOCS.cert],
+      ["Marriage Certificate (विवाह प्रमाण पत्र — 1 से 3 दिन में, सभी दस्तावेज़ आवश्यक)", "Birth/Death/Marriage", "अलग रेट / दस्तावेज़ अनुसार पूछें", "💍", DOCS.cert],
+      ["DES Birth Registration", "Birth/Death/Marriage", "₹50", "📜", DOCS.cert],
+      ["DES Death Registration", "Birth/Death/Marriage", "₹50", "🕊️", DOCS.cert],
+      ["DES Still Birth Registration", "Birth/Death/Marriage", "₹50", "📋", DOCS.cert],
+      ["DES Legacy Birth, Death, Still Birth Verification", "Birth/Death/Marriage", "₹50", "✔️", DOCS.cert],
+      ["DES Marriage Registration", "Birth/Death/Marriage", "₹50", "💐", DOCS.cert],
+
+      ["Ration Card Print", "Ration Card", "₹20 – ₹30", "🌾", DOCS.janaadhaar],
+      ["Ration Card Add Name (Form-4)", "Ration Card", "₹30 – ₹50", "➕", DOCS.janaadhaar],
+      ["Ration Card Deletion of Name (Form-4)", "Ration Card", "₹30 – ₹50", "➖", DOCS.janaadhaar],
+      ["Ration Card Correction (Form-4)", "Ration Card", "₹30 – ₹50", "✏️", DOCS.janaadhaar],
+      ["Ration Card Cancellation (Form-3)", "Ration Card", "₹30 – ₹50", "❌", DOCS.janaadhaar],
+      ["Ration Card Other State Transfer (Form-1)", "Ration Card", "₹30 – ₹50", "🚚", DOCS.janaadhaar],
+      ["Application for Submission of Appeal for Inclusion under Food Security Scheme (NFSA)", "Ration Card", "₹50", "🏛️", DOCS.cert],
+      ["Application for Submission of Appeal for Inclusion under the Toolkit", "Ration Card", "₹50", "🧰", DOCS.cert],
+
+      ["सामाजिक सुरक्षा पेंशन वार्षिक सत्यापन (वृद्धावस्था)", "Pension", "₹30 – ₹50", "👴", DOCS.pension],
+      ["सामाजिक सुरक्षा पेंशन वार्षिक सत्यापन (विधवा)", "Pension", "₹30 – ₹50", "👵", DOCS.pension],
+      ["सामाजिक सुरक्षा पेंशन वार्षिक सत्यापन (दिव्यांग)", "Pension", "₹30 – ₹50", "♿", DOCS.pension],
+      ["नया वृद्धावस्था पेंशन आवेदन (Old Age Pension)", "Pension", "₹50", "📝", DOCS.pension],
+      ["नया विधवा पेंशन आवेदन (Widow Pension)", "Pension", "₹50", "📝", DOCS.pension],
+      ["नया दिव्यांग पेंशन आवेदन (Specially Abled Pension)", "Pension", "₹50", "📝", DOCS.pension],
+      ["Mukhyamantri Vishwakarma Pension Yojana", "Pension", "नियमानुसार / ₹50", "🏦", DOCS.pension],
+      ["Pradhan Mantri Kisan Maandhan Yojana (PM-KMY)", "Pension", "नियमानुसार / ₹50", "🌾", DOCS.pension],
+      ["Pradhan Mantri Shram Yogi Maandhan Yojana (PM-SYM)", "Pension", "नियमानुसार / ₹50", "🛠️", DOCS.pension],
+      ["IFMS-RajSSP पेंशन सेवाएँ", "Pension", "नियमानुसार / ₹50", "💻", DOCS.pension],
+      ["Jeevan Pramaan (जीवन प्रमाण पत्र)", "Pension", "नियमानुसार / ₹50", "📜", DOCS.pension],
+
+      ["PM Vishwakarma रजिस्ट्रेशन / आवेदन / ई-केवाईसी (काम के अनुसार)", "PM Vishwakarma", "₹50 / ₹150 / ₹250", "🔨", DOCS.vishwakarma],
+
+      ["फ़ोटो कॉपी (सामान्य)", "Print & Photo", "₹3 प्रति पेज", "🖨️", DOCS.print],
+      ["फ़ोटो कॉपी (अधिक पेज होने पर)", "Print & Photo", "₹2 – ₹2.50 प्रति पेज", "📚", DOCS.print],
+      ["लेमिनेशन (पतली पन्नी)", "Print & Photo", "₹30", "🎞️", DOCS.print],
+      ["लेमिनेशन (मोटी पन्नी)", "Print & Photo", "₹60", "🛡️", DOCS.print],
+      ["आधार प्रिंट व लेमिनेशन", "Print & Photo", "₹70", "🪪", DOCS.aadhaar],
+      ["कलर प्रिंट (A4 80 GSM — रंग व पेज के अनुसार)", "Print & Photo", "₹20 – ₹150", "🌈", DOCS.print],
+      ["कलर प्रिंट (A4 130 GSM — रंग व पेज के अनुसार)", "Print & Photo", "₹20 – ₹150", "🎨", DOCS.print],
+      ["फ़ोटो पेपर प्रिंट (2 पेपर)", "Print & Photo", "₹20 – ₹150", "📸", DOCS.print],
+      ["अर्जेंट फ़ोटो (5 फ़ोटो)", "Print & Photo", "₹40", "📷", DOCS.print],
+      ["फ़ोटो (10 फ़ोटो)", "Print & Photo", "₹75", "🖼️", DOCS.print],
+      ["WhatsApp पेपर प्रिंटिंग (ब्लैक एंड व्हाइट)", "Print & Photo", "₹10 प्रति पेज", "💬", DOCS.print],
+      ["WhatsApp कलर प्रिंट", "Print & Photo", "₹20 प्रति पेज", "🎨", DOCS.print],
+      ["कलर फ़ोटो कॉपी", "Print & Photo", "₹20 प्रति पेज", "🖨️", DOCS.print],
+      ["डिजिटल प्रमाण पत्र प्रिंट (प्री-प्रिंटेड / कलर A4)", "Print & Photo", "₹20 प्रति पेज", "📜", DOCS.print],
+      ["सादा सफेद पेपर प्रिंट (जमाबंदी, गिरदावरी आदि)", "Print & Photo", "₹5 – ₹10 प्रति पेज", "📄", DOCS.print],
+      ["PVC कार्ड प्रिंट (सरकारी)", "Print & Photo", "₹30", "💳", DOCS.print],
+      ["PVC कार्ड प्रिंट (प्राइवेट/कस्टम)", "Print & Photo", "₹60 – ₹100", "💳", DOCS.print],
+
+      ["One Time Registration (OTR — Rajasthan SSO / RPSC / RSSB)", "Jobs & OTR", "₹400 सरकारी + ₹150 सेवा", "🎓", DOCS.form],
+      ["Sarkari Job / Seedhi Bharti (Recruitment) Online Form", "Jobs & OTR", "₹100 – ₹300", "💼", DOCS.form],
+      ["RPSC Detailed Form Filling", "Jobs & OTR", "₹100 – ₹300", "📝", DOCS.form],
+      ["RPSC - Apply for Direct Recruitment Application", "Jobs & OTR", "₹100 – ₹300", "🏛️", DOCS.form],
+      ["RPSC Answer Booklet", "Jobs & OTR", "नियमानुसार", "📘", DOCS.form],
+      ["RPSCIB Application Form Fill", "Jobs & OTR", "नियमानुसार", "🧾", DOCS.form],
+      ["केवल ऑनलाइन फॉर्म भरना (डेटा एंट्री)", "Jobs & OTR", "₹25", "⌨️", DOCS.form],
+      ["फॉर्म भरना + 1 से 3 A4 पेज स्कैन व अपलोड", "Jobs & OTR", "₹50", "📤", DOCS.form],
+      ["फॉर्म भरना + 4 से 6 A4 पेज स्कैन व अपलोड", "Jobs & OTR", "₹75", "📤", DOCS.form],
+      ["फॉर्म भरना + 7 से 10 A4 पेज स्कैन व अपलोड", "Jobs & OTR", "₹100", "📤", DOCS.form],
+
+      ["UAN Activation", "EPFO (PF)", "₹100 – ₹400", "🏦", DOCS.epfo],
+      ["Member Profile Update", "EPFO (PF)", "₹100 – ₹400", "👤", DOCS.epfo],
+      ["EPFO KYC Update", "EPFO (PF)", "₹100 – ₹400", "✅", DOCS.epfo],
+      ["PF Balance Check & Passbook", "EPFO (PF)", "₹100 – ₹400", "📒", DOCS.epfo],
+      ["PF Withdrawal (Form 31 / 19 / 10C)", "EPFO (PF)", "₹100 – ₹400", "💰", DOCS.epfo],
+      ["PF Transfer", "EPFO (PF)", "₹100 – ₹400", "🔄", DOCS.epfo],
+      ["Date of Exit Update", "EPFO (PF)", "₹100 – ₹400", "📅", DOCS.epfo],
+      ["EPFO e-Nomination", "EPFO (PF)", "₹100 – ₹400", "🧾", DOCS.epfo],
+
+      ["New Voter Registration (Form 6)", "Voter ID", "₹50 – ₹250", "🗳️", DOCS.voter],
+      ["Voter ID Correction / Shifting (Form 8)", "Voter ID", "₹50 – ₹250", "✏️", DOCS.voter],
+      ["Voter ID Deletion (Form 7)", "Voter ID", "₹50 – ₹250", "🗑️", DOCS.voter],
+      ["e-EPIC Download", "Voter ID", "₹50 – ₹250", "⬇️", DOCS.voter],
+      ["Voter ID Aadhaar Linking", "Voter ID", "₹50 – ₹250", "🔗", DOCS.voter],
+
+      ["New PAN Card", "PAN Card", "रसीद के अनुसार", "💳", DOCS.pan],
+      ["PAN Card Correction", "PAN Card", "रसीद के अनुसार", "✏️", DOCS.pan],
+      ["PAN Card Reprint / Duplicate", "PAN Card", "रसीद के अनुसार", "🔁", DOCS.pan],
+      ["e-PAN Download", "PAN Card", "रसीद के अनुसार", "⬇️", DOCS.pan],
+      ["PAN-Aadhaar Link", "PAN Card", "रसीद के अनुसार", "🔗", DOCS.pan],
+      ["NSDL PAN Card Issuance (Seculink)", "PAN Card", "रसीद के अनुसार", "🏦", DOCS.pan],
+      ["NSDL PAN Correction Service (Seculink)", "PAN Card", "रसीद के अनुसार", "🛠️", DOCS.pan],
+      ["MaddoxPay - Apply for Correction or Duplicate NSDL PAN Card", "PAN Card", "रसीद के अनुसार", "📋", DOCS.pan],
+      ["SMART PAYMENT BANK - PAN CARD", "PAN Card", "रसीद के अनुसार", "💳", DOCS.pan],
+      ["PAN CARD FORM FILLING", "PAN Card", "रसीद के अनुसार", "📝", DOCS.pan],
+
+      ["New Passport Application", "Passport/FSSAI/Udyam/LSG", "₹2,500 सरकारी + ₹300 सेवा", "🛂", DOCS.passport],
+      ["Passport Renewal / Re-issue", "Passport/FSSAI/Udyam/LSG", "₹2,500 सरकारी + ₹300 सेवा", "🔄", DOCS.passport],
+      ["Police Clearance Certificate (PCC)", "Passport/FSSAI/Udyam/LSG", "₹2,500 सरकारी + ₹300 सेवा", "🚔", DOCS.police],
+      ["PSK Appointment Booking", "Passport/FSSAI/Udyam/LSG", "₹300 सेवा शुल्क", "📅", DOCS.passport],
+      ["FSSAI Basic Registration", "Passport/FSSAI/Udyam/LSG", "₹100 प्रति वर्ष", "🍽️", DOCS.business],
+      ["FSSAI State Licence Application", "Passport/FSSAI/Udyam/LSG", "₹100 प्रति वर्ष", "🍽️", DOCS.business],
+      ["FSSAI Central Licence Application", "Passport/FSSAI/Udyam/LSG", "₹100 प्रति वर्ष", "🍽️", DOCS.business],
+      ["FSSAI Renewal", "Passport/FSSAI/Udyam/LSG", "₹100 प्रति वर्ष", "🔄", DOCS.business],
+      ["FSSAI Modification", "Passport/FSSAI/Udyam/LSG", "₹100 प्रति वर्ष", "✏️", DOCS.business],
+      ["Udyam / MSME Registration", "Passport/FSSAI/Udyam/LSG", "₹100", "🏭", DOCS.business],
+      ["Street Vendor Registration (LSG)", "Passport/FSSAI/Udyam/LSG", "₹100 – ₹200", "🏪", DOCS.business],
+      ["Trade Licence (LSG)", "Passport/FSSAI/Udyam/LSG", "₹100 – ₹200", "📜", DOCS.business],
+      ["Property Tax / UD Tax Payment (LSG)", "Passport/FSSAI/Udyam/LSG", "₹100 – ₹200", "🏛️", DOCS.utility],
+      ["Sewer / Civic Complaints (LSG)", "Passport/FSSAI/Udyam/LSG", "₹100 – ₹200", "🛠️", DOCS.portal],
+      ["LSG ONLINE PAYMENT SERVICE", "Passport/FSSAI/Udyam/LSG", "₹100 – ₹200", "💳", DOCS.utility],
+
+      ["IRCTC Train Ticket Booking", "IRCTC & Bus", "पोर्टल के अनुसार", "🚆", DOCS.travel],
+      ["IRCTC Tatkal Ticket Booking", "IRCTC & Bus", "पोर्टल के अनुसार", "⚡", DOCS.travel],
+      ["IRCTC Ticket Cancellation", "IRCTC & Bus", "पोर्टल के अनुसार", "❌", DOCS.travel],
+      ["IRCTC File TDR", "IRCTC & Bus", "पोर्टल के अनुसार", "📄", DOCS.travel],
+      ["IRCTC PNR Status", "IRCTC & Bus", "पोर्टल के अनुसार", "🔍", DOCS.travel],
+      ["RSRTC Bus Ticket Booking", "IRCTC & Bus", "पोर्टल के अनुसार", "🚌", DOCS.travel],
+      ["Private Bus Ticket Booking", "IRCTC & Bus", "पोर्टल के अनुसार", "🚐", DOCS.travel],
+      ["RSRTC - RFID Card Registration", "IRCTC & Bus", "पोर्टल के अनुसार", "💳", DOCS.travel],
+
+      ["RGHS Resubmission", "RGHS", "नियमानुसार / पूछें", "🏥", DOCS.rghs],
+      ["RGHS Grievance", "RGHS", "नियमानुसार / पूछें", "📢", DOCS.rghs],
+      ["RGHS Add Family", "RGHS", "नियमानुसार / पूछें", "👨‍👩‍👧", DOCS.rghs],
+
+      ["Application form for Bonafide Certificate (मूल निवास प्रमाण पत्र)", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Application form for Bonafide Certificate - TSP", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Caste Certificate - General (जाति प्रमाण पत्र - सामान्य)", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Caste Certificate - Minority (अल्पसंख्यक)", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Caste Certificate - OBC for State", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Caste Certificate - OBC - Central", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Caste Certificate - SC/ST (Resident of Rajasthan)", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Caste Certificate - SC-ST - Migrated (Central)", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["EWS Certificate (Income & Asset) - State", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["EWS Certificate (Income & Asset) - Center", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Solvency Certificate (हैसियत प्रमाण पत्र)", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Income Certificate (आय प्रमाण पत्र)", "e-Mitra Services", "₹50", "📜", DOCS.cert],
+      ["Palanhar Yojana (पालनहार योजना आवेदन / नवीनीकरण)", "e-Mitra Services", "₹50", "🤝", DOCS.cert],
+      ["Unemployment Allowance (बेरोजगारी भत्ता आवेदन)", "e-Mitra Services", "₹50", "💼", DOCS.form],
+      ["Police Verification / Character Certificate (पुलिस सत्यापन)", "e-Mitra Services", "₹270", "🚔", DOCS.police],
+      ["Labour Card (श्रमिक कार्ड नया आवेदन / नवीनीकरण)", "e-Mitra Services", "₹50", "🛠️", DOCS.cert],
+      ["Mukhyamantri Kanyadan Yojana", "e-Mitra Services", "₹50", "🎁", DOCS.cert],
+      ["Mukhyamantri Ayushman Arogya Yojana", "e-Mitra Services", "₹0 – ₹50", "🏥", DOCS.janaadhaar],
+      ["Mukhyamantri Ayushman Bal Sambal Yojana", "e-Mitra Services", "₹0 – ₹50", "🩺", DOCS.janaadhaar],
+      ["Bhamashah Pashu Beema Yojna", "e-Mitra Services", "₹50", "🐄", DOCS.cert],
+      ["Organic Farming / Vermi Compost Unit Certification (NHM RKVY)", "e-Mitra Services", "₹50", "🌱", DOCS.cert],
+      ["NHM RKVY (नये फल बगीचों की स्थापना)", "e-Mitra Services", "₹50", "🌳", DOCS.cert],
+      ["Medicinal Plant Cultivation (National Mission for Medical Plant)", "e-Mitra Services", "₹50", "🌿", DOCS.cert],
+      ["Gair Khatedari se Khatedari", "e-Mitra Services", "₹50", "🗺️", DOCS.cert],
+      ["CM Jan Awas Navkar Prime Kishangarh Ajmer", "e-Mitra Services", "₹50", "🏢", DOCS.cert],
+      ["Business Loan (For Minority)", "e-Mitra Services", "₹50 – ₹100", "🏦", DOCS.cert],
+      ["Education Loan (For Minority)", "e-Mitra Services", "₹50 – ₹100", "🎓", DOCS.form],
+      ["Micro Finance NGO Loan (For Minority)", "e-Mitra Services", "₹50 – ₹100", "🤝", DOCS.cert],
+      ["Micro Finance SHG Loan (For Minority)", "e-Mitra Services", "₹50 – ₹100", "👥", DOCS.cert],
+      ["Registration of Homestay (Paying Guest House)", "e-Mitra Services", "₹100", "🏡", DOCS.business],
+      ["Agriculture - Apply for Farm Pond Subsidy", "e-Mitra Services", "₹50", "💧", DOCS.cert],
+      ["Agriculture Subsidy on Vermi Compost Unit", "e-Mitra Services", "₹50", "🌱", DOCS.cert],
+      ["Agriculture Subsidy on Diggi", "e-Mitra Services", "₹50", "🌾", DOCS.cert],
+      ["Agriculture Subsidy on Farm Implements", "e-Mitra Services", "₹50", "🚜", DOCS.cert],
+      ["Agriculture Subsidy on Irrigation Pipeline", "e-Mitra Services", "₹50", "🚿", DOCS.cert],
+      ["Animal Husbandry - Application for MMFEY", "e-Mitra Services", "₹50", "🐄", DOCS.cert],
+      ["Bee Keeping", "e-Mitra Services", "₹50", "🍯", DOCS.cert],
+      ["Govardhan Jaivik Urvarak Yojana", "e-Mitra Services", "₹50", "♻️", DOCS.cert],
+      ["Horticulture - High Value Cultivation", "e-Mitra Services", "₹50", "🌻", DOCS.cert],
+      ["Horticulture - Cold Storage Subsidy", "e-Mitra Services", "₹50", "❄️", DOCS.cert],
+      ["Horticulture - Community Water Source", "e-Mitra Services", "₹50", "⛲", DOCS.cert],
+      ["Horticulture - Establishment of New Orchard", "e-Mitra Services", "₹50", "🍎", DOCS.cert],
+      ["Horticulture - Subsidy on Low Tunnel", "e-Mitra Services", "₹50", "🌿", DOCS.cert],
+      ["Horticulture - Subsidy on Low-cost Onion Storage Structure", "e-Mitra Services", "₹50", "🧅", DOCS.cert],
+      ["Horticulture - Subsidy on Plastic Mulch", "e-Mitra Services", "₹50", "🌾", DOCS.cert],
+      ["Horticulture - Subsidy on Shade Net", "e-Mitra Services", "₹50", "⛱️", DOCS.cert],
+      ["eKYC - PM Kisan", "e-Mitra Services", "नियमानुसार", "🌾", DOCS.aadhaar],
+      ["Revenue - Digital Signed Girdawari ki Nakal", "e-Mitra Services", "₹5 – ₹50", "🗺️", DOCS.cert],
+      ["Revenue - Additional Payment for Simagayan", "e-Mitra Services", "₹50", "📐", DOCS.cert],
+      ["Revenue - Application for Online Mutation", "e-Mitra Services", "₹50", "📑", DOCS.cert],
+      ["Jamabandi Reprint", "e-Mitra Services", "₹5 – ₹20", "📄", DOCS.cert],
+      ["SJE - Online Application Filing for SJE Scholarship", "e-Mitra Services", "₹30 – ₹50", "🎓", DOCS.form],
+      ["SJE - Mukhyamantri Anuprati Avasi Yojana", "e-Mitra Services", "₹30 – ₹50", "🏫", DOCS.form],
+      ["SJE - Mukhyamantri Vishesh Yogyajan Swavalamban Yojana", "e-Mitra Services", "₹30 – ₹50", "♿", DOCS.cert],
+      ["ECONOMIC HELP TO TRIBAL GIRLS CLASS 11", "e-Mitra Services", "₹30 – ₹50", "🎒", DOCS.form],
+      ["ECONOMIC HELP TO TRIBAL GIRLS CLASS 12", "e-Mitra Services", "₹30 – ₹50", "🎒", DOCS.form],
+      ["Labour Payment for Amendment Building And Other Construction Workers", "e-Mitra Services", "₹50 – ₹100", "🏗️", DOCS.cert],
+      ["Labour Payment for Amendment Beedi and Cigar Workers", "e-Mitra Services", "₹50 – ₹100", "🛠️", DOCS.cert],
+      ["Labour Payment for Contract Labour Regulation And Abolition Act", "e-Mitra Services", "₹50 – ₹100", "📋", DOCS.cert],
+      ["Labour Payment for Registration Beedi and Cigar Workers", "e-Mitra Services", "₹50 – ₹100", "📝", DOCS.cert],
+      ["Labour Payment for Renewal Beedi and Cigar Workers", "e-Mitra Services", "₹50 – ₹100", "🔄", DOCS.cert],
+      ["Labour Payment for Registration Trade Unions Act", "e-Mitra Services", "₹50 – ₹100", "🏛️", DOCS.cert],
+      ["Labour Registration Form Filling - Contract Labour Regulation", "e-Mitra Services", "₹50 – ₹100", "📝", DOCS.form],
+      ["Labour Renewal Form Filling - Motor Transport Workers Act", "e-Mitra Services", "₹50 – ₹100", "🚚", DOCS.form],
+      ["JDA - Copy of court related documents", "e-Mitra Services", "₹50 – ₹100", "⚖️", DOCS.cert],
+      ["JDA - Certify Copy of Documents (Others)", "e-Mitra Services", "₹50 – ₹100", "📄", DOCS.cert],
+      ["JDA - Certify Copy of Documents (Site Plan, Allotment, Possession Letter)", "e-Mitra Services", "₹50 – ₹100", "📐", DOCS.cert],
+      ["JDA Extension of Project Duration or Validity Period", "e-Mitra Services", "₹50 – ₹100", "⏳", DOCS.cert],
+      ["JDA Correction in Issued Possession Letter", "e-Mitra Services", "₹50 – ₹100", "✏️", DOCS.cert],
+      ["JDA Correction in Issued Sub-division and Reconstitution", "e-Mitra Services", "₹50 – ₹100", "🗺️", DOCS.cert],
+      ["JDA Land Surrender and Compensation", "e-Mitra Services", "₹50 – ₹100", "💰", DOCS.cert],
+      ["JDA Layout Plan Approval", "e-Mitra Services", "₹50 – ₹100", "🏗️", DOCS.cert],
+      ["JDA Name Transfer and Name Substitution", "e-Mitra Services", "₹50 – ₹100", "🔁", DOCS.cert],
+      ["JDA Payment Collection", "e-Mitra Services", "₹50 – ₹100", "💳", DOCS.utility],
+      ["JDA - Issue Free Hold Patta", "e-Mitra Services", "₹50 – ₹100", "📜", DOCS.cert],
+      ["UDH - Community Center Bookings", "e-Mitra Services", "₹50 – ₹100", "🏛️", DOCS.portal],
+      ["UDH - Application for Subdivision and Reconstitution", "e-Mitra Services", "₹50 – ₹100", "🗺️", DOCS.cert],
+      ["UDH - Apply for Lease Deed Patta", "e-Mitra Services", "₹50 – ₹100", "📜", DOCS.cert],
+      ["UDH - Property ID Creation", "e-Mitra Services", "₹50 – ₹100", "🏠", DOCS.cert],
+      ["FAB Registration of Factory", "e-Mitra Services", "₹100", "🏭", DOCS.business],
+      ["FAB Renewal of Factory", "e-Mitra Services", "₹100", "🔄", DOCS.business],
+      ["FAB Renewal of Boiler", "e-Mitra Services", "₹100", "⚙️", DOCS.business],
+      ["FAB Safety Training Institute Approval", "e-Mitra Services", "₹100", "🦺", DOCS.business],
+      ["INDUSTRIES - Change of Partner Name Form", "e-Mitra Services", "₹50 – ₹100", "🏢", DOCS.business],
+      ["INDUSTRIES - Payment for Notice of Change in name of Partner", "e-Mitra Services", "₹50 – ₹100", "💳", DOCS.business],
+      ["INDUSTRIES - Payment for Notice of Change of Constitution", "e-Mitra Services", "₹50 – ₹100", "📑", DOCS.business],
+      ["INDUSTRIES - Weaver Registration", "e-Mitra Services", "₹50", "🧵", DOCS.business],
+      ["Excise - Issuance of restaurant bar license", "e-Mitra Services", "₹100", "📜", DOCS.business],
+      ["BRN Sanstha Aadhaar No - Web Online CA", "e-Mitra Services", "₹100 / पोर्टल अनुसार", "🏢", DOCS.business],
+      ["IRS Business Registration Number (BRN)", "e-Mitra Services", "₹100 / पोर्टल अनुसार", "🏢", DOCS.business],
+      ["GST Registration - Sole Proprietorship Firm", "e-Mitra Services", "₹100 / पोर्टल अनुसार", "🧾", DOCS.business],
+      ["GST Return Filing", "e-Mitra Services", "₹100 / पोर्टल अनुसार", "📊", DOCS.business],
+      ["ITR Income Tax Return - Web Online CA", "e-Mitra Services", "₹100 / पोर्टल अनुसार", "💼", DOCS.business],
+      ["Balance Sheet - Web Online CA", "e-Mitra Services", "पोर्टल के अनुसार", "📈", DOCS.business],
+      ["Project Report - Web Online CA", "e-Mitra Services", "पोर्टल के अनुसार", "📑", DOCS.business],
+      ["CMA Report", "e-Mitra Services", "पोर्टल के अनुसार", "📊", DOCS.business],
+      ["DSC Registration", "e-Mitra Services", "पोर्टल के अनुसार", "🔐", DOCS.business],
+      ["GeM Registration - Web Online CA", "e-Mitra Services", "पोर्टल के अनुसार", "🛒", DOCS.business],
+      ["FinBasket - Shop Act Registration", "e-Mitra Services", "पोर्टल के अनुसार", "🏪", DOCS.business],
+      ["FinBasket - Trademark Registration", "e-Mitra Services", "पोर्टल के अनुसार", "™️", DOCS.business],
+      ["Rajasthan Mahila Nidhi Loan Repayment", "e-Mitra Services", "नियमानुसार", "🏦", DOCS.utility],
+      ["Rajasthan Cooperative Gopal Credit Card Loan Scheme", "e-Mitra Services", "नियमानुसार", "🐄", DOCS.cert],
+      ["Rajasthan Housing Board Online Application", "e-Mitra Services", "नियमानुसार", "🏠", DOCS.cert],
+      ["Indira Gandhi Shahri Credit Card Yojana (IGSCCY)", "e-Mitra Services", "नियमानुसार", "💳", DOCS.cert],
+      ["RTI Application Form Submission", "e-Mitra Services", "₹50", "📨", DOCS.form],
+      ["Check Application Status", "e-Mitra Services", "नियमानुसार", "🔍", DOCS.portal],
+      ["Check the R-IF status for specified person", "e-Mitra Services", "नियमानुसार", "🔍", DOCS.portal],
+      ["Rajasthan Sampark (181) Complaint / Grievance", "e-Mitra Services", "नियमानुसार", "📞", DOCS.portal],
+      ["E-Stamp & Rent Agreement (ई-स्टाम्प व किरायानामा)", "e-Mitra Services", "नियमानुसार", "📄", DOCS.cert],
+
+      ["Electricity Bill Payment (AVVNL, BESL, JDVNL, JVVNL) — ₹5,000 तक", "Utility & Bills", "₹0 (नि:शुल्क)", "⚡", DOCS.utility],
+      ["All AVVNL BESL JDVNL JVVNL Discom Electricity Bill Payment (PinkPay)", "Utility & Bills", "पोर्टल के अनुसार", "⚡", DOCS.utility],
+      ["पानी व टेलीफोन बिल भुगतान (₹5,000 तक)", "Utility & Bills", "₹0 (नि:शुल्क)", "🚰", DOCS.utility],
+      ["कॉलेज / विश्वविद्यालय फीस व डिमांड नोट (₹2,000 तक)", "Utility & Bills", "₹10", "🎓", DOCS.utility],
+      ["कॉलेज / विश्वविद्यालय फीस व डिमांड नोट (₹2,000 से अधिक)", "Utility & Bills", "₹10 + ₹2 / ₹1,000", "🎓", DOCS.utility],
+      ["Airtel Recharge Service", "Utility & Bills", "पोर्टल के अनुसार", "📱", DOCS.utility],
+      ["Charmingo - Prepaid Recharge", "Utility & Bills", "पोर्टल के अनुसार", "📱", DOCS.utility],
+      ["Globepay Mobile and DTH Recharge", "Utility & Bills", "पोर्टल के अनुसार", "📺", DOCS.utility],
+      ["India Infotech Mobile and DTH Recharge", "Utility & Bills", "पोर्टल के अनुसार", "📺", DOCS.utility],
+      ["PAYTHROUGH RECHARGE", "Utility & Bills", "पोर्टल के अनुसार", "📱", DOCS.utility],
+      ["Zopayso - Mobile and DTH Recharge", "Utility & Bills", "पोर्टल के अनुसार", "📱", DOCS.utility],
+      ["All Mobile Recharge (Airtel BSNL JIO Vodafone) PinPay", "Utility & Bills", "पोर्टल के अनुसार", "📱", DOCS.utility],
+      ["Eshara Gas Bill Payment Services", "Utility & Bills", "पोर्टल के अनुसार", "🔥", DOCS.utility],
+      ["Eshara LPG Cylinder Booking", "Utility & Bills", "पोर्टल के अनुसार", "🛢️", DOCS.utility],
+      ["PinkPay - Gas (HP Bharat Inden) Pipe Payment", "Utility & Bills", "पोर्टल के अनुसार", "🔥", DOCS.utility],
+      ["Eshara Insurance Premium Payment Services", "Utility & Bills", "पोर्टल के अनुसार", "🛡️", DOCS.utility],
+      ["Quick Soft Pay - Life Policy Premium", "Utility & Bills", "पोर्टल के अनुसार", "💼", DOCS.utility],
+      ["Quick Soft Pay - Landline and Telephone Bill Payment", "Utility & Bills", "पोर्टल के अनुसार", "☎️", DOCS.utility],
+      ["SMART PAYMENT BANK - INSURANCE PREMIUM PAYMENT", "Utility & Bills", "पोर्टल के अनुसार", "🛡️", DOCS.utility],
+      ["SMART PAYMENT BANK - FASTag RECHARGE", "Utility & Bills", "पोर्टल के अनुसार", "🛣️", DOCS.utility],
+      ["Eoops - Credit Card Bill Payment", "Utility & Bills", "पोर्टल के अनुसार", "💳", DOCS.utility],
+      ["Finova - Collection Payment service for EMI and Dues", "Utility & Bills", "पोर्टल के अनुसार", "🏦", DOCS.utility],
+      ["FinBasket - Collection Payment service for EMI and Dues", "Utility & Bills", "पोर्टल के अनुसार", "🏦", DOCS.utility],
+      ["Airpay AEPS Cash Withdrawal", "Utility & Bills", "पोर्टल के अनुसार", "🏧", DOCS.aadhaar],
+      ["Maddox - AEPS Cash Withdrawal", "Utility & Bills", "पोर्टल के अनुसार", "🏧", DOCS.aadhaar],
+      ["Seculink - AEPS Cash Withdrawal", "Utility & Bills", "पोर्टल के अनुसार", "🏧", DOCS.aadhaar],
+      ["UPI Cash Withdrawal by Atulpay", "Utility & Bills", "पोर्टल के अनुसार", "📲", DOCS.utility],
+      ["DikshuPay DMT - Domestic Money Transfer", "Utility & Bills", "पोर्टल के अनुसार", "💸", DOCS.utility],
+      ["SMART PAYMENT BANK - DMT Domestic Money Transfer", "Utility & Bills", "पोर्टल के अनुसार", "💸", DOCS.utility],
+      ["MoneyTransfer Eoops", "Utility & Bills", "पोर्टल के अनुसार", "💸", DOCS.utility],
+      ["IME Indo Nepal Money Transfer", "Utility & Bills", "पोर्टल के अनुसार", "🌍", DOCS.utility],
+
+      ["E-Mitra", "SSO ID", "सेवा अनुसार", "🏛️", DOCS.portal],
+      ["Scholarship (SJED)", "SSO ID", "सेवा अनुसार", "🎓", DOCS.form],
+      ["Recruitment Portal", "SSO ID", "₹100 – ₹300", "💼", DOCS.form],
+      ["Jan Aadhaar (SSO)", "SSO ID", "रसीद के अनुसार", "👨‍👩‍👧‍👦", DOCS.janaadhaar],
+      ["RajSamvad", "SSO ID", "सेवा अनुसार", "📢", DOCS.portal],
+      ["LSG Online Services", "SSO ID", "₹100 – ₹200", "🏙️", DOCS.business],
+      ["Right to Information (RTI)", "SSO ID", "₹50", "📨", DOCS.form],
+      ["CM Anuprati Coaching", "SSO ID", "सेवा अनुसार", "📚", DOCS.form],
+      ["IFMS-RajSSP", "SSO ID", "सेवा अनुसार", "💰", DOCS.pension],
+      ["SMS TMS", "SSO ID", "सेवा अनुसार", "📩", DOCS.portal],
+      ["Kalibai Bheel & Devnarayan Scooty Yojana", "SSO ID", "सेवा अनुसार", "🛵", DOCS.form],
+      ["Rajasthan Health Scheme (RGHS)", "SSO ID", "नियमानुसार / पूछें", "🏥", DOCS.rghs],
+      ["RajMail", "SSO ID", "सेवा अनुसार", "✉️", DOCS.portal],
+      ["Rajkosh 2.0", "SSO ID", "सेवा अनुसार", "🏦", DOCS.portal],
+      ["RajSSO Old App", "SSO ID", "सेवा अनुसार", "💻", DOCS.portal],
+      ["Khel Mitra", "SSO ID", "सेवा अनुसार", "🏅", DOCS.portal],
+      ["Mukhyamantri Digital Seva Yojana", "SSO ID", "सेवा अनुसार", "📱", DOCS.janaadhaar],
+      ["Navjeevan CRS", "SSO ID", "सेवा अनुसार", "📋", DOCS.portal],
+      ["RajLabh", "SSO ID", "सेवा अनुसार", "🎁", DOCS.portal],
+      ["Rajasthan Investment Platform", "SSO ID", "सेवा अनुसार", "📈", DOCS.business],
+      ["RPP", "SSO ID", "सेवा अनुसार", "🏛️", DOCS.portal],
+      ["RajNet", "SSO ID", "सेवा अनुसार", "🌐", DOCS.portal],
+      ["Raj-Peca", "SSO ID", "सेवा अनुसार", "💻", DOCS.portal],
+      ["Sanstha Aadhaar", "SSO ID", "सेवा अनुसार", "🏢", DOCS.business],
+      ["Young Interns Program", "SSO ID", "सेवा अनुसार", "🎓", DOCS.form],
+      ["Authentication Portal", "SSO ID", "सेवा अनुसार", "🔐", DOCS.portal],
+      ["E-Dharti", "SSO ID", "सेवा अनुसार", "🗺️", DOCS.cert],
+      ["E-Dharti (Land Record)", "SSO ID", "सेवा अनुसार", "🗺️", DOCS.cert],
+      ["Electric Vehicle Promotion", "SSO ID", "सेवा अनुसार", "⚡", DOCS.portal],
+      ["E-File", "SSO ID", "सेवा अनुसार", "📁", DOCS.portal],
+      ["E-Gazette", "SSO ID", "सेवा अनुसार", "📰", DOCS.portal],
+      ["E-Mitra Plus", "SSO ID", "सेवा अनुसार", "🏛️", DOCS.portal],
+      ["E-PDS Online", "SSO ID", "सेवा अनुसार", "🌾", DOCS.janaadhaar],
+      ["E-Panchayat", "SSO ID", "सेवा अनुसार", "🏘️", DOCS.portal],
+      ["E-Sakhi", "SSO ID", "सेवा अनुसार", "👩‍💼", DOCS.portal],
+      ["E-Sign", "SSO ID", "सेवा अनुसार", "✍️", DOCS.aadhaar],
+      ["E-Work", "SSO ID", "सेवा अनुसार", "🏗️", DOCS.portal],
+      ["Forest Rights Act", "SSO ID", "सेवा अनुसार", "🌲", DOCS.cert],
+      ["Home Dept Services", "SSO ID", "सेवा अनुसार", "🚔", DOCS.police],
+      ["iStart", "SSO ID", "सेवा अनुसार", "🚀", DOCS.business],
+      ["Lease Deed Portal", "SSO ID", "सेवा अनुसार", "📜", DOCS.cert],
+      ["LMS-iStart", "SSO ID", "सेवा अनुसार", "📚", DOCS.portal],
+      ["OBMS", "SSO ID", "सेवा अनुसार", "🌳", DOCS.portal],
+      ["RajBhag", "SSO ID", "सेवा अनुसार", "🏛️", DOCS.portal],
+      ["RajFab", "SSO ID", "सेवा अनुसार", "🏭", DOCS.business],
+      ["RajKaj", "SSO ID", "सेवा अनुसार", "💼", DOCS.portal],
+      ["RajKisan", "SSO ID", "सेवा अनुसार", "🌾", DOCS.cert],
+      ["RajMeva", "SSO ID", "सेवा अनुसार", "📋", DOCS.portal],
+      ["RajNivesh", "SSO ID", "सेवा अनुसार", "🏢", DOCS.business],
+      ["RajSewa", "SSO ID", "सेवा अनुसार", "🤝", DOCS.portal],
+      ["RajShikshak", "SSO ID", "सेवा अनुसार", "🏫", DOCS.portal],
+      ["RajUdyog", "SSO ID", "सेवा अनुसार", "🏭", DOCS.business],
+      ["Revenue Land Connection", "SSO ID", "सेवा अनुसार", "🗺️", DOCS.cert],
+      ["RSSB Admission", "SSO ID", "सेवा अनुसार", "🎓", DOCS.form],
+      ["Sanskar App", "SSO ID", "सेवा अनुसार", "📱", DOCS.portal],
+      ["Skill Portal", "SSO ID", "सेवा अनुसार", "🛠️", DOCS.form],
+      ["Urban Services", "SSO ID", "सेवा अनुसार", "🏙️", DOCS.portal],
+      ["Vidhan Sabha Portal", "SSO ID", "सेवा अनुसार", "🏛️", DOCS.portal],
+
+      ["AEPS 1", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "🏧", DOCS.aadhaar],
+      ["AEPS 2", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "🏧", DOCS.aadhaar],
+      ["AEPS 3", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "🏧", DOCS.aadhaar],
+      ["AEPS Move To Bank", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "🏦", DOCS.utility],
+      ["Domestic Money Transfer (DMT)", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "💸", DOCS.utility],
+      ["Digi Khata Wallet", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "📒", DOCS.utility],
+      ["Quick Transfer", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "⚡", DOCS.utility],
+      ["Fino Transfer", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "🔁", DOCS.utility],
+      ["W2W Transfer", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "↔️", DOCS.utility],
+      ["UPI Withdrawal", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "📲", DOCS.utility],
+      ["POS / QR", "Dogma Soft", "ट्रांज़ैक्शन अनुसार", "📷", DOCS.utility],
+      ["Express Wallet Load", "Dogma Soft", "पोर्टल अनुसार", "💰", DOCS.utility],
+      ["Evyapar Wallet Load", "Dogma Soft", "पोर्टल अनुसार", "💼", DOCS.utility],
+      ["Fund Request", "Dogma Soft", "पोर्टल अनुसार", "📥", DOCS.utility],
+      ["Payout", "Dogma Soft", "पोर्टल अनुसार", "📤", DOCS.utility],
+      ["Mobile Recharge", "Dogma Soft", "पोर्टल अनुसार", "📱", DOCS.utility],
+      ["Credit Card Pay 1", "Dogma Soft", "पोर्टल अनुसार", "💳", DOCS.utility],
+      ["Credit Card Pay 2", "Dogma Soft", "पोर्टल अनुसार", "💳", DOCS.utility],
+      ["LIC Premium", "Dogma Soft", "पोर्टल अनुसार", "🛡️", DOCS.utility],
+      ["Electricity Bill", "Dogma Soft", "पोर्टल अनुसार", "⚡", DOCS.utility],
+      ["LPG Cylinder", "Dogma Soft", "पोर्टल अनुसार", "🛢️", DOCS.utility],
+      ["Piped Gas", "Dogma Soft", "पोर्टल अनुसार", "🔥", DOCS.utility],
+      ["FASTag", "Dogma Soft", "पोर्टल अनुसार", "🛣️", DOCS.utility],
+      ["BBPS 1", "Dogma Soft", "पोर्टल अनुसार", "🧾", DOCS.utility],
+      ["BBPS 2", "Dogma Soft", "पोर्टल अनुसार", "🧾", DOCS.utility],
+      ["Cash Collection", "Dogma Soft", "पोर्टल अनुसार", "💵", DOCS.utility],
+      ["NSDL PAN Card", "Dogma Soft", "रसीद के अनुसार", "💳", DOCS.pan],
+      ["UTI PAN", "Dogma Soft", "रसीद के अनुसार", "💳", DOCS.pan],
+      ["Purchase Coupon", "Dogma Soft", "पोर्टल अनुसार", "🎟️", DOCS.portal],
+      ["ITR Returns", "Dogma Soft", "पोर्टल अनुसार", "📊", DOCS.business],
+      ["GST Selection", "Dogma Soft", "पोर्टल अनुसार", "🧾", DOCS.business],
+      ["Jaipur Darshan", "Dogma Soft", "पोर्टल अनुसार", "🏰", DOCS.travel],
+      ["Bus Booking", "Dogma Soft", "पोर्टल अनुसार", "🚌", DOCS.travel],
+      ["Flight Booking", "Dogma Soft", "पोर्टल के अनुसार", "✈️", DOCS.travel],
+      ["Hotel Booking", "Dogma Soft", "पोर्टल के अनुसार", "🏨", DOCS.travel],
+      ["Micro ATM", "Dogma Soft", "पोर्टल अनुसार", "🏧", DOCS.utility],
+      ["Mantra L1", "Dogma Soft", "पोर्टल अनुसार", "👆", DOCS.aadhaar],
+      ["Insurance Policy", "Dogma Soft", "पोर्टल अनुसार", "🛡️", DOCS.utility],
+      ["My Txn Status", "Dogma Soft", "पोर्टल अनुसार", "🔍", DOCS.portal],
+      ["Pay Services", "Dogma Soft", "पोर्टल अनुसार", "💳", DOCS.utility],
+      ["Download Certificate", "Dogma Soft", "पोर्टल अनुसार", "⬇️", DOCS.portal],
+      ["Dogma Junction", "Dogma Soft", "पोर्टल अनुसार", "🌐", DOCS.portal],
+      ["Reports", "Dogma Soft", "पोर्टल के अनुसार", "📑", DOCS.portal]
+    ];
+
+    const tbody = document.getElementById("rateTableBody");
+    const searchInput = document.getElementById("rateSearch");
+    const resultCount = document.getElementById("resultCount");
+    const chips = document.querySelectorAll(".rl-chip");
+    let activeCat = "all";
+
+    const modal = document.getElementById("rlModal");
+    const modalClose = document.getElementById("rlModalClose");
+
+    function openDetailModal(item) {
+      const [name, cat, price, icon, docs] = item;
+      const benefit = BENEFIT[cat] || "सरकारी व ऑनलाइन प्रक्रिया में सही मार्गदर्शन व सहायता।";
+
+      document.getElementById("rlModalIcon").textContent = icon;
+      document.getElementById("rlModalCat").textContent = cat;
+      document.getElementById("rlModalTitle").textContent = name;
+      document.getElementById("rlModalRate").textContent = "रेट / शुल्क: " + price;
+      document.getElementById("rlModalDesc").textContent = benefit;
+      document.getElementById("rlModalDocs").textContent = docs;
+
+      const waText =
+        `नमस्ते श्री श्याम ई-मित्र,\n` +
+        `मुझे इस सेवा के लिए जानकारी / अपॉइंटमेंट चाहिए:\n` +
+        `• सेवा: ${name}\n` +
+        `• श्रेणी: ${cat}\n` +
+        `• रेट: ${price}`;
+
+      document.getElementById("rlModalWa1").href = "https://wa.me/919468578488?text=" + encodeURIComponent(waText);
+      document.getElementById("rlModalWa2").href = "https://wa.me/919351177062?text=" + encodeURIComponent(waText);
+
+      const bookingLink = document.getElementById("rlModalBooking");
+      bookingLink.href = "index.html?service=" + encodeURIComponent(name) + "#booking";
+      try {
+        localStorage.setItem("selectedEmitraService", JSON.stringify({ name, cat, price }));
+      } catch (e) {}
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDetailModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    modalClose.addEventListener("click", closeDetailModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeDetailModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetailModal(); });
+
+    function renderTable() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      tbody.innerHTML = "";
+      let count = 0;
+
+      RAW_ITEMS.forEach((item) => {
+        const [name, cat, price, icon, docs] = item;
+        const benefit = BENEFIT[cat] || "";
+        const matchCat = activeCat === "all" || cat === activeCat;
+        const matchQuery =
+          !q ||
+          name.toLowerCase().includes(q) ||
+          cat.toLowerCase().includes(q) ||
+          price.toLowerCase().includes(q) ||
+          benefit.toLowerCase().includes(q) ||
+          docs.toLowerCase().includes(q);
+
+        if (matchCat && matchQuery) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>
+              <div class="rl-service-cell">
+                <div class="rl-thumb">${icon}</div>
+                <div>
+                  <div class="rl-service-title">${name}</div>
+                  <div class="rl-service-desc">${benefit}</div>
+                  <div class="rl-service-docs"><b>दस्तावेज़:</b> ${docs}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="rl-cat-badge">${cat}</span></td>
+            <td>
+              <div class="rl-price">${price}</div>
+              <button type="button" class="rl-detail-btn">विवरण व WhatsApp देखें</button>
+            </td>
+          `;
+          tr.addEventListener("click", () => openDetailModal(item));
+          tr.querySelector(".rl-detail-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            openDetailModal(item);
+          });
+          tbody.appendChild(tr);
+          count++;
+        }
+      });
+
+      resultCount.textContent = count === 0 ? "कोई सेवा नहीं मिली" : `${count} सेवाएँ उपलब्ध`;
+    }
+
+    searchInput.addEventListener("input", renderTable);
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCat = chip.dataset.cat;
+        renderTable();
+      });
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
