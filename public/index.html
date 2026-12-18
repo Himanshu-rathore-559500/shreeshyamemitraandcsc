@@ -148,6 +148,7 @@
 
 .nav > a[href="index.html"]:not(.nav-cta),
 .nav > a[href="services.html"]:not(.nav-cta),
+.nav > a[href="rate-list.html"]:not(.nav-cta),
 .nav > a[href="about.html"]:not(.nav-cta),
 .nav > a[href="portals.html"]:not(.nav-cta),
 .nav > a[href="contact.html"]:not(.nav-cta),
@@ -294,6 +295,8 @@ a[href^="tel:"] {
       color: var(--clr-body);
       background-color: var(--clr-surface-alt);
       overflow-x: hidden;
+      margin: 0;
+      padding-bottom: 112px;
     }
 
     /* डेस्कटॉप पर बाईं ओर खाली जगह न दिखे इसके लिए कंटेनर को संतुलित फैलाएं */
@@ -303,8 +306,39 @@ a[href^="tel:"] {
     }
 
     .nav-wrap {
-      justify-content: flex-start;
-      gap: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .menu-toggle {
+      display: none !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 960;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--clr-navy);
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     /* हीरो सेक्शन में बाईं ओर शॉप का आकर्षक परिचय कार्ड */
@@ -368,6 +402,8 @@ a[href^="tel:"] {
     }
 
     .topbar .topbar-inner {
+      display: flex;
+      align-items: center;
       justify-content: center;
       text-align: center;
       flex-wrap: wrap;
@@ -403,6 +439,9 @@ a[href^="tel:"] {
     .header {
       background: var(--clr-surface);
       border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 900;
     }
 
     .brand-copy strong {
@@ -524,6 +563,25 @@ a[href^="tel:"] {
       box-shadow: 0 0 0 3px rgba(16, 43, 85, 0.14);
     }
 
+    .slot-status-note {
+      display: block;
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #102b55;
+      font-size: var(--fs-small);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .slot-status-note.is-tomorrow {
+      background: #fefce8;
+      border-color: #fde047;
+      color: #713f12;
+    }
+
     .form-privacy {
       display: block;
       margin-top: 10px;
@@ -643,7 +701,7 @@ a[href^="tel:"] {
       min-height: 0 !important;
       max-height: none !important;
       transform: translateY(-50%) !important;
-      z-index: 9985 !important;
+      z-index: 980 !important;
       display: inline-flex !important;
       align-items: center !important;
       gap: 8px !important;
@@ -683,7 +741,7 @@ a[href^="tel:"] {
       padding: 0 !important;
       border-radius: 50% !important;
       transform: none !important;
-      z-index: 9985 !important;
+      z-index: 980 !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
@@ -702,17 +760,99 @@ a[href^="tel:"] {
       transform: scale(1.05) !important;
     }
 
-    /* मोबाइल / छोटी स्क्रीन पर केवल ऊपर के 5 लिंक (Home, Our Services, Portals, About Us, Contact) सेंटर में रहें */
+    /* मोबाइल स्क्रीन पर भी कंप्यूटर की तरह मेनू सीधे दिखे (बिना मेनू बटन दबाए) */
     @media (max-width: 760px) {
+      body {
+        padding-bottom: 136px;
+      }
+
+      .container {
+        width: calc(100% - 20px);
+      }
+
       .nav-wrap {
-        justify-content: space-between;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 0;
+      }
+
+      .menu-toggle {
+        display: none !important;
+      }
+
+      .nav {
+        display: flex !important;
+        position: static !important;
+        width: 100%;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 4px 0 2px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        max-height: none;
+        overflow: visible;
       }
 
       .nav > a:not(.nav-cta) {
-        margin-top: 0;
-        width: 100%;
+        margin-top: 0 !important;
+        width: auto;
         justify-content: center;
         text-align: center;
+        padding: 6px 11px;
+        font-size: 0.84rem;
+        border-radius: 8px;
+      }
+
+      .nav-cta-row {
+        margin-left: 0;
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 4px;
+      }
+
+      .nav-admin-col {
+        margin-left: 0;
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-admin-col > a:first-child,
+      .nav-admin-col > a:nth-child(2) {
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+      }
+
+      .nav a.nav-cta {
+        width: auto;
+        justify-content: center;
+        padding: 6px 12px;
+        font-size: 0.82rem;
+        border-radius: 8px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
       }
 
       a[href^="tel:"] {
@@ -724,7 +864,7 @@ a[href^="tel:"] {
       a.quick-review-float,
       .quick-review-float {
         top: auto !important;
-        bottom: 78px !important;
+        bottom: 82px !important;
         right: 12px !important;
         transform: none !important;
         padding: 8px 13px !important;
@@ -733,7 +873,7 @@ a[href^="tel:"] {
 
       a.bottom-wa-float,
       .bottom-wa-float {
-        bottom: 14px !important;
+        bottom: 16px !important;
         right: 12px !important;
         width: 52px !important;
         height: 52px !important;
@@ -793,13 +933,14 @@ a[href^="tel:"] {
         </span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
 
       <nav class="nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="services.html">Our Services</a>
+        <a href="rate-list.html">Rate List</a>
         <a href="portals.html">Portals</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
@@ -835,6 +976,7 @@ a[href^="tel:"] {
             <span>🪪 आधार व पैन कार्ड</span>
             <span>📄 जन आधार व राशन कार्ड</span>
             <a href="services.html">🏛️ प्रमाण पत्र व सरकारी योजनाएँ</a>
+            <a href="rate-list.html">💰 Rate List</a>
             <span>💳 डिजिटल भुगतान व टिकट</span>
           </div>
 
@@ -920,8 +1062,8 @@ a[href^="tel:"] {
             </div>
             <div class="form-group">
               <label for="service">कौन-सी सेवा चाहिए? <em>*</em></label>
-              <select id="service" name="service" required>
-                <option value="">सेवा चुनें</option>
+              <select id="service" name="service" autocomplete="off" required>
+                <option value="" selected>सेवा चुनें</option>
                 <option>आधार सेवाएँ</option>
                 <option>पैन कार्ड सेवाएँ</option>
                 <option>सरकारी योजनाएँ</option>
@@ -956,43 +1098,44 @@ a[href^="tel:"] {
                 <label for="time">समय <em>*</em></label>
                 <select id="time" name="time" required>
                   <option value="">समय चुनें</option>
-                  <option>06:00 AM - 06:30 AM</option>
-                  <option>06:30 AM - 07:00 AM</option>
-                  <option>07:00 AM - 07:30 AM</option>
-                  <option>07:30 AM - 08:00 AM</option>
-                  <option>08:00 AM - 08:30 AM</option>
-                  <option>08:30 AM - 09:00 AM</option>
-                  <option>09:00 AM - 09:30 AM</option>
-                  <option>09:30 AM - 10:00 AM</option>
-                  <option>10:00 AM - 10:30 AM</option>
-                  <option>10:30 AM - 11:00 AM</option>
-                  <option>11:00 AM - 11:30 AM</option>
-                  <option>11:30 AM - 12:00 PM</option>
-                  <option>12:00 PM - 12:30 PM</option>
-                  <option>12:30 PM - 01:00 PM</option>
-                  <option>01:00 PM - 01:30 PM</option>
-                  <option>01:30 PM - 02:00 PM</option>
-                  <option>02:00 PM - 02:30 PM</option>
-                  <option>02:30 PM - 03:00 PM</option>
-                  <option>03:00 PM - 03:30 PM</option>
-                  <option>03:30 PM - 04:00 PM</option>
-                  <option>04:00 PM - 04:30 PM</option>
-                  <option>04:30 PM - 05:00 PM</option>
-                  <option>05:00 PM - 05:30 PM</option>
-                  <option>05:30 PM - 06:00 PM</option>
-                  <option>06:00 PM - 06:30 PM</option>
-                  <option>06:30 PM - 07:00 PM</option>
-                  <option>07:00 PM - 07:30 PM</option>
-                  <option>07:30 PM - 08:00 PM</option>
-                  <option>08:00 PM - 08:30 PM</option>
-                  <option>08:30 PM - 09:00 PM</option>
-                  <option>09:00 PM - 09:30 PM</option>
-                  <option>09:30 PM - 10:00 PM</option>
-                  <option>10:00 PM - 10:30 PM</option>
-                  <option>10:30 PM - 11:00 PM</option>
-                  <option>11:00 PM - 11:30 PM</option>
-                  <option>11:30 PM - 12:00 AM</option>
+                  <option data-start-minutes="360">06:00 AM - 06:30 AM</option>
+                  <option data-start-minutes="390">06:30 AM - 07:00 AM</option>
+                  <option data-start-minutes="420">07:00 AM - 07:30 AM</option>
+                  <option data-start-minutes="450">07:30 AM - 08:00 AM</option>
+                  <option data-start-minutes="480">08:00 AM - 08:30 AM</option>
+                  <option data-start-minutes="510">08:30 AM - 09:00 AM</option>
+                  <option data-start-minutes="540">09:00 AM - 09:30 AM</option>
+                  <option data-start-minutes="570">09:30 AM - 10:00 AM</option>
+                  <option data-start-minutes="600">10:00 AM - 10:30 AM</option>
+                  <option data-start-minutes="630">10:30 AM - 11:00 AM</option>
+                  <option data-start-minutes="660">11:00 AM - 11:30 AM</option>
+                  <option data-start-minutes="690">11:30 AM - 12:00 PM</option>
+                  <option data-start-minutes="720">12:00 PM - 12:30 PM</option>
+                  <option data-start-minutes="750">12:30 PM - 01:00 PM</option>
+                  <option data-start-minutes="780">01:00 PM - 01:30 PM</option>
+                  <option data-start-minutes="810">01:30 PM - 02:00 PM</option>
+                  <option data-start-minutes="840">02:00 PM - 02:30 PM</option>
+                  <option data-start-minutes="870">02:30 PM - 03:00 PM</option>
+                  <option data-start-minutes="900">03:00 PM - 03:30 PM</option>
+                  <option data-start-minutes="930">03:30 PM - 04:00 PM</option>
+                  <option data-start-minutes="960">04:00 PM - 04:30 PM</option>
+                  <option data-start-minutes="990">04:30 PM - 05:00 PM</option>
+                  <option data-start-minutes="1020">05:00 PM - 05:30 PM</option>
+                  <option data-start-minutes="1050">05:30 PM - 06:00 PM</option>
+                  <option data-start-minutes="1080">06:00 PM - 06:30 PM</option>
+                  <option data-start-minutes="1110">06:30 PM - 07:00 PM</option>
+                  <option data-start-minutes="1140">07:00 PM - 07:30 PM</option>
+                  <option data-start-minutes="1170">07:30 PM - 08:00 PM</option>
+                  <option data-start-minutes="1200">08:00 PM - 08:30 PM</option>
+                  <option data-start-minutes="1230">08:30 PM - 09:00 PM</option>
+                  <option data-start-minutes="1260">09:00 PM - 09:30 PM</option>
+                  <option data-start-minutes="1290">09:30 PM - 10:00 PM</option>
+                  <option data-start-minutes="1320">10:00 PM - 10:30 PM</option>
+                  <option data-start-minutes="1350">10:30 PM - 11:00 PM</option>
+                  <option data-start-minutes="1380">11:00 PM - 11:30 PM</option>
+                  <option data-start-minutes="1410">11:30 PM - 12:00 AM</option>
                 </select>
+                <small id="slotStatusNote" class="slot-status-note" role="status" aria-live="polite">वर्तमान समय के अनुसार उपलब्ध स्लॉट दिखाए जा रहे हैं।</small>
               </div>
             </div>
             <div class="form-group">
@@ -1071,6 +1214,7 @@ a[href^="tel:"] {
         <b>Quick Links</b>
         <a href="index.html">Home</a>
         <a href="services.html">Our Services</a>
+        <a href="rate-list.html">Rate List</a>
         <a href="portals.html">Portals</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
@@ -1130,33 +1274,199 @@ a[href^="tel:"] {
   </div>
 
   <script>
-    (function prefillServiceFromUrl() {
-      const hash = window.location.hash || "";
-      const queryPart = hash.includes("?") ? hash.split("?")[1] : window.location.search.replace(/^\?/, "");
-      if (!queryPart) return;
+    (function setupMobileMenuFallback() {
+      const toggle = document.getElementById("menuToggle");
+      const nav = document.getElementById("mainNav");
+      if (!toggle || !nav) return;
 
-      const params = new URLSearchParams(queryPart);
-      const selectedService = params.get("service");
-      if (!selectedService) return;
+      toggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const isOpen = nav.classList.toggle("open");
+        nav.classList.toggle("active", isOpen);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
 
-      const serviceSelect = document.getElementById("bookingServiceSelect") || document.getElementById("service");
-      const serviceInput = document.getElementById("bookingServiceInput");
+      nav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          nav.classList.remove("open", "active");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
 
-      if (serviceSelect) {
-        let matchedOption = Array.from(serviceSelect.options).find(
-          opt => opt.value === selectedService || opt.textContent.trim() === selectedService
-        );
-        if (!matchedOption) {
-          matchedOption = document.createElement("option");
-          matchedOption.value = selectedService;
-          matchedOption.textContent = selectedService;
-          serviceSelect.appendChild(matchedOption);
+      document.addEventListener("click", function (e) {
+        if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+          nav.classList.remove("open", "active");
+          toggle.setAttribute("aria-expanded", "false");
         }
-        serviceSelect.value = matchedOption.value;
+      });
+    })();
+
+    (function clearAutoSelectedService() {
+      function resetServiceField() {
+        try {
+          localStorage.removeItem("selectedEmitraService");
+        } catch (e) {}
+        const serviceSelect = document.getElementById("service");
+        if (serviceSelect) {
+          serviceSelect.value = "";
+        }
+      }
+      resetServiceField();
+      window.addEventListener("pageshow", resetServiceField);
+      window.addEventListener("DOMContentLoaded", resetServiceField);
+    })();
+
+    (function syncAppointmentDateAndTimeSlots() {
+      const dateInput = document.getElementById("date");
+      const timeSelect = document.getElementById("time");
+      const previewEl = document.getElementById("formattedDatePreview");
+      const noteEl = document.getElementById("slotStatusNote");
+      const form = document.getElementById("appointmentForm");
+      const formMessage = document.getElementById("formMessage");
+      if (!dateInput || !timeSelect) return;
+
+      const pad = n => String(n).padStart(2, "0");
+
+      function getTodayIso() {
+        const now = new Date();
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
       }
 
-      if (serviceInput) {
-        serviceInput.value = selectedService;
+      function addDaysIso(isoDate, days) {
+        const [y, m, d] = isoDate.split("-").map(Number);
+        const dt = new Date(y, m - 1, d + days);
+        return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+      }
+
+      function formatDdMmYy(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "--/--/--";
+        const [y, m, d] = isoDate.split("-");
+        return `${d}/${m}/${y.slice(-2)}`;
+      }
+
+      function getCurrentMinutes() {
+        const now = new Date();
+        return now.getHours() * 60 + now.getMinutes();
+      }
+
+      function formatCurrentTimeLabel() {
+        const now = new Date();
+        const h24 = now.getHours();
+        const min = pad(now.getMinutes());
+        const period = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${pad(h12)}:${min} ${period}`;
+      }
+
+      function updateSlots() {
+        const todayIso = getTodayIso();
+        dateInput.min = todayIso;
+
+        if (!dateInput.value || dateInput.value < todayIso) {
+          dateInput.value = todayIso;
+        }
+
+        const selectedIso = dateInput.value;
+        const isToday = selectedIso === todayIso;
+        const currentMins = getCurrentMinutes();
+        let enabledCount = 0;
+
+        Array.from(timeSelect.options).forEach((opt, idx) => {
+          if (idx === 0) return;
+
+          const baseLabel = opt.dataset.baseLabel || opt.textContent.replace(/\s*\(बीत चुका\)\s*$/, "").trim();
+          opt.dataset.baseLabel = baseLabel;
+          opt.textContent = baseLabel;
+
+          const startMins = Number(opt.dataset.startMinutes || 0);
+          // आज के लिए कम से कम 15 मिनट आगे का स्लॉट ही उपलब्ध रखें
+          const isPast = isToday && startMins <= currentMins + 15;
+
+          opt.disabled = isPast;
+          if (isPast) {
+            opt.textContent = `${baseLabel} (बीत चुका)`;
+            if (timeSelect.value === opt.value) {
+              timeSelect.value = "";
+            }
+          } else {
+            enabledCount += 1;
+          }
+        });
+
+        if (previewEl) {
+          previewEl.textContent = `चयनित तारीख (dd/mm/yy): ${formatDdMmYy(selectedIso)}`;
+        }
+
+        if (noteEl) {
+          if (isToday && enabledCount === 0) {
+            const tomorrowIso = addDaysIso(todayIso, 1);
+            noteEl.className = "slot-status-note is-tomorrow";
+            noteEl.innerHTML = `आज (${formatDdMmYy(todayIso)}) के सभी स्लॉट पूरे हो चुके हैं। कृपया <strong>कल (${formatDdMmYy(tomorrowIso)})</strong> का समय चुनें। <button type="button" id="pickTomorrowBtn" style="margin-left:8px;padding:3px 9px;border-radius:6px;border:1px solid #d97706;background:#f59a23;color:#0f172a;font-weight:700;cursor:pointer;">कल चुनें</button>`;
+            const pickBtn = document.getElementById("pickTomorrowBtn");
+            if (pickBtn) {
+              pickBtn.addEventListener("click", () => {
+                dateInput.value = tomorrowIso;
+                updateSlots();
+              });
+            }
+          } else if (isToday) {
+            noteEl.className = "slot-status-note";
+            noteEl.textContent = `अभी समय ${formatCurrentTimeLabel()} है — आज के ${enabledCount} उपलब्ध स्लॉट दिखाए जा रहे हैं।`;
+          } else {
+            noteEl.className = "slot-status-note";
+            noteEl.textContent = `${formatDdMmYy(selectedIso)} के लिए सभी ${enabledCount} स्लॉट उपलब्ध हैं।`;
+          }
+        }
+      }
+
+      updateSlots();
+      dateInput.addEventListener("change", updateSlots);
+      setInterval(updateSlots, 60000);
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          const chosenOption = timeSelect.options[timeSelect.selectedIndex];
+          if (chosenOption && chosenOption.disabled) {
+            e.preventDefault();
+            if (formMessage) {
+              formMessage.textContent = "यह समय बीत चुका है। कृपया वर्तमान समय के बाद का स्लॉट चुनें।";
+              formMessage.style.color = "#b91c1c";
+            }
+            timeSelect.focus();
+          }
+        });
+      }
+    })();
+
+    (function setupSupportModalFallback() {
+      const link = document.getElementById("customerSupportLink");
+      const modal = document.getElementById("customerSupportModal");
+      const closeBtn = document.getElementById("closeSupportModal");
+      const msgInput = document.getElementById("supportEmailMessage");
+      const emailBtn = document.getElementById("supportEmailBtn");
+
+      if (link && modal) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          modal.style.display = "flex";
+        });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener("click", function () {
+          modal.style.display = "none";
+        });
+      }
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) modal.style.display = "none";
+        });
+      }
+      if (msgInput && emailBtn) {
+        msgInput.addEventListener("input", function () {
+          const subject = encodeURIComponent("Customer Support - Shree Shyam E-Mitra");
+          const body = encodeURIComponent(msgInput.value.trim());
+          emailBtn.href = `mailto:himanshurathore5595@gmail.com?subject=${subject}${body ? `&body=${body}` : ""}`;
+        });
       }
     })();
 
