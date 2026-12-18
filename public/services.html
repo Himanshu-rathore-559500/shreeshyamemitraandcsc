@@ -190,7 +190,7 @@
 
     .page-banner p {
       color: #f1f5f9;
-      max-width: 880px;
+      max-width: 920px;
       margin: 0 auto;
       font-size: clamp(1rem, 0.3vw + 0.96rem, 1.18rem);
       line-height: 1.65;
@@ -202,7 +202,7 @@
 
     .search-box-container {
       margin: 0 auto 26px;
-      max-width: 680px;
+      max-width: 720px;
     }
 
     #liveItemSearch {
@@ -226,7 +226,7 @@
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 20px;
     }
 
@@ -248,6 +248,52 @@
       transform: translateY(-4px);
       box-shadow: 0 14px 30px rgba(15, 41, 82, 0.12);
       border-top-color: var(--saffron);
+    }
+
+    .card-channel-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #eff6ff;
+      color: #0f3b82;
+      border: 1px solid #bfdbfe;
+    }
+
+    .service-card-highlight .card-channel-badge {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fef08a;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .card-footer-actions {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-rate-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .card-rate-link:hover {
+      background: #fef3c7;
     }
 
     /* कार्ड 32 और 38 के लिए ग्राहकों के पढ़ने लायक स्पष्ट फ़ॉन्ट और रंग */
@@ -283,7 +329,6 @@
       color: #fef08a !important;
       font-size: clamp(0.98rem, 0.22vw + 0.94rem, 1.08rem) !important;
       font-weight: 800 !important;
-      border-top-color: rgba(251, 191, 36, 0.35);
     }
 
     .service-card h3 {
@@ -313,9 +358,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(148, 163, 184, 0.25);
       color: #0f3b82;
       font-weight: 800;
       font-size: clamp(0.94rem, 0.2vw + 0.9rem, 1.05rem);
@@ -341,7 +383,7 @@
       z-index: 99999;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
 
     .srv-popup-overlay.open {
@@ -352,11 +394,11 @@
       background: #ffffff;
       color: #17243a;
       width: 100%;
-      max-width: 760px;
-      max-height: 90vh;
+      max-width: 800px;
+      max-height: 92vh;
       overflow-y: auto;
       border-radius: 20px;
-      padding: 26px;
+      padding: 24px 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       position: relative;
       border-top: 6px solid #f59a23;
@@ -367,8 +409,8 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 0;
       background: #eef2f7;
@@ -382,8 +424,8 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding-right: 40px;
-      margin-bottom: 16px;
+      padding-right: 42px;
+      margin-bottom: 14px;
     }
 
     .srv-popup-icon {
@@ -399,14 +441,14 @@
     }
 
     .srv-popup-head h2 {
-      font-size: clamp(1.25rem, 0.5vw + 1.1rem, 1.55rem);
+      font-size: clamp(1.2rem, 0.5vw + 1.05rem, 1.5rem);
       color: #102b55;
       margin: 0;
       line-height: 1.3;
     }
 
     .srv-popup-section {
-      margin-top: 14px;
+      margin-top: 13px;
       padding: 15px 16px;
       background: #f8fafc;
       border-radius: 14px;
@@ -422,7 +464,7 @@
     .srv-popup-section p {
       margin: 0;
       color: #334155;
-      line-height: 1.65;
+      line-height: 1.72;
     }
 
     .srv-popup-section p + p {
@@ -430,15 +472,51 @@
       color: #1e293b;
     }
 
-    .srv-popup-docs {
+    .srv-popup-docs, .srv-popup-steps {
       margin: 0;
       padding-left: 22px;
       color: #1e293b;
     }
 
-    .srv-popup-docs li {
+    .srv-popup-docs li, .srv-popup-steps li {
       margin-bottom: 8px;
-      line-height: 1.55;
+      line-height: 1.6;
+    }
+
+    .srv-rate-callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1.5px solid #f59a23;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .srv-rate-callout strong {
+      color: #92400e;
+      font-size: 1rem;
+    }
+
+    .srv-rate-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .srv-rate-link-btn:hover {
+      background: var(--navy-2);
+      color: #fbbf24;
     }
 
     /* 38th Service 150 E-Mitra Services Interactive Picker */
@@ -452,7 +530,7 @@
 
     .emitra-150-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 9px;
       max-height: 250px;
       overflow-y: auto;
@@ -498,11 +576,79 @@
       border-bottom: 1px solid #e2e8f0;
     }
 
+    /* Upgraded Customer-Friendly Appointment & WhatsApp CTA Box */
     .srv-popup-actions {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-top: 20px;
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 8px 22px rgba(15, 41, 82, 0.08);
+      align-items: stretch;
+    }
+
+    .srv-popup-actions .btn {
+      flex: 1 1 240px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: clamp(0.98rem, 0.25vw + 0.94rem, 1.08rem);
+      font-weight: 800;
+      line-height: 1.3;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, filter 0.2s ease;
+    }
+
+    .srv-popup-actions .btn-saffron {
+      background: linear-gradient(135deg, #f59a23 0%, #ea580c 100%);
+      color: #ffffff;
+      border: 1px solid #d97706;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
+    }
+
+    .srv-popup-actions .btn-saffron:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(234, 88, 12, 0.38);
+      filter: brightness(1.04);
+      color: #ffffff;
+    }
+
+    .srv-popup-actions .btn-saffron:active {
+      transform: translateY(0);
+    }
+
+    .srv-popup-actions .btn-outline {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff;
+      border: 1px solid #0f766e;
+      box-shadow: 0 8px 20px rgba(18, 140, 126, 0.24);
+    }
+
+    .srv-popup-actions .btn-outline:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(18, 140, 126, 0.34);
+      filter: brightness(1.04);
+      color: #ffffff;
+    }
+
+    .srv-popup-actions .btn-outline:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; gap: 14px; }
+      .srv-popup-box { padding: 18px 14px; border-radius: 16px; }
+      .srv-popup-actions { padding: 12px; gap: 10px; }
+      .srv-popup-actions .btn, .srv-rate-link-btn { width: 100%; justify-content: center; flex: 1 1 100%; }
     }
   </style>
 </head>
@@ -519,6 +665,7 @@
       <nav class="nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="services.html">Our Services</a>
+        <a href="rate-list.html">Rate List</a>
         <a href="portals.html">Portals</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
@@ -537,6 +684,7 @@
         <div class="quick-page-links">
           <a href="index.html">Home</a>
           <a href="services.html">Services</a>
+          <a href="rate-list.html">Rate List</a>
           <a href="portals.html">Portals</a>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
@@ -547,7 +695,7 @@
     <section class="page-banner">
       <div class="container">
         <h1>हमारी <span>38 प्रमुख सेवाएँ | Our 38 Key Services</span></h1>
-        <p><strong>33. EPFO</strong> और <strong>38. ई-मित्र सेवा (150 सेवाएँ)</strong> सहित किसी भी कार्ड पर टिक करें—हिंदी और English दोनों में विवरण व ज़रूरी दस्तावेज़ खुलेंगे, और 38वीं सेवा में 150 सेवाओं में से किसी भी सेवा पर टिक करते ही उसका विवरण व ज़रूरी दस्तावेज़ दिखेंगे।</p>
+        <p><strong>33. EPFO</strong> और <strong>38. ई-मित्र सेवा (150 सेवाएँ)</strong> सहित किसी भी कार्ड पर टिक करें—यहाँ हर सेवा की विशेषता, उपयोग, दस्तावेज़ और केंद्र से अधिकारी स्तर तक की प्रक्रिया (Approval Levels) दी गई है। शुल्क के लिए <strong>Rate List</strong> देखें।</p>
       </div>
     </section>
 
@@ -567,49 +715,49 @@
 
         <div class="services-grid" id="servicesCardsContainer">
           <!-- 1 to 32 Existing Services -->
-          <article class="service-card" data-id="1"><div class="service-icon icon-blue">🪪</div><h3>1. आधार सेवाएँ व मार्गदर्शन</h3><small class="en-sub">Aadhaar Guidance & Status</small><p>आधार नियमों, अपडेट प्रक्रिया, स्टेटस जाँच व पोर्टल मार्गदर्शन। / Rules, update process & status guidance.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="2"><div class="service-icon icon-orange">📋</div><h3>2. नया पैन कार्ड आवेदन</h3><small class="en-sub">New PAN Card Application</small><p>नया पैन कार्ड (Form 49A / Online) बनवाने की सहायता। / Online new PAN form & document help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="3"><div class="service-icon icon-orange">✏️</div><h3>3. पैन कार्ड सुधार व रिप्रिंट</h3><small class="en-sub">PAN Correction & Reprint</small><p>नाम, जन्मतिथि, फ़ोटो सुधार व पैन रिप्रिंट। / Name, DOB, photo correction & PAN reprint.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="4"><div class="service-icon icon-green">👨‍👩‍👧‍👦</div><h3>4. जन आधार नया पंजीकरण</h3><small class="en-sub">New Jan Aadhaar Registration</small><p>नया जन आधार कार्ड व सदस्य विवरण दर्ज करना। / New family Jan Aadhaar & member registration.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="5"><div class="service-icon icon-green">🔄</div><h3>5. जन आधार सदस्य व ई-केवाईसी</h3><small class="en-sub">Jan Aadhaar Update & e-KYC</small><p>सदस्य जोड़ना/हटाना, बैंक/मोबाइल व e-KYC। / Add/remove members, bank/mobile & e-KYC.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="6"><div class="service-icon icon-orange">🌾</div><h3>6. राशन कार्ड सेवाएँ</h3><small class="en-sub">Ration Card Services</small><p>नया राशन कार्ड, सदस्य जोड़ना/हटाना व सुधार। / New card, member add/remove & correction.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="7"><div class="service-icon icon-green">🥗</div><h3>7. खाद्य सुरक्षा (NFSA) सेवाएँ</h3><small class="en-sub">NFSA Food Security Application</small><p>खाद्य सुरक्षा आवेदन, पात्रता व स्टेटस जाँच। / Food security application, eligibility & status.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="8"><div class="service-icon icon-purple">🏡</div><h3>8. मूल निवास प्रमाण पत्र</h3><small class="en-sub">Domicile / Bonafide Certificate</small><p>राजस्थान मूल निवास प्रमाण पत्र ऑनलाइन आवेदन। / Rajasthan domicile certificate online apply.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="9"><div class="service-icon icon-purple">📑</div><h3>9. जाति प्रमाण पत्र</h3><small class="en-sub">Caste Certificate (SC/ST/OBC/MBC/EWS)</small><p>जाति प्रमाण पत्र आवेदन व ऑनलाइन स्टेटस। / Caste certificate apply & status check.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="10"><div class="service-icon icon-purple">💰</div><h3>10. आय प्रमाण पत्र</h3><small class="en-sub">Income Certificate</small><p>पारिवारिक वार्षिक आय प्रमाण पत्र आवेदन। / Family annual income certificate application.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="11"><div class="service-icon icon-blue">👶</div><h3>11. जन्म व मृत्यु प्रमाण पत्र</h3><small class="en-sub">Birth & Death Certificate</small><p>जन्म या मृत्यु प्रमाण पत्र पंजीकरण सहायता। / Birth or death certificate registration help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="12"><div class="service-icon icon-pink">💍</div><h3>12. विवाह पंजीकरण</h3><small class="en-sub">Marriage Certificate Registration</small><p>विवाह प्रमाण पत्र आवेदन व दस्तावेज़ तैयारी। / Marriage certificate apply & docs prep.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="13"><div class="service-icon icon-purple">👵</div><h3>13. सामाजिक सुरक्षा पेंशन</h3><small class="en-sub">Social Security Pension & Verification</small><p>पेंशन आवेदन व वार्षिक भौतिक सत्यापन। / Pension apply & annual verification.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="14"><div class="service-icon icon-yellow">🎓</div><h3>14. छात्रवृत्ति (Scholarship)</h3><small class="en-sub">Scholarship Form & Renewal</small><p>छात्रवृत्ति नए फॉर्म व रिन्यूअल सहायता। / Scholarship new application & renewal help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="15"><div class="service-icon icon-green">🏛️</div><h3>15. सरकारी योजनाएँ</h3><small class="en-sub">Government Schemes & Eligibility</small><p>सरकारी योजनाओं की पात्रता व आवेदन। / Govt schemes eligibility check & apply.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="16"><div class="service-icon icon-blue">🏥</div><h3>16. आयुष्मान / स्वास्थ्य योजना</h3><small class="en-sub">Ayushman Bharat / Health Scheme</small><p>आयुष्मान व स्वास्थ्य योजना जानकारी व स्टेटस। / Health scheme info & status check.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="17"><div class="service-icon icon-green">🌱</div><h3>17. किसान योजनाएँ (PM-KISAN)</h3><small class="en-sub">Farmer Schemes & e-KYC</small><p>PM-KISAN स्टेटस, e-KYC व कृषि योजना सहायता। / PM-KISAN status, e-KYC & farmer help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="18"><div class="service-icon icon-cyan">⚡</div><h3>18. बिजली बिल व कनेक्शन</h3><small class="en-sub">Electricity Bill & Connection (JVVNL)</small><p>बिजली बिल भुगतान, रसीद व नया कनेक्शन। / Bill payment, receipt & new connection.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="19"><div class="service-icon icon-cyan">💧</div><h3>19. पानी बिल व कनेक्शन</h3><small class="en-sub">Water Bill & Connection (PHED)</small><p>पानी बिल जमा करना व जल कनेक्शन आवेदन। / Water bill payment & connection apply.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="20"><div class="service-icon icon-pink">📝</div><h3>20. भर्ती, परीक्षा व एडमिशन फॉर्म</h3><small class="en-sub">Recruitment, Exam & Admission Forms</small><p>भर्ती, परीक्षा व एडमिशन फॉर्म भरने में मदद। / Job, exam & admission form filling.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="21"><div class="service-icon icon-cyan">🗳️</div><h3>21. मतदाता पहचान पत्र (Voter ID)</h3><small class="en-sub">Voter ID / EPIC Services</small><p>नया वोटर कार्ड, सुधार, शिफ्टिंग व स्टेटस। / New Voter ID, correction, shifting & status.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="22"><div class="service-icon icon-blue">🚆</div><h3>22. ट्रेन टिकट बुकिंग (IRCTC)</h3><small class="en-sub">Train Ticket Booking (IRCTC)</small><p>रेलवे टिकट बुकिंग, PNR स्टेटस व प्रिंट। / Train booking, PNR check & ticket print.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="23"><div class="service-icon icon-cyan">🚌</div><h3>23. बस व फ़्लाइट टिकट</h3><small class="en-sub">Bus & Flight Ticket Booking</small><p>बस व फ़्लाइट टिकट बुकिंग व रसीद। / Bus & flight ticket booking & receipt.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="24"><div class="service-icon icon-orange">🛂</div><h3>24. पासपोर्ट व PSK अपॉइंटमेंट</h3><small class="en-sub">Passport Application & PSK Slot</small><p>नया पासपोर्ट/रिन्यूअल व अपॉइंटमेंट बुकिंग। / New/renewal passport & PSK appointment.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="25"><div class="service-icon icon-purple">🧾</div><h3>25. ITR फाइलिंग व टैक्स सहायता</h3><small class="en-sub">ITR Filing & Tax Assistance</small><p>आयकर रिटर्न (ITR) फाइलिंग व टैक्स सहायता। / Income tax return filing & guidance.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="26"><div class="service-icon icon-blue">📊</div><h3>26. GST पंजीकरण व रिटर्न</h3><small class="en-sub">GST Registration & Return Help</small><p>नया GST पंजीकरण व रिटर्न मार्गदर्शन। / New GST registration & return guidance.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="27"><div class="service-icon icon-green">🏭</div><h3>27. उद्यम (MSME) पंजीकरण</h3><small class="en-sub">Udyam / MSME Registration</small><p>Udyam / MSME सर्टिफिकेट पंजीकरण मदद। / MSME / Udyam registration certificate help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="28"><div class="service-icon icon-pink">🍽️</div><h3>28. फूड लाइसेंस (FSSAI)</h3><small class="en-sub">FSSAI Food Licence & Registration</small><p>FSSAI फूड लाइसेंस आवेदन व रिन्यूअल। / FSSAI food licence apply & renewal.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="29"><div class="service-icon icon-cyan">📄</div><h3>29. ई-स्टाम्प, एग्रीमेंट व शपथ पत्र</h3><small class="en-sub">e-Stamp, Rent Agreement & Affidavit</small><p>ई-स्टाम्प, रेंट एग्रीमेंट व शपथ पत्र। / e-Stamp, rent agreement & affidavit help.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="30"><div class="service-icon icon-pink">🏦</div><h3>30. बैंकिंग, AEPS व मनी ट्रांसफर</h3><small class="en-sub">Banking, AEPS & Money Transfer</small><p>AEPS, बैंक सेवाएँ व मनी ट्रांसफर। / AEPS, banking help & money transfer.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="31"><div class="service-icon icon-yellow">🛣️</div><h3>31. FASTag व रिचार्ज सेवाएँ</h3><small class="en-sub">FASTag, Mobile & DTH Recharge</small><p>FASTag, मोबाइल व DTH रिचार्ज सुविधा। / FASTag, mobile & DTH recharge.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card service-card-highlight" data-id="32"><div class="service-icon icon-white">🖨️</div><h3>32. प्रिंट, स्कैन, PVC व लेमिनेशन</h3><small class="en-sub">Print, Scan, PVC Card & Lamination</small><p>प्रिंट, स्कैन, फ़ोटो कॉपी, PVC व लेमिनेशन। / Print, scan, photocopy, PVC & lamination.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
+          <article class="service-card" data-id="1"><div class="service-icon icon-blue">🪪</div><h3>1. आधार सेवाएँ व मार्गदर्शन</h3><small class="en-sub">Aadhaar Guidance & Status</small><p>आधार नियमों, अपडेट प्रक्रिया, स्टेटस जाँच व पोर्टल मार्गदर्शन। / Rules, update process & status guidance.</p><span class="card-channel-badge">CSC / Aadhaar Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Aadhaar%20Guidance#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="2"><div class="service-icon icon-orange">📋</div><h3>2. नया पैन कार्ड आवेदन</h3><small class="en-sub">New PAN Card Application</small><p>नया पैन कार्ड (Form 49A / Online) बनवाने की सहायता। / Online new PAN form & document help.</p><span class="card-channel-badge">CSC / PAN Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=New%20PAN%20Card#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="3"><div class="service-icon icon-orange">✏️</div><h3>3. पैन कार्ड सुधार व रिप्रिंट</h3><small class="en-sub">PAN Correction & Reprint</small><p>नाम, जन्मतिथि, फ़ोटो सुधार व पैन रिप्रिंट। / Name, DOB, photo correction & PAN reprint.</p><span class="card-channel-badge">CSC / PAN Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=PAN%20Correction#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="4"><div class="service-icon icon-green">👨‍👩‍👧‍👦</div><h3>4. जन आधार नया पंजीकरण</h3><small class="en-sub">New Jan Aadhaar Registration</small><p>नया जन आधार कार्ड व सदस्य विवरण दर्ज करना। / New family Jan Aadhaar & member registration.</p><span class="card-channel-badge">e-Mitra Kiosk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Jan%20Aadhaar%20Registration#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="5"><div class="service-icon icon-green">🔄</div><h3>5. जन आधार सदस्य व ई-केवाईसी</h3><small class="en-sub">Jan Aadhaar Update & e-KYC</small><p>सदस्य जोड़ना/हटाना, बैंक/मोबाइल व e-KYC। / Add/remove members, bank/mobile & e-KYC.</p><span class="card-channel-badge">e-Mitra Kiosk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Jan%20Aadhaar%20Update#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="6"><div class="service-icon icon-orange">🌾</div><h3>6. राशन कार्ड सेवाएँ</h3><small class="en-sub">Ration Card Services</small><p>नया राशन कार्ड, सदस्य जोड़ना/हटाना व सुधार। / New card, member add/remove & correction.</p><span class="card-channel-badge">e-Mitra Kiosk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Ration%20Card#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="7"><div class="service-icon icon-green">🥗</div><h3>7. खाद्य सुरक्षा (NFSA) सेवाएँ</h3><small class="en-sub">NFSA Food Security Application</small><p>खाद्य सुरक्षा आवेदन, पात्रता व स्टेटस जाँच। / Food security application, eligibility & status.</p><span class="card-channel-badge">e-Mitra Kiosk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=NFSA#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="8"><div class="service-icon icon-purple">🏡</div><h3>8. मूल निवास प्रमाण पत्र</h3><small class="en-sub">Domicile / Bonafide Certificate</small><p>राजस्थान मूल निवास प्रमाण पत्र ऑनलाइन आवेदन। / Rajasthan domicile certificate online apply.</p><span class="card-channel-badge">e-Mitra Kiosk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Domicile%20Certificate#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="9"><div class="service-icon icon-purple">📑</div><h3>9. जाति प्रमाण पत्र</h3><small class="en-sub">Caste Certificate (SC/ST/OBC/MBC/EWS)</small><p>जाति प्रमाण पत्र आवेदन व ऑनलाइन स्टेटस। / Caste certificate apply & status check.</p><span class="card-channel-badge">e-Mitra Kiosk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Caste%20Certificate#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="10"><div class="service-icon icon-purple">💰</div><h3>10. आय प्रमाण पत्र</h3><small class="en-sub">Income Certificate</small><p>पारिवारिक वार्षिक आय प्रमाण पत्र आवेदन। / Family annual income certificate application.</p><span class="card-channel-badge">e-Mitra Kiosk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Income%20Certificate#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="11"><div class="service-icon icon-blue">👶</div><h3>11. जन्म व मृत्यु प्रमाण पत्र</h3><small class="en-sub">Birth & Death Certificate</small><p>जन्म या मृत्यु प्रमाण पत्र पंजीकरण सहायता। / Birth or death certificate registration help.</p><span class="card-channel-badge">e-Mitra / Nagar Nigam</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Birth%20Death%20Certificate#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="12"><div class="service-icon icon-pink">💍</div><h3>12. विवाह पंजीकरण</h3><small class="en-sub">Marriage Certificate Registration</small><p>विवाह प्रमाण पत्र आवेदन व दस्तावेज़ तैयारी। / Marriage certificate apply & docs prep.</p><span class="card-channel-badge">e-Mitra Kiosk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Marriage%20Certificate#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="13"><div class="service-icon icon-purple">👵</div><h3>13. सामाजिक सुरक्षा पेंशन</h3><small class="en-sub">Social Security Pension & Verification</small><p>पेंशन आवेदन व वार्षिक भौतिक सत्यापन। / Pension apply & annual verification.</p><span class="card-channel-badge">e-Mitra Kiosk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Pension#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="14"><div class="service-icon icon-yellow">🎓</div><h3>14. छात्रवृत्ति (Scholarship)</h3><small class="en-sub">Scholarship Form & Renewal</small><p>छात्रवृत्ति नए फॉर्म व रिन्यूअल सहायता। / Scholarship new application & renewal help.</p><span class="card-channel-badge">e-Mitra / SJED</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Scholarship#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="15"><div class="service-icon icon-green">🏛️</div><h3>15. सरकारी योजनाएँ</h3><small class="en-sub">Government Schemes & Eligibility</small><p>सरकारी योजनाओं की पात्रता व आवेदन। / Govt schemes eligibility check & apply.</p><span class="card-channel-badge">e-Mitra & CSC</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Govt%20Schemes#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="16"><div class="service-icon icon-blue">🏥</div><h3>16. आयुष्मान / स्वास्थ्य योजना</h3><small class="en-sub">Ayushman Bharat / Health Scheme</small><p>आयुष्मान व स्वास्थ्य योजना जानकारी व स्टेटस। / Health scheme info & status check.</p><span class="card-channel-badge">CSC / Health Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Health%20Scheme#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="17"><div class="service-icon icon-green">🌱</div><h3>17. किसान योजनाएँ (PM-KISAN)</h3><small class="en-sub">Farmer Schemes & e-KYC</small><p>PM-KISAN स्टेटस, e-KYC व कृषि योजना सहायता। / PM-KISAN status, e-KYC & farmer help.</p><span class="card-channel-badge">CSC / Agri Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=PM-KISAN#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="18"><div class="service-icon icon-cyan">⚡</div><h3>18. बिजली बिल व कनेक्शन</h3><small class="en-sub">Electricity Bill & Connection (JVVNL)</small><p>बिजली बिल भुगतान, रसीद व नया कनेक्शन। / Bill payment, receipt & new connection.</p><span class="card-channel-badge">e-Mitra / JVVNL</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Electricity%20Bill#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="19"><div class="service-icon icon-cyan">💧</div><h3>19. पानी बिल व कनेक्शन</h3><small class="en-sub">Water Bill & Connection (PHED)</small><p>पानी बिल जमा करना व जल कनेक्शन आवेदन। / Water bill payment & connection apply.</p><span class="card-channel-badge">e-Mitra / PHED</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Water%20Bill#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="20"><div class="service-icon icon-pink">📝</div><h3>20. भर्ती, परीक्षा व एडमिशन फॉर्म</h3><small class="en-sub">Recruitment, Exam & Admission Forms</small><p>भर्ती, परीक्षा व एडमिशन फॉर्म भरने में मदद। / Job, exam & admission form filling.</p><span class="card-channel-badge">CSC / Exam Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Exam%20Forms#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="21"><div class="service-icon icon-cyan">🗳️</div><h3>21. मतदाता पहचान पत्र (Voter ID)</h3><small class="en-sub">Voter ID / EPIC Services</small><p>नया वोटर कार्ड, सुधार, शिफ्टिंग व स्टेटस। / New Voter ID, correction, shifting & status.</p><span class="card-channel-badge">CSC / Election Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Voter%20ID#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="22"><div class="service-icon icon-blue">🚆</div><h3>22. ट्रेन टिकट बुकिंग (IRCTC)</h3><small class="en-sub">Train Ticket Booking (IRCTC)</small><p>रेलवे टिकट बुकिंग, PNR स्टेटस व प्रिंट। / Train booking, PNR check & ticket print.</p><span class="card-channel-badge">CSC / IRCTC Agent</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=IRCTC%20Ticket#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="23"><div class="service-icon icon-cyan">🚌</div><h3>23. बस व फ़्लाइट टिकट</h3><small class="en-sub">Bus & Flight Ticket Booking</small><p>बस व फ़्लाइट टिकट बुकिंग व रसीद। / Bus & flight ticket booking & receipt.</p><span class="card-channel-badge">Center Travel Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Bus%20Flight%20Ticket#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="24"><div class="service-icon icon-orange">🛂</div><h3>24. पासपोर्ट व PSK अपॉइंटमेंट</h3><small class="en-sub">Passport Application & PSK Slot</small><p>नया पासपोर्ट/रिन्यूअल व अपॉइंटमेंट बुकिंग। / New/renewal passport & PSK appointment.</p><span class="card-channel-badge">CSC / Passport Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Passport%20PSK#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="25"><div class="service-icon icon-purple">🧾</div><h3>25. ITR फाइलिंग व टैक्स सहायता</h3><small class="en-sub">ITR Filing & Tax Assistance</small><p>आयकर रिटर्न (ITR) फाइलिंग व टैक्स सहायता। / Income tax return filing & guidance.</p><span class="card-channel-badge">Center Tax Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=ITR%20Filing#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="26"><div class="service-icon icon-blue">📊</div><h3>26. GST पंजीकरण व रिटर्न</h3><small class="en-sub">GST Registration & Return Help</small><p>नया GST पंजीकरण व रिटर्न मार्गदर्शन। / New GST registration & return guidance.</p><span class="card-channel-badge">Center Tax Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=GST%20Registration#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="27"><div class="service-icon icon-green">🏭</div><h3>27. उद्यम (MSME) पंजीकरण</h3><small class="en-sub">Udyam / MSME Registration</small><p>Udyam / MSME सर्टिफिकेट पंजीकरण मदद। / MSME / Udyam registration certificate help.</p><span class="card-channel-badge">CSC / MSME Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Udyam%20MSME#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="28"><div class="service-icon icon-pink">🍽️</div><h3>28. फूड लाइसेंस (FSSAI)</h3><small class="en-sub">FSSAI Food Licence & Registration</small><p>FSSAI फूड लाइसेंस आवेदन व रिन्यूअल। / FSSAI food licence apply & renewal.</p><span class="card-channel-badge">CSC / FSSAI Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=FSSAI#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="29"><div class="service-icon icon-cyan">📄</div><h3>29. ई-स्टाम्प, एग्रीमेंट व शपथ पत्र</h3><small class="en-sub">e-Stamp, Rent Agreement & Affidavit</small><p>ई-स्टाम्प, रेंट एग्रीमेंट व शपथ पत्र। / e-Stamp, rent agreement & affidavit help.</p><span class="card-channel-badge">e-Mitra / Legal Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=e-Stamp#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="30"><div class="service-icon icon-pink">🏦</div><h3>30. बैंकिंग, AEPS व मनी ट्रांसफर</h3><small class="en-sub">Banking, AEPS & Money Transfer</small><p>AEPS, बैंक सेवाएँ व मनी ट्रांसफर। / AEPS, banking help & money transfer.</p><span class="card-channel-badge">CSC / Banking Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=AEPS%20Banking#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="31"><div class="service-icon icon-yellow">🛣️</div><h3>31. FASTag व रिचार्ज सेवाएँ</h3><small class="en-sub">FASTag, Mobile & DTH Recharge</small><p>FASTag, मोबाइल व DTH रिचार्ज सुविधा। / FASTag, mobile & DTH recharge.</p><span class="card-channel-badge">CSC / Utility Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=FASTag%20Recharge#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card service-card-highlight" data-id="32"><div class="service-icon icon-white">🖨️</div><h3>32. प्रिंट, स्कैन, PVC व लेमिनेशन</h3><small class="en-sub">Print, Scan, PVC Card & Lamination</small><p>प्रिंट, स्कैन, फ़ोटो कॉपी, PVC व लेमिनेशन। / Print, scan, photocopy, PVC & lamination.</p><span class="card-channel-badge">Center Print Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Print%20PVC#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
 
           <!-- 33 to 38 Services (33 = EPFO, ..., 38 = E-Mitra Seva with 150 Services) -->
-          <article class="service-card" data-id="33"><div class="service-icon icon-blue">🏦</div><h3>33. EPFO सेवाएँ (PF / UAN / KYC / Claim)</h3><small class="en-sub">EPFO Services (UAN, KYC, Passbook, Claim & Transfer)</small><p>UAN एक्टिवेशन, KYC, पासबुक, निकासी/क्लेम व ट्रांसफ़र। / UAN activation, KYC, passbook, claim & transfer.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="34"><div class="service-icon icon-purple">📱</div><h3>34. DigiLocker सेवाएँ</h3><small class="en-sub">DigiLocker Digital Document Services</small><p>डिजिटल प्रमाण पत्र/कार्ड निकालना, शेयर व सुरक्षित रखना। / Fetch digital docs/IDs, share & store safely.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="35"><div class="service-icon icon-green">☁️</div><h3>35. Google Drive में दस्तावेज़ सेव करना</h3><small class="en-sub">Save & Organize All Documents in Google Drive</small><p>कागज़ात/PDF/फ़ोटो को Drive फ़ोल्डर में व्यवस्थित सेव करना। / Save scans, PDFs & photos in Drive folders.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="36"><div class="service-icon icon-orange">🌾</div><h3>36. फ़ार्मर रजिस्ट्रेशन व e-KYC</h3><small class="en-sub">Farmer Registration & Farmer Registry e-KYC</small><p>किसान पंजीकरण व e-KYC सत्यापन। / Farmer registration & registry e-KYC verification.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card" data-id="37"><div class="service-icon icon-pink">💼</div><h3>37. योजनाएँ व ऋण (PM-KISAN, MYSY, विश्वकर्मा, महिला ऋण, SSO व OTR)</h3><small class="en-sub">PM-KISAN Start, MYSY, Vishwakarma, Women Loan, SSO & OTR</small><p>किसान सम्मान निधि प्रारंभ, MYSY, विश्वकर्मा, बिना गारंटी महिला ऋण, SSO ID व OTR। / PM-KISAN start, MYSY, Vishwakarma, collateral-free women loan, SSO & OTR.</p><span class="card-open-popup-btn">विवरण व दस्तावेज़ देखें / Details & Docs →</span></article>
-          <article class="service-card service-card-highlight" data-id="38"><div class="service-icon icon-white">🏛️</div><h3>38. ई-मित्र सेवा (150 सेवाएँ / 150 E-Mitra Services)</h3><small class="en-sub">E-Mitra Services (150 Services with Details & Docs)</small><p>150 ई-मित्र सेवाओं की सूची—टिक करते ही विवरण व ज़रूरी दस्तावेज़ खुलेंगे। / 150 E-Mitra services—click any item to view description & required docs.</p><span class="card-open-popup-btn">150 ई-मित्र सेवाएँ खोलें / Open 150 E-Mitra Services →</span></article>
+          <article class="service-card" data-id="33"><div class="service-icon icon-blue">🏦</div><h3>33. EPFO सेवाएँ (PF / UAN / KYC / Claim)</h3><small class="en-sub">EPFO Services (UAN, KYC, Passbook, Claim & Transfer)</small><p>UAN एक्टिवेशन, KYC, पासबुक, निकासी/क्लेम व ट्रांसफ़र। / UAN activation, KYC, passbook, claim & transfer.</p><span class="card-channel-badge">CSC / EPFO Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=EPFO#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="34"><div class="service-icon icon-purple">📱</div><h3>34. DigiLocker सेवाएँ</h3><small class="en-sub">DigiLocker Digital Document Services</small><p>डिजिटल प्रमाण पत्र/कार्ड निकालना, शेयर व सुरक्षित रखना। / Fetch digital docs/IDs, share & store safely.</p><span class="card-channel-badge">Center Digital Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=DigiLocker#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="35"><div class="service-icon icon-green">☁️</div><h3>35. Google Drive में दस्तावेज़ सेव करना</h3><small class="en-sub">Save & Organize All Documents in Google Drive</small><p>कागज़ात/PDF/फ़ोटो को Drive फ़ोल्डर में व्यवस्थित सेव करना। / Save scans, PDFs & photos in Drive folders.</p><span class="card-channel-badge">Center Archive Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Google%20Drive#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="36"><div class="service-icon icon-orange">🌾</div><h3>36. फ़ार्मर रजिस्ट्रेशन व e-KYC</h3><small class="en-sub">Farmer Registration & Farmer Registry e-KYC</small><p>किसान पंजीकरण व e-KYC सत्यापन। / Farmer registration & registry e-KYC verification.</p><span class="card-channel-badge">e-Mitra / AgriStack</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Farmer%20Registry#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card" data-id="37"><div class="service-icon icon-pink">💼</div><h3>37. योजनाएँ व ऋण (PM-KISAN, MYSY, विश्वकर्मा, महिला ऋण, SSO व OTR)</h3><small class="en-sub">PM-KISAN Start, MYSY, Vishwakarma, Women Loan, SSO & OTR</small><p>किसान सम्मान निधि प्रारंभ, MYSY, विश्वकर्मा, बिना गारंटी महिला ऋण, SSO ID व OTR। / PM-KISAN start, MYSY, Vishwakarma, collateral-free women loan, SSO & OTR.</p><span class="card-channel-badge">e-Mitra & CSC</span><div class="card-footer-actions"><span class="card-open-popup-btn">विवरण, प्रक्रिया व दस्तावेज़ देखें →</span><a class="card-rate-link" href="rate-list.html?service=Schemes%20Loans#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
+          <article class="service-card service-card-highlight" data-id="38"><div class="service-icon icon-white">🏛️</div><h3>38. ई-मित्र सेवा (150 सेवाएँ / 150 E-Mitra Services)</h3><small class="en-sub">E-Mitra Services (150 Services with Details & Docs)</small><p>150 ई-मित्र सेवाओं की सूची—टिक करते ही विवरण व ज़रूरी दस्तावेज़ खुलेंगे। / 150 E-Mitra services—click any item to view description & required docs.</p><span class="card-channel-badge">e-Mitra 150 Desk</span><div class="card-footer-actions"><span class="card-open-popup-btn">150 ई-मित्र सेवाएँ खोलें / Open 150 E-Mitra Services →</span><a class="card-rate-link" href="rate-list.html?service=E-Mitra%20150#rate-list" onclick="event.stopPropagation()">इसकी रेट देखें / Rate List में जानें →</a></div></article>
         </div>
 
-        <p class="service-note">नोट / Note: सभी सेवाएँ संबंधित विभाग/पोर्टल के नियमों, पात्रता और उपलब्धता के अनुसार प्रदान की जाती हैं। / All services are provided subject to respective department/portal rules, eligibility, and availability.</p>
+        <p class="service-note">नोट / Note: सभी सेवाएँ संबंधित विभाग/पोर्टल के नियमों, पात्रता और उपलब्धता के अनुसार प्रदान की जाती हैं। शुल्क की स्पष्ट जानकारी के लिए <strong>Rate List</strong> देखें। / All services are provided subject to respective department/portal rules, eligibility, and availability.</p>
       </div>
     </section>
   </main>
@@ -627,14 +775,29 @@
       </div>
 
       <div class="srv-popup-section">
-        <h3>सेवा का विवरण / Service Description (Hindi & English)</h3>
+        <h3>सेवा का विवरण व विशेषता / Description & Features</h3>
         <p id="popupDescHi"></p>
         <p id="popupDescEn"></p>
       </div>
 
       <div class="srv-popup-section">
+        <h3>कहाँ-कहाँ उपयोग होता है / Where It Is Used</h3>
+        <p id="popupUsage"></p>
+      </div>
+
+      <div class="srv-popup-section">
+        <h3>केंद्र से अधिकारी स्तर तक की प्रक्रिया / Step-by-Step Approval Levels</h3>
+        <ol class="srv-popup-steps" id="popupWorkflowList"></ol>
+      </div>
+
+      <div class="srv-popup-section">
         <h3>ज़रूरी दस्तावेज़ / Required Documents (Hindi & English)</h3>
         <ul class="srv-popup-docs" id="popupDocsList"></ul>
+      </div>
+
+      <div class="srv-rate-callout">
+        <strong>शुल्क / Rate की जानकारी Rate List में उपलब्ध है।</strong>
+        <a href="rate-list.html#rate-list" id="popupRateListLink" class="srv-rate-link-btn">इसकी रेट देखें / Rate List में जानें →</a>
       </div>
 
       <!-- 38th Service: 150 E-Mitra Services Picker + Individual Description & Docs -->
@@ -658,15 +821,17 @@
         <div class="emitra-selected-detail" id="popup150SelectedCard">
           <h4 id="sel150Title" style="margin: 0 0 6px; color: #102b55; font-size: 1.06rem;"></h4>
           <p id="sel150DescHi" style="margin: 0 0 6px; color: #334155; font-size: 0.96rem; line-height: 1.55;"></p>
-          <p id="sel150DescEn" style="margin: 0 0 10px; color: #1e293b; font-size: 0.94rem; line-height: 1.55;"></p>
-          <strong style="display: block; color: #102b55; font-size: 0.96rem; margin-bottom: 5px;">ज़रूरी दस्तावेज़ / Required Documents:</strong>
+          <p id="sel150DescEn" style="margin: 0 0 8px; color: #1e293b; font-size: 0.94rem; line-height: 1.55;"></p>
+          <p id="sel150Usage" style="margin: 0 0 8px; color: #0f3b82; font-size: 0.94rem; font-weight: 700;"></p>
+          <strong style="display: block; color: #102b55; font-size: 0.96rem; margin-bottom: 5px;">अधिकारी/स्तर प्रवाह व ज़रूरी दस्तावेज़:</strong>
+          <ol id="sel150StepsList" style="margin: 0 0 8px; padding-left: 18px; color: #334155; font-size: 0.92rem; line-height: 1.55;"></ol>
           <ul id="sel150DocsList" style="margin: 0; padding-left: 18px; color: #1e293b; font-size: 0.94rem; line-height: 1.55;"></ul>
         </div>
       </div>
 
       <div class="srv-popup-actions">
-        <a href="index.html#booking" id="popupBookAppointmentLink" class="btn btn-saffron">अपॉइंटमेंट बुक करें / Book Appointment →</a>
-        <a href="https://wa.me/9194687578488" id="popupWhatsAppLink" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp पर पूछें / Ask on WhatsApp</a>
+        <a href="index.html#booking" id="popupBookAppointmentLink" class="btn btn-saffron">📅 अपॉइंटमेंट बुक करें / Book Appointment →</a>
+        <a href="https://wa.me/919468578488" id="popupWhatsAppLink" target="_blank" rel="noopener noreferrer" class="btn btn-outline">💬 WhatsApp पर पूछें / Ask on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -844,45 +1009,52 @@
       { id: 150, hi: "आवेदन के बाद मार्गदर्शन व सहायता", en: "Post-Application Guidance", descHi: "आवेदन जमा होने के बाद आगे की प्रक्रिया व स्थिति के बारे में मार्गदर्शन दिया जाता है।", descEn: "Guidance on next steps and tracking after application.", docs: ["आवेदन रसीद/टोकन व सक्रिय मोबाइल नंबर / Application Receipt/Token & Active Mobile"] }
     ];
 
+    const DEFAULT_LEVELS = [
+      "स्तर 1 (ई-मित्र / CSC कियोस्क): ऑपरेटर द्वारा दस्तावेज़ जाँच, स्कैनिंग व ऑनलाइन टोकन/आवेदन दर्ज।",
+      "स्तर 2 (क्षेत्रीय / विभागीय जाँच): पटवारी / ग्राम विकास अधिकारी / संबंधित क्लर्क द्वारा तथ्यों का सत्यापन।",
+      "स्तर 3 (सक्षम अधिकारी): तहसीलदार / नायब तहसीलदार / SDO या विभाग के अनुमोदन अधिकारी द्वारा स्वीकृति।",
+      "स्तर 4 (प्रमाण व प्रिंट): स्वीकृति के बाद डिजिटल प्रमाण/रसीद केंद्र से प्राप्त व प्रिंट।"
+    ];
+
     const popupDetailsMap = {
-      1: { icon: "🪪", title: "1. आधार सेवाएँ व मार्गदर्शन", en: "Aadhaar Guidance & Status", descHi: "आधार नियमों, अपडेट प्रक्रिया, एनरोलमेंट/अपडेट स्टेटस जाँचने और सही केंद्र/पोर्टल मार्गदर्शन की जानकारी दी जाती है।", descEn: "Guidance on Aadhaar rules, document update process, status tracking, and official portal/center direction.", docs: ["पहचान व पते का मान्य प्रमाण / Valid Proof of Identity & Address", "पुरानी रसीद या विवरण / Old Receipt or Details (if available)", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
-      2: { icon: "📋", title: "2. नया पैन कार्ड आवेदन", en: "New PAN Card Application", descHi: "नए पैन कार्ड के लिए ऑनलाइन आवेदन फॉर्म भरने व दस्तावेज़ अपलोड करने में सहायता दी जाती है।", descEn: "Assistance with online New PAN application and document upload.", docs: ["पहचान, जन्मतिथि व पते का प्रमाण / Valid POI, DOB & POA", "2 पासपोर्ट साइज फ़ोटो / 2 Passport-Size Photos", "सक्रिय मोबाइल व ईमेल / Active Mobile & Email"] },
-      3: { icon: "✏️", title: "3. पैन कार्ड सुधार व रिप्रिंट", en: "PAN Correction & Reprint", descHi: "पैन कार्ड में सुधार (नाम, जन्मतिथि, फ़ोटो आदि) या रिप्रिंट आवेदन में मदद की जाती है।", descEn: "Help with PAN corrections or reprint application.", docs: ["मौजूदा पैन नंबर/कॉपी / Existing PAN Number/Copy", "सुधार का प्रमाण पत्र व फ़ोटो / Supporting Proof & Photo", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
-      4: { icon: "👨‍👩‍👧‍👦", title: "4. जन आधार नया पंजीकरण", en: "New Jan Aadhaar Registration", descHi: "नया जन आधार कार्ड व परिवार के सदस्यों का विवरण दर्ज करने में सहायता दी जाती है।", descEn: "New family Jan Aadhaar card and member registration.", docs: ["सदस्यों के पहचान, आयु व संबंध प्रमाण / Member ID, Age & Relation Proofs", "निवास प्रमाण व सक्रिय मोबाइल / Address Proof & Active Mobile"] },
-      5: { icon: "🔄", title: "5. जन आधार सदस्य व ई-केवाईसी", en: "Jan Aadhaar Update & e-KYC", descHi: "सदस्य जोड़ना/हटाना, बैंक/मोबाइल अपडेट व जन आधार e-KYC में सहायता दी जाती है।", descEn: "Member update, bank/mobile update, and Jan Aadhaar e-KYC.", docs: ["जन आधार नंबर / Jan Aadhaar Number", "संबंध/बैंक/सत्यापन दस्तावेज़ / Relation/Bank/Verification Docs", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
-      6: { icon: "🌾", title: "6. राशन कार्ड सेवाएँ", en: "Ration Card Services", descHi: "नया राशन कार्ड, सदस्य जोड़ना/हटाना व सुधार आवेदन में सहायता दी जाती है।", descEn: "New ration card, member update, and correction help.", docs: ["जन आधार कार्ड व परिवार विवरण / Jan Aadhaar & Family Details", "सदस्यों के पहचान प्रमाण व फ़ोटो / Member ID Proofs & Photos", "निवास प्रमाण / Address Proof"] },
-      7: { icon: "🥗", title: "7. खाद्य सुरक्षा (NFSA) सेवाएँ", en: "NFSA Food Security Application", descHi: "खाद्य सुरक्षा योजना आवेदन, पात्रता व स्टेटस जाँचने में मदद की जाती है।", descEn: "NFSA food security application, eligibility & status.", docs: ["जन आधार व राशन कार्ड विवरण / Jan Aadhaar & Ration Card Info", "पात्रता प्रमाण व सक्रिय मोबाइल / Eligibility Proof & Active Mobile"] },
-      8: { icon: "🏡", title: "8. मूल निवास प्रमाण पत्र", en: "Domicile / Bonafide Certificate", descHi: "राजस्थान मूल निवास प्रमाण पत्र का ऑनलाइन आवेदन तैयार करने में सहायता दी जाती है।", descEn: "Rajasthan domicile certificate online application help.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "निवास/अध्ययन/संपत्ति प्रमाण / Residence/Study/Property Proof", "फ़ोटो व सक्रिय मोबाइल / Photo & Active Mobile"] },
-      9: { icon: "📑", title: "9. जाति प्रमाण पत्र", en: "Caste Certificate (SC/ST/OBC/MBC/EWS)", descHi: "जाति प्रमाण पत्र आवेदन व स्टेटस जाँचने में सहायता दी जाती है।", descEn: "Caste certificate application and status check.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "श्रेणी/परिवार विवरण व प्रमाण / Category/Family Details & Proof", "फ़ोटो व सक्रिय मोबाइल / Photo & Active Mobile"] },
-      10: { icon: "💰", title: "10. आय प्रमाण पत्र", en: "Income Certificate", descHi: "पारिवारिक वार्षिक आय प्रमाण पत्र आवेदन में सहायता दी जाती है।", descEn: "Family annual income certificate application.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "आय स्रोत का विवरण/प्रमाण / Income Source Proof", "फ़ोटो व सक्रिय मोबाइल / Photo & Active Mobile"] },
-      11: { icon: "👶", title: "11. जन्म व मृत्यु प्रमाण पत्र", en: "Birth & Death Certificate", descHi: "जन्म या मृत्यु प्रमाण पत्र पंजीकरण व स्टेटस में सहायता दी जाती है।", descEn: "Birth or death certificate registration and status.", docs: ["अस्पताल/घटना प्रमाण व विवरण / Hospital/Event Proof & Details", "पहचान प्रमाण, पता व मोबाइल / ID Proof, Address & Active Mobile"] },
-      12: { icon: "💍", title: "12. विवाह पंजीकरण", en: "Marriage Certificate Registration", descHi: "विवाह प्रमाण पत्र के ऑनलाइन पंजीकरण में सहायता दी जाती है।", descEn: "Online marriage certificate registration assistance.", docs: ["वर-वधू के पहचान, आयु व पता प्रमाण / Bride & Groom ID, Age & Address Proofs", "विवाह प्रमाण, फ़ोटो व गवाह विवरण / Marriage Proof, Photos & Witness Info"] },
-      13: { icon: "👵", title: "13. सामाजिक सुरक्षा पेंशन", en: "Social Security Pension & Verification", descHi: "पेंशन आवेदन व वार्षिक भौतिक सत्यापन में मदद की जाती है।", descEn: "Pension application and annual physical verification.", docs: ["जन आधार व पेंशन विवरण / Jan Aadhaar & Pension Details", "पात्रता प्रमाण, बैंक व मोबाइल / Eligibility Proof, Bank & Active Mobile"] },
-      14: { icon: "🎓", title: "14. छात्रवृत्ति (Scholarship)", en: "Scholarship Form & Renewal", descHi: "छात्रवृत्ति नए फॉर्म या रिन्यूअल आवेदन में सहायता दी जाती है।", descEn: "New scholarship application and renewal support.", docs: ["जन आधार, मूल निवास व जाति/आय प्रमाण / Jan Aadhaar, Domicile & Certificates", "मार्कशीट, फ़ीस रसीद, फ़ोटो व बैंक / Marksheet, Fee Receipt, Photo & Bank"] },
-      15: { icon: "🏛️", title: "15. सरकारी योजनाएँ", en: "Government Schemes & Eligibility", descHi: "सरकारी योजनाओं की पात्रता व आवेदन में मार्गदर्शन दिया जाता है।", descEn: "Government schemes eligibility check and apply.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "योजना अनुसार दस्तावेज़ व मोबाइल / Scheme Docs & Active Mobile"] },
-      16: { icon: "🏥", title: "16. आयुष्मान / स्वास्थ्य योजना", en: "Ayushman Bharat / Health Scheme", descHi: "आयुष्मान व स्वास्थ्य योजना जानकारी व स्टेटस में मदद की जाती है।", descEn: "Health scheme information and status check.", docs: ["जन आधार व लाभार्थी विवरण / Jan Aadhaar & Beneficiary Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
-      17: { icon: "🌱", title: "17. किसान योजनाएँ (PM-KISAN)", en: "Farmer Schemes & e-KYC", descHi: "PM-KISAN स्टेटस, e-KYC व कृषि योजना सहायता दी जाती है।", descEn: "PM-KISAN status, e-KYC, and farmer scheme help.", docs: ["जन आधार व किसान विवरण / Jan Aadhaar & Farmer Details", "भूमि विवरण, बैंक व सक्रिय मोबाइल / Land Record, Bank & Active Mobile"] },
-      18: { icon: "⚡", title: "18. बिजली बिल व कनेक्शन", en: "Electricity Bill & Connection (JVVNL)", descHi: "बिजली बिल भुगतान, रसीद व नया कनेक्शन आवेदन में सहायता दी जाती है।", descEn: "Bill payment, receipt print, and connection help.", docs: ["बिजली बिल / K-Number / Bill Copy or K-Number", "कनेक्शन हेतु पहचान/पता/स्थल प्रमाण / ID, Address & Premises Proof (if new)"] },
-      19: { icon: "💧", title: "19. पानी बिल व कनेक्शन", en: "Water Bill & Connection (PHED)", descHi: "पानी बिल जमा करना, रसीद व जल कनेक्शन में मदद की जाती है।", descEn: "Water bill payment, receipt, and connection help.", docs: ["पानी बिल / कंज्यूमर नंबर / Water Bill or Consumer No.", "पहचान/पता प्रमाण व मोबाइल / ID/Address Proof & Active Mobile"] },
-      20: { icon: "📝", title: "20. भर्ती, परीक्षा व एडमिशन फॉर्म", en: "Recruitment, Exam & Admission Forms", descHi: "भर्ती, परीक्षा व एडमिशन फॉर्म भरने व दस्तावेज़ अपलोड में मदद की जाती है।", descEn: "Job, exam, and admission form filling and upload help.", docs: ["मार्कशीट, प्रमाण पत्र, फ़ोटो व हस्ताक्षर / Marksheets, Certificates, Photo & Signature", "पहचान/श्रेणी/मूल निवास, SSO व मोबाइल / ID/Category/Domicile, SSO & Mobile"] },
-      21: { icon: "🗳️", title: "21. मतदाता पहचान पत्र (Voter ID)", en: "Voter ID / EPIC Services", descHi: "नया वोटर कार्ड, सुधार, शिफ्टिंग व स्टेटस में सहायता दी जाती है।", descEn: "New Voter ID, correction, shifting, and status check.", docs: ["आयु, पहचान व पता प्रमाण / Age, ID & Address Proof", "फ़ोटो व सक्रिय मोबाइल नंबर / Photo & Active Mobile"] },
-      22: { icon: "🚆", title: "22. ट्रेन टिकट बुकिंग (IRCTC)", en: "Train Ticket Booking (IRCTC)", descHi: "रेलवे टिकट बुकिंग, PNR स्टेटस व प्रिंट की सुविधा दी जाती है।", descEn: "Train ticket booking, PNR check, and ticket print.", docs: ["यात्रियों के नाम, आयु व लिंग / Passengers Name, Age & Gender", "यात्रा तारीख, स्टेशन व मोबाइल / Date, Stations & Active Mobile"] },
-      23: { icon: "🚌", title: "23. बस व फ़्लाइट टिकट", en: "Bus & Flight Ticket Booking", descHi: "बस व फ़्लाइट टिकट बुकिंग व रसीद निकालने में मदद की जाती है।", descEn: "Bus and flight ticket booking and receipt.", docs: ["यात्री का पूरा नाम (ID अनुसार) / Passenger Full Name (as per ID)", "यात्रा तारीख, मार्ग व मोबाइल / Date, Route & Active Mobile"] },
-      24: { icon: "🛂", title: "24. पासपोर्ट व PSK अपॉइंटमेंट", en: "Passport Application & PSK Slot", descHi: "नया पासपोर्ट/रिन्यूअल फॉर्म व PSK अपॉइंटमेंट में मदद की जाती है।", descEn: "Passport application and PSK appointment help.", docs: ["पहचान, जन्मतिथि व पता प्रमाण / ID, DOB & Address Proofs", "पुराना पासपोर्ट (रिन्यूअल पर) / Old Passport (if renewal)", "सक्रिय मोबाइल व ईमेल / Active Mobile & Email"] },
-      25: { icon: "🧾", title: "25. ITR फाइलिंग व टैक्स सहायता", en: "ITR Filing & Tax Assistance", descHi: "आयकर रिटर्न (ITR) फाइलिंग व टैक्स मार्गदर्शन दिया जाता है।", descEn: "Income tax return filing and guidance.", docs: ["PAN, बैंक/ब्याज विवरण व आय/टैक्स दस्तावेज़ / PAN, Bank/Interest & Income/Tax Docs", "पैन से लिंक मोबाइल व ईमेल / PAN-Linked Mobile & Email"] },
-      26: { icon: "📊", title: "26. GST पंजीकरण व रिटर्न", en: "GST Registration & Return Help", descHi: "नया GST पंजीकरण व रिटर्न मार्गदर्शन दिया जाता है।", descEn: "New GST registration and return guidance.", docs: ["PAN, पहचान/पता व व्यापार स्थल प्रमाण / PAN, ID/Address & Premises Proof", "बैंक विवरण, मोबाइल व ईमेल / Bank Info, Mobile & Email"] },
-      27: { icon: "🏭", title: "27. उद्यम (MSME) पंजीकरण", en: "Udyam / MSME Registration", descHi: "Udyam / MSME सर्टिफिकेट पंजीकरण में सहायता दी जाती है।", descEn: "MSME / Udyam registration certificate help.", docs: ["उद्यमी का PAN, ID व सक्रिय मोबाइल / Proprietor PAN, ID & Active Mobile", "व्यापार विवरण व बैंक खाता / Business Info & Bank Account"] },
-      28: { icon: "🍽️", title: "28. फूड लाइसेंस (FSSAI)", en: "FSSAI Food Licence & Registration", descHi: "FSSAI फूड लाइसेंस आवेदन व रिन्यूअल में सहायता दी जाती है।", descEn: "FSSAI food licence application and renewal.", docs: ["पहचान प्रमाण, फ़ोटो व खाद्य व्यापार विवरण / ID Proof, Photo & Food Business Info", "स्थल विवरण, मोबाइल व ईमेल / Premises Info, Mobile & Email"] },
-      29: { icon: "📄", title: "29. ई-स्टाम्प, एग्रीमेंट व शपथ पत्र", en: "e-Stamp, Rent Agreement & Affidavit", descHi: "ई-स्टाम्प, रेंट एग्रीमेंट व शपथ पत्र में सहायता दी जाती है।", descEn: "e-Stamp, rent agreement, and affidavit assistance.", docs: ["संबंधित पक्षों के पहचान व पता प्रमाण / Parties ID & Address Proofs", "विवरण व सक्रिय मोबाइल नंबर / Details & Active Mobile"] },
-      30: { icon: "🏦", title: "30. बैंकिंग, AEPS व मनी ट्रांसफर", en: "Banking, AEPS & Money Transfer", descHi: "AEPS, बैंकिंग सहायता व मनी ट्रांसफर की सुविधा दी जाती है।", descEn: "AEPS banking assistance and money transfer.", docs: ["ग्राहक का वैध ID व बैंक विवरण / Customer ID & Bank Info", "प्राप्तकर्ता विवरण व सक्रिय मोबाइल / Recipient Details & Active Mobile"] },
-      31: { icon: "🛣️", title: "31. FASTag व रिचार्ज सेवाएँ", en: "FASTag, Mobile & DTH Recharge", descHi: "FASTag, मोबाइल व DTH रिचार्ज तुरंत किए जाते हैं।", descEn: "Instant FASTag, mobile, and DTH recharge.", docs: ["वाहन RC/नंबर (FASTag हेतु) / Vehicle RC/No. (for FASTag)", "मोबाइल या DTH नंबर / Mobile or DTH Number"] },
-      32: { icon: "🖨️", title: "32. प्रिंट, स्कैन, PVC व लेमिनेशन", en: "Print, Scan, PVC Card & Lamination", descHi: "प्रिंट, स्कैन, फ़ोटो कॉपी, PVC कार्ड व लेमिनेशन की सुविधा दी जाती है।", descEn: "Print, scan, photocopy, PVC card, and lamination.", docs: ["मूल दस्तावेज़ या स्पष्ट PDF/फ़ोटो / Original Document or Clear PDF/Photo", "आवश्यक प्रतियों की संख्या / Required Number of Copies"] },
-      33: { icon: "🏦", title: "33. EPFO सेवाएँ (PF / UAN / KYC / Claim)", en: "EPFO Services (UAN, KYC, Passbook, Claim & Transfer)", descHi: "EPFO पर UAN एक्टिवेशन, आधार/पैन/बैंक KYC, पासबुक व बैलेंस, PF निकासी/एडवांस/पेंशन क्लेम, ई-नॉमिनेशन व PF ट्रांसफ़र में पूरी सहायता दी जाती है।", descEn: "Complete support for UAN activation, KYC, passbook & balance, PF withdrawal/advance/pension claims, e-nomination, and PF transfer.", docs: ["UAN नंबर या PF विवरण / UAN Number or PF Details", "PAN, बैंक पासबुक/कैंसल चेक व पहचान प्रमाण / PAN, Bank Passbook/Cheque & ID Proof", "UAN से लिंक सक्रिय मोबाइल व सेवा विवरण / UAN-Linked Mobile & Service Details"] },
-      34: { icon: "📱", title: "34. DigiLocker सेवाएँ", en: "DigiLocker Digital Document Services", descHi: "DigiLocker से मार्कशीट, सर्टिफिकेट, DL, RC, पैन या अन्य डिजिटल दस्तावेज़ निकालना, साझा करना व सुरक्षित रखना।", descEn: "Fetching, sharing, and storing digital certificates, DL, RC, PAN, and marksheets via DigiLocker.", docs: ["पहचान विवरण व जारीकर्ता दस्तावेज़ नंबर / ID Details & Issuing Document Numbers", "सक्रिय मोबाइल नंबर (OTP हेतु) / Active Mobile Number (for OTP)"] },
-      35: { icon: "☁️", title: "35. Google Drive में दस्तावेज़ सेव करना", en: "Save & Organize All Documents in Google Drive", descHi: "सभी कागज़ात, प्रमाण पत्र, फ़ोटो व PDF को साफ़ स्कैन करके आपके Google Drive फ़ोल्डर में व्यवस्थित सेव किया जाता है।", descEn: "Scanning and saving documents, certificates, photos, and PDFs into organized Google Drive folders.", docs: ["सेव करने योग्य मूल दस्तावेज़/फ़ाइलें / Original Documents or Files to Save", "Google / Gmail खाता व लॉगिन पहुँच / Google / Gmail Account & Access", "फ़ोल्डर व फ़ाइल नाम विवरण / Folder & File Naming Details"] },
-      36: { icon: "🌾", title: "36. फ़ार्मर रजिस्ट्रेशन व e-KYC", en: "Farmer Registration & Farmer Registry e-KYC", descHi: "किसान का फ़ार्मर रजिस्ट्रेशन (AgriStack), भूमि विवरण लिंकिंग और फ़ार्मर e-KYC सत्यापन व स्टेटस जाँच में सहायता दी जाती है।", descEn: "Assistance with Farmer Registration (AgriStack), land record linking, and Farmer Registry e-KYC verification.", docs: ["किसान पहचान प्रमाण व जन आधार कार्ड / Farmer ID Proof & Jan Aadhaar Card", "भूमि विवरण (जमाबंदी / खसरा नकल) / Land Record (Jamabandi / Khasra Nakal)", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
-      37: { icon: "💼", title: "37. योजनाएँ व ऋण (PM-KISAN, MYSY, विश्वकर्मा, महिला ऋण, SSO व OTR)", en: "PM-KISAN Start, MYSY, Vishwakarma, Women Loan, SSO & OTR", descHi: "किसान सम्मान निधि प्रारंभ, मुख्यमंत्री युवा स्वरोज़गार योजना (MYSY), पीएम विश्वकर्मा योजना, महिला सशक्तिकरण व बिना गारंटी ऋण आवेदन मार्गदर्शन, राजस्थान SSO ID बनाना और OTR फॉर्म भरने में सहायता दी जाती है।", descEn: "Support for starting PM-KISAN, MYSY youth self-employment, PM Vishwakarma, women empowerment & eligible collateral-free loan guidance, Rajasthan SSO ID creation, and OTR form filling.", docs: ["पहचान, मूल निवास, जाति/आय, मार्कशीट व जन आधार / ID, Domicile, Certificates, Marksheets & Jan Aadhaar", "भूमि/व्यापार/ट्रेड/बैंक विवरण व फ़ोटो/हस्ताक्षर / Land/Business/Trade/Bank Info & Photo/Signature", "SSO/ईमेल व सक्रिय मोबाइल नंबर / SSO/Email & Active Mobile Number"] },
-      38: { icon: "🏛️", title: "38. ई-मित्र सेवा (150 सेवाएँ / 150 E-Mitra Services)", en: "E-Mitra Services (150 Services with Details & Docs)", descHi: "यहाँ 150 ई-मित्र सेवाओं की सूची दी गई है (जो पहले की सेवाओं से अलग हैं)। नीचे किसी भी सेवा पर टिक करते ही उसी सेवा का पूरा विवरण और ज़रूरी दस्तावेज़ दिखेंगे।", descEn: "List of 150 E-Mitra services (distinct from earlier cards). Click any service below to view its description and required documents.", docs: ["संबंधित सेवा के अनुसार पहचान/जन आधार/भूमि/शिक्षा/व्यापार दस्तावेज़ / Service-Specific ID, Jan Aadhaar, Land, Education, or Business Docs", "सक्रिय मोबाइल नंबर / Active Mobile Number"] }
+      1: { icon: "🪪", title: "1. आधार सेवाएँ व मार्गदर्शन", en: "Aadhaar Guidance & Status", rateSlug: "Aadhaar%20Guidance", usage: "बैंक खाता, सिम, स्कूल एडमिशन, सब्सिडी, पेंशन व सरकारी पहचान में उपयोगी।", levels: ["स्तर 1 (केंद्र): विवरण व पुराने रिकॉर्ड का मिलान।", "स्तर 2 (UIDAI/Enrollment Center): बायोमेट्रिक/अपडेट अनुरोध।", "स्तर 3 (Backend Verification): डेटा सत्यापन व CIDRL प्रोसेस।", "स्तर 4 (जारी/अपडेट): स्टेटस ट्रैकिंग व केंद्र से मार्गदर्शन।"], descHi: "आधार नियमों, अपडेट प्रक्रिया, एनरोलमेंट/अपडेट स्टेटस जाँचने और सही केंद्र/पोर्टल मार्गदर्शन की जानकारी दी जाती है।", descEn: "Guidance on Aadhaar rules, document update process, status tracking, and official portal/center direction.", docs: ["पहचान व पते का मान्य प्रमाण / Valid Proof of Identity & Address", "पुरानी रसीद या विवरण / Old Receipt or Details (if available)", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      2: { icon: "📋", title: "2. नया पैन कार्ड आवेदन", en: "New PAN Card Application", rateSlug: "New%20PAN%20Card", usage: "बैंक खाता, ITR, GST, लोन, निवेश व कर पहचान के लिए अनिवार्य।", levels: ["स्तर 1 (CSC कियोस्क): Form 49A/ऑनलाइन आवेदन व दस्तावेज़ अपलोड।", "स्तर 2 (NSDL/UTIITSL): विवरण व फ़ोटो/हस्ताक्षर मिलान।", "स्तर 3 (आयकर विभाग डेटाबेस): डुप्लीकेट व पैन आवंटन जाँच।", "स्तर 4 (जारी): ई-पैन व फिजिकल कार्ड डिस्पैच।"], descHi: "नए पैन कार्ड के लिए ऑनलाइन आवेदन फॉर्म भरने व दस्तावेज़ अपलोड करने में सहायता दी जाती है।", descEn: "Assistance with online New PAN application and document upload.", docs: ["पहचान, जन्मतिथि व पते का प्रमाण / Valid POI, DOB & POA", "2 पासपोर्ट साइज फ़ोटो / 2 Passport-Size Photos", "सक्रिय मोबाइल व ईमेल / Active Mobile & Email"] },
+      3: { icon: "✏️", title: "3. पैन कार्ड सुधार व रिप्रिंट", en: "PAN Correction & Reprint", rateSlug: "PAN%20Correction", usage: "नाम, जन्मतिथि, फ़ोटो मिलान या खोए/पुराने पैन कार्ड के नवीनीकरण में।", levels: ["स्तर 1 (CSC कियोस्क): सुधार/रिप्रिंट अनुरोध व प्रमाण अपलोड।", "स्तर 2 (CRA प्रोसेसिंग): पुराने रिकॉर्ड से मिलान।", "स्तर 3 (विभागीय सत्यापन): अनुमोदन व अपडेट।", "स्तर 4 (जारी): अपडेटेड ई-पैन व रिप्रिंट।"], descHi: "पैन कार्ड में सुधार (नाम, जन्मतिथि, फ़ोटो आदि) या रिप्रिंट आवेदन में मदद की जाती है।", descEn: "Help with PAN corrections or reprint application.", docs: ["मौजूदा पैन नंबर/कॉपी / Existing PAN Number/Copy", "सुधार का प्रमाण पत्र व फ़ोटो / Supporting Proof & Photo", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      4: { icon: "👨‍👩‍👧‍👦", title: "4. जन आधार नया पंजीकरण", en: "New Jan Aadhaar Registration", rateSlug: "Jan%20Aadhaar%20Registration", usage: "राजस्थान की सभी कल्याणकारी योजनाओं, छात्रवृत्ति, राशन व DBT में आधार स्तंभ।", levels: DEFAULT_LEVELS, descHi: "नया जन आधार कार्ड व परिवार के सदस्यों का विवरण दर्ज करने में सहायता दी जाती है।", descEn: "New family Jan Aadhaar card and member registration.", docs: ["सदस्यों के पहचान, आयु व संबंध प्रमाण / Member ID, Age & Relation Proofs", "निवास प्रमाण व सक्रिय मोबाइल / Address Proof & Active Mobile"] },
+      5: { icon: "🔄", title: "5. जन आधार सदस्य व ई-केवाईसी", en: "Jan Aadhaar Update & e-KYC", rateSlug: "Jan%20Aadhaar%20Update", usage: "परिवार में नए सदस्य जोड़ने, बैंक/मोबाइल बदलने व योजना पात्रता बनाए रखने में।", levels: DEFAULT_LEVELS, descHi: "सदस्य जोड़ना/हटाना, बैंक/मोबाइल अपडेट व जन आधार e-KYC में सहायता दी जाती है।", descEn: "Member update, bank/mobile update, and Jan Aadhaar e-KYC.", docs: ["जन आधार नंबर / Jan Aadhaar Number", "संबंध/बैंक/सत्यापन दस्तावेज़ / Relation/Bank/Verification Docs", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      6: { icon: "🌾", title: "6. राशन कार्ड सेवाएँ", en: "Ration Card Services", rateSlug: "Ration%20Card", usage: "खाद्य सुरक्षा, पहचान प्रमाण व परिवार के सदस्य विवरण हेतु।", levels: ["स्तर 1 (ई-मित्र कियोस्क): आवेदन व जन आधार लिंकिंग।", "स्तर 2 (प्रवर्तन/निरीक्षक): क्षेत्रीय सत्यापन।", "स्तर 3 (DSO/प्रभारी अधिकारी): स्वीकृति।", "स्तर 4 (जारी): राशन कार्ड अपडेट व प्रिंट।"], descHi: "नया राशन कार्ड, सदस्य जोड़ना/हटाना व सुधार आवेदन में सहायता दी जाती है।", descEn: "New ration card, member update, and correction help.", docs: ["जन आधार कार्ड व परिवार विवरण / Jan Aadhaar & Family Details", "सदस्यों के पहचान प्रमाण व फ़ोटो / Member ID Proofs & Photos", "निवास प्रमाण / Address Proof"] },
+      7: { icon: "🥗", title: "7. खाद्य सुरक्षा (NFSA) सेवाएँ", en: "NFSA Food Security Application", rateSlug: "NFSA", usage: "रियायती राशन व पात्र परिवारों की सूची में शामिल होने हेतु।", levels: ["स्तर 1 (ई-मित्र कियोस्क): पात्रता जाँच व फॉर्म दर्ज।", "स्तर 2 (ब्लॉक/तहसील टीम): घर/दस्तावेज़ सत्यापन।", "स्तर 3 (SDO/DSO): अनुमोदन।", "स्तर 4 (जारी): NFSA स्टेटस व वितरण।"], descHi: "खाद्य सुरक्षा योजना आवेदन, पात्रता व स्टेटस जाँचने में मदद की जाती है।", descEn: "NFSA food security application, eligibility & status.", docs: ["जन आधार व राशन कार्ड विवरण / Jan Aadhaar & Ration Card Info", "पात्रता प्रमाण व सक्रिय मोबाइल / Eligibility Proof & Active Mobile"] },
+      8: { icon: "🏡", title: "8. मूल निवास प्रमाण पत्र", en: "Domicile / Bonafide Certificate", rateSlug: "Domicile%20Certificate", usage: "भर्ती परीक्षा, कॉलेज प्रवेश, छात्रवृत्ति व कोटा लाभों में अनिवार्य।", levels: ["स्तर 1 (ई-मित्र कियोस्क): ऑनलाइन आवेदन व प्रमाण अपलोड।", "स्तर 2 (पटवारी/संबंधित लिपिक): निवास रिपोर्ट।", "स्तर 3 (तहसीलदार/नायब तहसीलदार): डिजिटल हस्ताक्षरित स्वीकृति।", "स्तर 4 (जारी): प्रमाण पत्र प्रिंट व QR सत्यापन।"], descHi: "राजस्थान मूल निवास प्रमाण पत्र का ऑनलाइन आवेदन तैयार करने में सहायता दी जाती है।", descEn: "Rajasthan domicile certificate online application help.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "निवास/अध्ययन/संपत्ति प्रमाण / Residence/Study/Property Proof", "फ़ोटो व सक्रिय मोबाइल / Photo & Active Mobile"] },
+      9: { icon: "📑", title: "9. जाति प्रमाण पत्र", en: "Caste Certificate (SC/ST/OBC/MBC/EWS)", rateSlug: "Caste%20Certificate", usage: "सरकारी नौकरियों, आरक्षण, प्रवेश व छात्रवृत्ति में अत्यंत आवश्यक।", levels: ["स्तर 1 (ई-मित्र कियोस्क): श्रेणी प्रमाण सहित आवेदन।", "स्तर 2 (पटवारी/तहसील कार्यालय): पारिवारिक व श्रेणी जाँच।", "स्तर 3 (तहसीलदार/SDO): स्वीकृति।", "स्तर 4 (जारी): डिजिटल जाति प्रमाण पत्र।"], descHi: "जाति प्रमाण पत्र आवेदन व स्टेटस जाँचने में सहायता दी जाती है।", descEn: "Caste certificate application and status check.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "श्रेणी/परिवार विवरण व प्रमाण / Category/Family Details & Proof", "फ़ोटो व सक्रिय मोबाइल / Photo & Active Mobile"] },
+      10: { icon: "💰", title: "10. आय प्रमाण पत्र", en: "Income Certificate", rateSlug: "Income%20Certificate", usage: "EWS, छात्रवृत्ति, पेंशन, आवास व अन्य आय-आधारित योजनाओं में।", levels: DEFAULT_LEVELS, descHi: "पारिवारिक वार्षिक आय प्रमाण पत्र आवेदन में सहायता दी जाती है।", descEn: "Family annual income certificate application.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "आय स्रोत का विवरण/प्रमाण / Income Source Proof", "फ़ोटो व सक्रिय मोबाइल / Photo & Active Mobile"] },
+      11: { icon: "👶", title: "11. जन्म व मृत्यु प्रमाण पत्र", en: "Birth & Death Certificate", rateSlug: "Birth%20Death%20Certificate", usage: "स्कूल प्रवेश, संपत्ति नामांतरण, बीमा क्लेम व कानूनी रिकॉर्ड में।", levels: ["स्तर 1 (ई-मित्र/अस्पताल रिकॉर्ड): पंजीकरण आवेदन।", "स्तर 2 (रजिस्ट्रार/कार्मिक): प्रविष्टि जाँच।", "स्तर 3 (तहसीलदार/आयुक्त): अनुमोदन।", "स्तर 4 (जारी): प्रमाण पत्र डाउनलोड व प्रिंट।"], descHi: "जन्म या मृत्यु प्रमाण पत्र पंजीकरण व स्टेटस में सहायता दी जाती है।", descEn: "Birth or death certificate registration and status.", docs: ["अस्पताल/घटना प्रमाण व विवरण / Hospital/Event Proof & Details", "पहचान प्रमाण, पता व मोबाइल / ID Proof, Address & Active Mobile"] },
+      12: { icon: "💍", title: "12. विवाह पंजीकरण", en: "Marriage Certificate Registration", rateSlug: "Marriage%20Certificate", usage: "पासपोर्ट, वीज़ा, बैंक नॉमिनी, बीमा व कानूनी प्रमाण हेतु।", levels: ["स्तर 1 (ई-मित्र कियोस्क): आवेदन व दस्तावेज़ अपलोड।", "स्तर 2 (पंजीयक कार्यालय): अभिलेख व गवाह जाँच।", "स्तर 3 (विवाह पंजीयक अधिकारी): स्वीकृति।", "स्तर 4 (जारी): पंजीकरण प्रमाण पत्र।"], descHi: "विवाह प्रमाण पत्र के ऑनलाइन पंजीकरण में सहायता दी जाती है।", descEn: "Online marriage certificate registration assistance.", docs: ["वर-वधू के पहचान, आयु व पता प्रमाण / Bride & Groom ID, Age & Address Proofs", "विवाह प्रमाण, फ़ोटो व गवाह विवरण / Marriage Proof, Photos & Witness Info"] },
+      13: { icon: "👵", title: "13. सामाजिक सुरक्षा पेंशन", en: "Social Security Pension & Verification", rateSlug: "Pension", usage: "वृद्धावस्था, विधवा व दिव्यांग पेंशन तथा वार्षिक सत्यापन हेतु।", levels: DEFAULT_LEVELS, descHi: "पेंशन आवेदन व वार्षिक भौतिक सत्यापन में मदद की जाती है।", descEn: "Pension application and annual physical verification.", docs: ["जन आधार व पेंशन विवरण / Jan Aadhaar & Pension Details", "पात्रता प्रमाण, बैंक व मोबाइल / Eligibility Proof, Bank & Active Mobile"] },
+      14: { icon: "🎓", title: "14. छात्रवृत्ति (Scholarship)", en: "Scholarship Form & Renewal", rateSlug: "Scholarship", usage: "स्कूल, कॉलेज व प्रोफ़ेशनल कोर्स की छात्रवृत्ति व रिन्यूअल में।", levels: ["स्तर 1 (ई-मित्र कियोस्क): आवेदन/रिन्यूअल फॉर्म।", "स्तर 2 (संस्थान/कॉलेज नोडल): उपस्थिति व फ़ीस सत्यापन।", "स्तर 3 (SJED/विभाग): पात्रता व बजट स्वीकृति।", "स्तर 4 (भुगतान): DBT खाते में राशि।"], descHi: "छात्रवृत्ति नए फॉर्म या रिन्यूअल आवेदन में सहायता दी जाती है।", descEn: "New scholarship application and renewal support.", docs: ["जन आधार, मूल निवास व जाति/आय प्रमाण / Jan Aadhaar, Domicile & Certificates", "मार्कशीट, फ़ीस रसीद, फ़ोटो व बैंक / Marksheet, Fee Receipt, Photo & Bank"] },
+      15: { icon: "🏛️", title: "15. सरकारी योजनाएँ", en: "Government Schemes & Eligibility", rateSlug: "Govt%20Schemes", usage: "पात्रता मिलान, आवेदन व लाभ ट्रैकिंग में।", levels: DEFAULT_LEVELS, descHi: "सरकारी योजनाओं की पात्रता व आवेदन में मार्गदर्शन दिया जाता है।", descEn: "Government schemes eligibility check and apply.", docs: ["जन आधार व पहचान प्रमाण / Jan Aadhaar & ID Proof", "योजना अनुसार दस्तावेज़ व मोबाइल / Scheme Docs & Active Mobile"] },
+      16: { icon: "🏥", title: "16. आयुष्मान / स्वास्थ्य योजना", en: "Ayushman Bharat / Health Scheme", rateSlug: "Health%20Scheme", usage: "सूचीबद्ध अस्पतालों में कैशलेस/सहायता उपचार हेतु।", levels: DEFAULT_LEVELS, descHi: "आयुष्मान व स्वास्थ्य योजना जानकारी व स्टेटस में मदद की जाती है।", descEn: "Health scheme information and status check.", docs: ["जन आधार व लाभार्थी विवरण / Jan Aadhaar & Beneficiary Info", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      17: { icon: "🌱", title: "17. किसान योजनाएँ (PM-KISAN)", en: "Farmer Schemes & e-KYC", rateSlug: "PM-KISAN", usage: "किसान सम्मान निधि, e-KYC, भूमि लिंकिंग व किस्त जाँच में।", levels: DEFAULT_LEVELS, descHi: "PM-KISAN स्टेटस, e-KYC व कृषि योजना सहायता दी जाती है।", descEn: "PM-KISAN status, e-KYC, and farmer scheme help.", docs: ["जन आधार व किसान विवरण / Jan Aadhaar & Farmer Details", "भूमि विवरण, बैंक व सक्रिय मोबाइल / Land Record, Bank & Active Mobile"] },
+      18: { icon: "⚡", title: "18. बिजली बिल व कनेक्शन", en: "Electricity Bill & Connection (JVVNL)", rateSlug: "Electricity%20Bill", usage: "घरेलू/व्यावसायिक बिजली बिल भुगतान, रसीद व नए कनेक्शन में।", levels: DEFAULT_LEVELS, descHi: "बिजली बिल भुगतान, रसीद व नया कनेक्शन आवेदन में सहायता दी जाती है।", descEn: "Bill payment, receipt print, and connection help.", docs: ["बिजली बिल / K-Number / Bill Copy or K-Number", "कनेक्शन हेतु पहचान/पता/स्थल प्रमाण / ID, Address & Premises Proof (if new)"] },
+      19: { icon: "💧", title: "19. पानी बिल व कनेक्शन", en: "Water Bill & Connection (PHED)", rateSlug: "Water%20Bill", usage: "पानी बिल जमा करने, रसीद व जल कनेक्शन में।", levels: DEFAULT_LEVELS, descHi: "पानी बिल जमा करना, रसीद व जल कनेक्शन में मदद की जाती है।", descEn: "Water bill payment, receipt, and connection help.", docs: ["पानी बिल / कंज्यूमर नंबर / Water Bill or Consumer No.", "पहचान/पता प्रमाण व मोबाइल / ID/Address Proof & Active Mobile"] },
+      20: { icon: "📝", title: "20. भर्ती, परीक्षा व एडमिशन फॉर्म", en: "Recruitment, Exam & Admission Forms", rateSlug: "Exam%20Forms", usage: "सरकारी भर्ती, प्रवेश परीक्षा व कॉलेज फॉर्म में।", levels: ["स्तर 1 (केंद्र): दस्तावेज़ साइज व फॉर्म एंट्री।", "स्तर 2 (शुल्क भुगतान): रसीद जनरेशन।", "स्तर 3 (भर्ती/संस्था बोर्ड): स्क्रूटनी व एडमिट कार्ड।", "स्तर 4 (अंतिम): प्रिंट व रिकॉर्ड।"], descHi: "भर्ती, परीक्षा व एडमिशन फॉर्म भरने व दस्तावेज़ अपलोड में मदद की जाती है।", descEn: "Job, exam, and admission form filling and upload help.", docs: ["मार्कशीट, प्रमाण पत्र, फ़ोटो व हस्ताक्षर / Marksheets, Certificates, Photo & Signature", "पहचान/श्रेणी/मूल निवास, SSO व मोबाइल / ID/Category/Domicile, SSO & Mobile"] },
+      21: { icon: "🗳️", title: "21. मतदाता पहचान पत्र (Voter ID)", en: "Voter ID / EPIC Services", rateSlug: "Voter%20ID", usage: "मतदान अधिकार व पते के प्रमाण हेतु।", levels: DEFAULT_LEVELS, descHi: "नया वोटर कार्ड, सुधार, शिफ्टिंग व स्टेटस में सहायता दी जाती है।", descEn: "New Voter ID, correction, shifting, and status check.", docs: ["आयु, पहचान व पता प्रमाण / Age, ID & Address Proof", "फ़ोटो व सक्रिय मोबाइल नंबर / Photo & Active Mobile"] },
+      22: { icon: "🚆", title: "22. ट्रेन टिकट बुकिंग (IRCTC)", en: "Train Ticket Booking (IRCTC)", rateSlug: "IRCTC%20Ticket", usage: "रेल यात्रा आरक्षण, PNR जाँच व प्रिंट में।", levels: DEFAULT_LEVELS, descHi: "रेलवे टिकट बुकिंग, PNR स्टेटस व प्रिंट की सुविधा दी जाती है।", descEn: "Train ticket booking, PNR check, and ticket print.", docs: ["यात्रियों के नाम, आयु व लिंग / Passengers Name, Age & Gender", "यात्रा तारीख, स्टेशन व मोबाइल / Date, Stations & Active Mobile"] },
+      23: { icon: "🚌", title: "23. बस व फ़्लाइट टिकट", en: "Bus & Flight Ticket Booking", rateSlug: "Bus%20Flight%20Ticket", usage: "अंतरराज्यीय बस व हवाई यात्रा बुकिंग में।", levels: DEFAULT_LEVELS, descHi: "बस व फ़्लाइट टिकट बुकिंग व रसीद निकालने में मदद की जाती है।", descEn: "Bus and flight ticket booking and receipt.", docs: ["यात्री का पूरा नाम (ID अनुसार) / Passenger Full Name (as per ID)", "यात्रा तारीख, मार्ग व मोबाइल / Date, Route & Active Mobile"] },
+      24: { icon: "🛂", title: "24. पासपोर्ट व PSK अपॉइंटमेंट", en: "Passport Application & PSK Slot", rateSlug: "Passport%20PSK", usage: "अंतरराष्ट्रीय यात्रा व पहचान हेतु।", levels: DEFAULT_LEVELS, descHi: "नया पासपोर्ट/रिन्यूअल फॉर्म व PSK अपॉइंटमेंट में मदद की जाती है।", descEn: "Passport application and PSK appointment help.", docs: ["पहचान, जन्मतिथि व पता प्रमाण / ID, DOB & Address Proofs", "पुराना पासपोर्ट (रिन्यूअल पर) / Old Passport (if renewal)", "सक्रिय मोबाइल व ईमेल / Active Mobile & Email"] },
+      25: { icon: "🧾", title: "25. ITR फाइलिंग व टैक्स सहायता", en: "ITR Filing & Tax Assistance", rateSlug: "ITR%20Filing", usage: "लोन, वीज़ा, टेंडर व वार्षिक आय रिकॉर्ड में।", levels: DEFAULT_LEVELS, descHi: "आयकर रिटर्न (ITR) फाइलिंग व टैक्स मार्गदर्शन दिया जाता है।", descEn: "Income tax return filing and guidance.", docs: ["PAN, बैंक/ब्याज विवरण व आय/टैक्स दस्तावेज़ / PAN, Bank/Interest & Income/Tax Docs", "पैन से लिंक मोबाइल व ईमेल / PAN-Linked Mobile & Email"] },
+      26: { icon: "📊", title: "26. GST पंजीकरण व रिटर्न", en: "GST Registration & Return Help", rateSlug: "GST%20Registration", usage: "व्यापारिक बिलिंग व कर अनुपालन हेतु।", levels: DEFAULT_LEVELS, descHi: "नया GST पंजीकरण व रिटर्न मार्गदर्शन दिया जाता है।", descEn: "New GST registration and return guidance.", docs: ["PAN, पहचान/पता व व्यापार स्थल प्रमाण / PAN, ID/Address & Premises Proof", "बैंक विवरण, मोबाइल व ईमेल / Bank Info, Mobile & Email"] },
+      27: { icon: "🏭", title: "27. उद्यम (MSME) पंजीकरण", en: "Udyam / MSME Registration", rateSlug: "Udyam%20MSME", usage: "व्यवसाय ऋण, सब्सिडी व सरकारी टेंडर में।", levels: DEFAULT_LEVELS, descHi: "Udyam / MSME सर्टिफिकेट पंजीकरण में सहायता दी जाती है।", descEn: "MSME / Udyam registration certificate help.", docs: ["उद्यमी का PAN, ID व सक्रिय मोबाइल / Proprietor PAN, ID & Active Mobile", "व्यापार विवरण व बैंक खाता / Business Info & Bank Account"] },
+      28: { icon: "🍽️", title: "28. फूड लाइसेंस (FSSAI)", en: "FSSAI Food Licence & Registration", rateSlug: "FSSAI", usage: "होटल, टिफ़िन, डेयरी व खाद्य व्यापार हेतु।", levels: DEFAULT_LEVELS, descHi: "FSSAI फूड लाइसेंस आवेदन व रिन्यूअल में सहायता दी जाती है।", descEn: "FSSAI food licence application and renewal.", docs: ["पहचान प्रमाण, फ़ोटो व खाद्य व्यापार विवरण / ID Proof, Photo & Food Business Info", "स्थल विवरण, मोबाइल व ईमेल / Premises Info, Mobile & Email"] },
+      29: { icon: "📄", title: "29. ई-स्टाम्प, एग्रीमेंट व शपथ पत्र", en: "e-Stamp, Rent Agreement & Affidavit", rateSlug: "e-Stamp", usage: "किराया अनुबंध, शपथ पत्र व कानूनी दस्तावेज़ों में।", levels: DEFAULT_LEVELS, descHi: "ई-स्टाम्प, रेंट एग्रीमेंट व शपथ पत्र में सहायता दी जाती है।", descEn: "e-Stamp, rent agreement, and affidavit assistance.", docs: ["संबंधित पक्षों के पहचान व पता प्रमाण / Parties ID & Address Proofs", "विवरण व सक्रिय मोबाइल नंबर / Details & Active Mobile"] },
+      30: { icon: "🏦", title: "30. बैंकिंग, AEPS व मनी ट्रांसफर", en: "Banking, AEPS & Money Transfer", rateSlug: "AEPS%20Banking", usage: "निकासी, बैलेंस जाँच व धन प्रेषण में।", levels: DEFAULT_LEVELS, descHi: "AEPS, बैंकिंग सहायता व मनी ट्रांसफर की सुविधा दी जाती है।", descEn: "AEPS banking assistance and money transfer.", docs: ["ग्राहक का वैध ID व बैंक विवरण / Customer ID & Bank Info", "प्राप्तकर्ता विवरण व सक्रिय मोबाइल / Recipient Details & Active Mobile"] },
+      31: { icon: "🛣️", title: "31. FASTag व रिचार्ज सेवाएँ", en: "FASTag, Mobile & DTH Recharge", rateSlug: "FASTag%20Recharge", usage: "टोल भुगतान, मोबाइल व DTH सेवाओं में।", levels: DEFAULT_LEVELS, descHi: "FASTag, मोबाइल व DTH रिचार्ज तुरंत किए जाते हैं।", descEn: "Instant FASTag, mobile, and DTH recharge.", docs: ["वाहन RC/नंबर (FASTag हेतु) / Vehicle RC/No. (for FASTag)", "मोबाइल या DTH नंबर / Mobile or DTH Number"] },
+      32: { icon: "🖨️", title: "32. प्रिंट, स्कैन, PVC व लेमिनेशन", en: "Print, Scan, PVC Card & Lamination", rateSlug: "Print%20PVC", usage: "दस्तावेज़ प्रतिलिपि, कार्ड सुरक्षा व फ़ाइलिंग में।", levels: ["स्तर 1 (केंद्र): मूल/PDF की गुणवत्ता जाँच।", "स्तर 2 (प्रोसेस): प्रिंट/स्कैन/PVC/लेमिनेशन।", "स्तर 3 (हस्तांतरण): सुरक्षित डिलीवरी।"], descHi: "प्रिंट, स्कैन, फ़ोटो कॉपी, PVC कार्ड व लेमिनेशन की सुविधा दी जाती है।", descEn: "Print, scan, photocopy, PVC card, and lamination.", docs: ["मूल दस्तावेज़ या स्पष्ट PDF/फ़ोटो / Original Document or Clear PDF/Photo", "आवश्यक प्रतियों की संख्या / Required Number of Copies"] },
+      33: { icon: "🏦", title: "33. EPFO सेवाएँ (PF / UAN / KYC / Claim)", en: "EPFO Services (UAN, KYC, Passbook, Claim & Transfer)", rateSlug: "EPFO", usage: "PF निकासी, ट्रांसफ़र, नॉमिनेशन व KYC में।", levels: ["स्तर 1 (CSC कियोस्क): UAN/KYC/क्लेम विवरण दर्ज।", "स्तर 2 (नियोक्ता/Employer): डिजिटल अनुमोदन।", "स्तर 3 (EPFO क्षेत्रीय कार्यालय): क्लेम प्रोसेसिंग।", "स्तर 4 (भुगतान): लिंक बैंक खाते में जमा।"], descHi: "EPFO पर UAN एक्टिवेशन, आधार/पैन/बैंक KYC, पासबुक व बैलेंस, PF निकासी/एडवांस/पेंशन क्लेम, ई-नॉमिनेशन व PF ट्रांसफ़र में पूरी सहायता दी जाती है।", descEn: "Complete support for UAN activation, KYC, passbook & balance, PF withdrawal/advance/pension claims, e-nomination, and PF transfer.", docs: ["UAN नंबर या PF विवरण / UAN Number or PF Details", "PAN, बैंक पासबुक/कैंसल चेक व पहचान प्रमाण / PAN, Bank Passbook/Cheque & ID Proof", "UAN से लिंक सक्रिय मोबाइल व सेवा विवरण / UAN-Linked Mobile & Service Details"] },
+      34: { icon: "📱", title: "34. DigiLocker सेवाएँ", en: "DigiLocker Digital Document Services", rateSlug: "DigiLocker", usage: "सत्यापन, यात्रा व आवेदन में डिजिटल प्रमाण हेतु।", levels: DEFAULT_LEVELS, descHi: "DigiLocker से मार्कशीट, सर्टिफिकेट, DL, RC, पैन या अन्य डिजिटल दस्तावेज़ निकालना, साझा करना व सुरक्षित रखना।", descEn: "Fetching, sharing, and storing digital certificates, DL, RC, PAN, and marksheets via DigiLocker.", docs: ["पहचान विवरण व जारीकर्ता दस्तावेज़ नंबर / ID Details & Issuing Document Numbers", "सक्रिय मोबाइल नंबर (OTP हेतु) / Active Mobile Number (for OTP)"] },
+      35: { icon: "☁️", title: "35. Google Drive में दस्तावेज़ सेव करना", en: "Save & Organize All Documents in Google Drive", rateSlug: "Google%20Drive", usage: "भविष्य के फॉर्म, लोन व प्रमाण पत्रों के सुरक्षित बैकअप में।", levels: DEFAULT_LEVELS, descHi: "सभी कागज़ात, प्रमाण पत्र, फ़ोटो व PDF को साफ़ स्कैन करके आपके Google Drive फ़ोल्डर में व्यवस्थित सेव किया जाता है।", descEn: "Scanning and saving documents, certificates, photos, and PDFs into organized Google Drive folders.", docs: ["सेव करने योग्य मूल दस्तावेज़/फ़ाइलें / Original Documents or Files to Save", "Google / Gmail खाता व लॉगिन पहुँच / Google / Gmail Account & Access", "फ़ोल्डर व फ़ाइल नाम विवरण / Folder & File Naming Details"] },
+      36: { icon: "🌾", title: "36. फ़ार्मर रजिस्ट्रेशन व e-KYC", en: "Farmer Registration & Farmer Registry e-KYC", rateSlug: "Farmer%20Registry", usage: "कृषि योजनाओं, बीमा व किसान पहचान रिकॉर्ड में।", levels: DEFAULT_LEVELS, descHi: "किसान का फ़ार्मर रजिस्ट्रेशन (AgriStack), भूमि विवरण लिंकिंग और फ़ार्मर e-KYC सत्यापन व स्टेटस जाँच में सहायता दी जाती है।", descEn: "Assistance with Farmer Registration (AgriStack), land record linking, and Farmer Registry e-KYC verification.", docs: ["किसान पहचान प्रमाण व जन आधार कार्ड / Farmer ID Proof & Jan Aadhaar Card", "भूमि विवरण (जमाबंदी / खसरा नकल) / Land Record (Jamabandi / Khasra Nakal)", "सक्रिय मोबाइल नंबर / Active Mobile Number"] },
+      37: { icon: "💼", title: "37. योजनाएँ व ऋण (PM-KISAN, MYSY, विश्वकर्मा, महिला ऋण, SSO व OTR)", en: "PM-KISAN Start, MYSY, Vishwakarma, Women Loan, SSO & OTR", rateSlug: "Schemes%20Loans", usage: "स्वरोज़गार, कारीगर सहायता, महिला ऋण व भर्ती OTR में।", levels: DEFAULT_LEVELS, descHi: "किसान सम्मान निधि प्रारंभ, मुख्यमंत्री युवा स्वरोज़गार योजना (MYSY), पीएम विश्वकर्मा योजना, महिला सशक्तिकरण व बिना गारंटी ऋण आवेदन मार्गदर्शन, राजस्थान SSO ID बनाना और OTR फॉर्म भरने में सहायता दी जाती है।", descEn: "Support for starting PM-KISAN, MYSY youth self-employment, PM Vishwakarma, women empowerment & eligible collateral-free loan guidance, Rajasthan SSO ID creation, and OTR form filling.", docs: ["पहचान, मूल निवास, जाति/आय, मार्कशीट व जन आधार / ID, Domicile, Certificates, Marksheets & Jan Aadhaar", "भूमि/व्यापार/ट्रेड/बैंक विवरण व फ़ोटो/हस्ताक्षर / Land/Business/Trade/Bank Info & Photo/Signature", "SSO/ईमेल व सक्रिय मोबाइल नंबर / SSO/Email & Active Mobile Number"] },
+      38: { icon: "🏛️", title: "38. ई-मित्र सेवा (150 सेवाएँ / 150 E-Mitra Services)", en: "E-Mitra Services (150 Services with Details & Docs)", rateSlug: "E-Mitra%20150", usage: "भूमि, समाज कल्याण, श्रम, नगर निकाय, पुलिस सत्यापन व नागरिक सेवाओं में।", levels: DEFAULT_LEVELS, descHi: "यहाँ 150 ई-मित्र सेवाओं की सूची दी गई है (जो पहले की सेवाओं से अलग हैं)। नीचे किसी भी सेवा पर टिक करते ही उसी सेवा का पूरा विवरण और ज़रूरी दस्तावेज़ दिखेंगे।", descEn: "List of 150 E-Mitra services (distinct from earlier cards). Click any service below to view its description and required documents.", docs: ["संबंधित सेवा के अनुसार पहचान/जन आधार/भूमि/शिक्षा/व्यापार दस्तावेज़ / Service-Specific ID, Jan Aadhaar, Land, Education, or Business Docs", "सक्रिय मोबाइल नंबर / Active Mobile Number"] }
     };
 
     const popupEl = document.getElementById("serviceDetailPopup");
@@ -892,7 +1064,10 @@
     const popupSubtitleEn = document.getElementById("popupSubtitleEn");
     const popupDescHi = document.getElementById("popupDescHi");
     const popupDescEn = document.getElementById("popupDescEn");
+    const popupUsage = document.getElementById("popupUsage");
+    const popupWorkflowList = document.getElementById("popupWorkflowList");
     const popupDocsList = document.getElementById("popupDocsList");
+    const popupRateListLink = document.getElementById("popupRateListLink");
     const popupBookLink = document.getElementById("popupBookAppointmentLink");
     const popupWhatsAppLink = document.getElementById("popupWhatsAppLink");
 
@@ -903,21 +1078,25 @@
     const sel150Title = document.getElementById("sel150Title");
     const sel150DescHi = document.getElementById("sel150DescHi");
     const sel150DescEn = document.getElementById("sel150DescEn");
+    const sel150Usage = document.getElementById("sel150Usage");
+    const sel150StepsList = document.getElementById("sel150StepsList");
     const sel150DocsList = document.getElementById("sel150DocsList");
 
     let active150Id = 1;
 
-    function updatePopupActionLinks(serviceNameHi, serviceNameEn = "") {
+    function updatePopupActionLinks(serviceNameHi, serviceNameEn = "", rateSlug = "E-Mitra%20150") {
       const combinedName = serviceNameEn ? `${serviceNameHi} (${serviceNameEn})` : serviceNameHi;
 
+      if (popupRateListLink) {
+        popupRateListLink.href = `rate-list.html?service=${rateSlug}#rate-list`;
+      }
       if (popupBookLink) {
         const params = new URLSearchParams({ service: combinedName });
         popupBookLink.href = `index.html?${params.toString()}#booking`;
       }
-
       if (popupWhatsAppLink) {
         const waText = `नमस्ते, मुझे "${combinedName}" सेवा के लिए अपॉइंटमेंट / जानकारी चाहिए।`;
-        popupWhatsAppLink.href = `https://wa.me/9194687578488?text=${encodeURIComponent(waText)}`;
+        popupWhatsAppLink.href = `https://wa.me/919468578488?text=${encodeURIComponent(waText)}`;
       }
     }
 
@@ -951,9 +1130,11 @@
       sel150Title.textContent = `${item.id}. ${item.hi} | ${item.en}`;
       sel150DescHi.textContent = `विवरण (हिंदी): ${item.descHi}`;
       sel150DescEn.textContent = `Description (English): ${item.descEn}`;
+      sel150Usage.textContent = `उपयोग: विभागीय प्रमाण, रिकॉर्ड मिलान व सरकारी योजनाओं में मान्य।`;
+      sel150StepsList.innerHTML = DEFAULT_LEVELS.map(step => `<li>${step}</li>`).join("");
       sel150DocsList.innerHTML = item.docs.map(d => `<li>${d}</li>`).join("");
 
-      updatePopupActionLinks(`ई-मित्र सेवा #${item.id}: ${item.hi}`, item.en);
+      updatePopupActionLinks(`ई-मित्र सेवा #${item.id}: ${item.hi}`, item.en, encodeURIComponent(item.en));
       render150Buttons(queryText);
     }
 
@@ -975,6 +1156,8 @@
       popupSubtitleEn.textContent = data.en;
       popupDescHi.textContent = data.descHi;
       popupDescEn.textContent = data.descEn;
+      popupUsage.textContent = data.usage || "सरकारी, शैक्षणिक, बैंकिंग व कानूनी प्रमाण कार्यों में उपयोगी।";
+      popupWorkflowList.innerHTML = (data.levels || DEFAULT_LEVELS).map(step => `<li>${step}</li>`).join("");
       popupDocsList.innerHTML = data.docs.map(d => `<li>${d}</li>`).join("");
 
       if (String(id) === "38") {
@@ -983,7 +1166,7 @@
         select150Item(1, "");
       } else {
         emitra150PickerBox.style.display = "none";
-        updatePopupActionLinks(data.title, data.en);
+        updatePopupActionLinks(data.title, data.en, data.rateSlug || "E-Mitra%20150");
       }
 
       popupEl.classList.add("open");
@@ -1029,6 +1212,8 @@
           detail ? detail.en : "",
           detail ? detail.descHi : "",
           detail ? detail.descEn : "",
+          detail ? detail.usage : "",
+          detail && Array.isArray(detail.levels) ? detail.levels.join(" ") : "",
           detail && Array.isArray(detail.docs) ? detail.docs.join(" ") : "",
           extra150
         ].join(" ").toLowerCase();
