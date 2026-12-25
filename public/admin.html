@@ -3,57 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b55">
   <title>Admin Panel | Shree Shyam E-Mitra</title>
+  <link rel="icon" type="image/jpeg" href="/logo.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="/logo.jpeg">
+  <link rel="apple-touch-icon" href="/logo.jpeg">
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Hind", sans-serif;
-      background: #f4f7fb;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 154, 35, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(16, 43, 85, 0.14), transparent 40%),
+        #f4f7fb;
       color: #17243a;
       font-size: 16px;
       line-height: 1.55;
       min-height: 100vh;
     }
+    .tricolor-strip {
+      height: 4px;
+      background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.33%, #ffffff 33.33%, #ffffff 66.66%, #138808 66.66%, #138808 100%);
+    }
     .topbar {
-      background: #0c2346;
+      background: linear-gradient(135deg, #0b1f3d 0%, #102b55 60%, #193b70 100%);
       color: #fff;
-      padding: 16px 24px;
+      padding: 15px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(11, 31, 61, 0.18);
     }
-    .topbar h1 { font-size: 22px; font-family: "Manrope", sans-serif; }
-    .topbar-actions { display: flex; gap: 10px; align-items: center; }
+    .brand-head { display: flex; align-items: center; gap: 12px; }
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #fbbf24;
+      background: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .brand-emblem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .topbar h1 { font-size: 20px; font-family: "Manrope", sans-serif; line-height: 1.2; }
+    .topbar-sub { font-size: 12.5px; color: #dbeafe; font-weight: 600; }
+    .topbar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .btn {
       border: 0;
-      border-radius: 8px;
-      padding: 10px 15px;
+      border-radius: 9px;
+      padding: 10px 16px;
       font-weight: 700;
       cursor: pointer;
       font-size: 14.5px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .btn-primary { background: #f59a23; color: #17243a; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59a23 0%, #fbbf24 100%);
+      color: #0f172a;
+      box-shadow: 0 8px 20px rgba(245, 154, 35, 0.35);
+    }
     .btn-light { background: #e8eef7; color: #17243a; }
     .btn-danger { background: #d64c43; color: #fff; }
     .btn-whatsapp { background: #16a34a; color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 13.5px; }
-    .history-toggle-btn {
-      background: #102b55;
-      color: #fff;
-      border: 1px solid #102b55;
-    }
-    .history-toggle-btn.active {
-      background: #f59a23;
-      color: #17243a;
-      border-color: #f59a23;
-    }
+    .history-toggle-btn { background: #102b55; color: #fff; border: 1px solid #102b55; }
+    .history-toggle-btn.active { background: #f59a23; color: #17243a; border-color: #f59a23; }
     .history-pill {
       background: rgba(255, 255, 255, 0.18);
       padding: 2px 8px;
@@ -61,34 +85,145 @@
       font-size: 13px;
       font-weight: 800;
     }
-    .history-toggle-btn.active .history-pill {
-      background: rgba(23, 36, 58, 0.15);
+    .history-toggle-btn.active .history-pill { background: rgba(23, 36, 58, 0.15); }
+    .container { width: min(1280px, calc(100% - 32px)); margin: 26px auto; }
+
+    /* Attractive Login Layout */
+    .login-shell {
+      max-width: 960px;
+      margin: 26px auto 44px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(16, 43, 85, 0.16);
+      border: 1px solid #dce5f2;
     }
-    .container {
-      width: min(1280px, calc(100% - 32px));
-      margin: 26px auto;
+    .login-showcase {
+      background:
+        radial-gradient(circle at 85% 12%, rgba(251, 191, 36, 0.22), transparent 36%),
+        linear-gradient(155deg, #091a33 0%, #102b55 56%, #1b3f75 100%);
+      color: #fff;
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .showcase-brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+    .showcase-brand-bar img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fbbf24;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .showcase-brand-bar strong {
+      display: block;
+      font-size: 16.5px;
+      color: #fef08a;
+      font-family: "Manrope", sans-serif;
+    }
+    .showcase-brand-bar small {
+      display: block;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .login-showcase h2 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin: 14px 0 8px;
+      font-family: "Manrope", sans-serif;
+    }
+    .login-showcase h2 span { color: #fbbf24; }
+    .login-showcase p { color: #dbeafe; font-size: 14.8px; }
+    .portal-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pillar-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 13px;
+      padding: 12px 13px;
+    }
+    .pillar-box strong { display: block; font-size: 14px; color: #fde68a; }
+    .pillar-box small { font-size: 12.2px; color: #e2e8f0; }
+    .login-foot-note {
+      font-size: 12.8px;
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 600;
     }
     .login-card {
-      max-width: 420px;
-      margin: 40px auto;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       background: #fff;
-      padding: 28px;
-      border-radius: 16px;
-      box-shadow: 0 14px 36px rgba(16, 43, 85, 0.08);
     }
-    .login-card h2 { color: #102b55; margin-bottom: 18px; font-size: 24px; }
+    .login-card-top { margin-bottom: 18px; }
+    .login-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .login-card h3 { color: #102b55; font-size: 25px; }
+    .login-card-desc { color: #52637a; font-size: 14.2px; margin-top: 2px; }
     .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; color: #34445d; }
+    .form-group label { display: block; font-size: 14.8px; font-weight: 700; margin-bottom: 6px; color: #34445d; }
     .form-group input {
       width: 100%;
       padding: 11px 13px;
-      border: 1px solid #cfd9e8;
-      border-radius: 8px;
+      border: 1.5px solid #cfd9e8;
+      border-radius: 9px;
       font-size: 15.5px;
+      background: #f8fafc;
     }
-    .msg { margin-top: 8px; font-size: 15px; font-weight: 700; min-height: 22px; }
+    .form-group input:focus {
+      outline: none;
+      background: #fff;
+      border-color: #102b55;
+      box-shadow: 0 0 0 3px rgba(16, 43, 85, 0.12);
+    }
+    .login-links {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      font-size: 13.5px;
+    }
+    .login-links a { color: #102b55; font-weight: 700; text-decoration: none; }
+    .login-links a:hover { text-decoration: underline; }
+    .msg { margin-top: 10px; font-size: 15px; font-weight: 700; min-height: 22px; }
     .error { color: #d64c43; }
     .success { color: #14875d; }
+
+    /* Dashboard */
     .dashboard { display: none; }
     .panel {
       background: #fff;
@@ -109,25 +244,9 @@
       flex-wrap: wrap;
     }
     .panel-top h2 { font-size: 22px; color: #102b55; }
-    .panel-controls {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .search-input {
-      padding: 9px 13px;
-      border: 1px solid #cfd9e8;
-      border-radius: 8px;
-      font-size: 15px;
-      min-width: 220px;
-    }
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .panel-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .search-input { padding: 9px 13px; border: 1px solid #cfd9e8; border-radius: 8px; font-size: 15px; min-width: 220px; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .filter-btn {
       border: 1px solid #cfd9e8;
       background: #f8fafc;
@@ -138,68 +257,38 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .filter-btn.active {
-      background: #102b55;
-      color: #fff;
-      border-color: #102b55;
-    }
+    .filter-btn.active { background: #102b55; color: #fff; border-color: #102b55; }
     table { width: 100%; border-collapse: collapse; min-width: 960px; }
-    th, td {
-      padding: 11px 10px;
-      border-bottom: 1px solid #edf1f7;
-      text-align: left;
-      font-size: 14.8px;
-      vertical-align: middle;
+    th, td { padding: 11px 10px; border-bottom: 1px solid #edf1f7; text-align: left; font-size: 14.8px; vertical-align: middle; }
+    th { background: #f7f9fc; color: #102b55; font-weight: 700; }
+    .mobile-cell { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .note-input { width: 170px; padding: 6px 9px; border: 1px solid #cfd9e8; border-radius: 7px; font-size: 14px; color: #17243a; background: #fff; }
+    select.status-select { padding: 7px 9px; border-radius: 7px; border: 1px solid #cfd9e8; background: #fff; font-size: 14.5px; font-weight: 600; color: #17243a; }
+    .badge-done { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 13.5px; font-weight: 700; }
+    .empty-row { text-align: center; color: #52637a; font-size: 15.5px; padding: 18px 12px; }
+
+    @media (max-width: 820px) {
+      .login-shell { grid-template-columns: 1fr; margin: 14px auto 28px; }
+      .login-showcase, .login-card { padding: 24px 20px; }
+      .portal-pillars { grid-template-columns: 1fr 1fr; }
     }
-    th {
-      background: #f7f9fc;
-      color: #102b55;
-      font-weight: 700;
-    }
-    .mobile-cell {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .note-input {
-      width: 170px;
-      padding: 6px 9px;
-      border: 1px solid #cfd9e8;
-      border-radius: 7px;
-      font-size: 14px;
-      color: #17243a;
-      background: #fff;
-    }
-    select.status-select {
-      padding: 7px 9px;
-      border-radius: 7px;
-      border: 1px solid #cfd9e8;
-      background: #fff;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #17243a;
-    }
-    .badge-done {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-    .empty-row {
-      text-align: center;
-      color: #52637a;
-      font-size: 15.5px;
-      padding: 18px 12px;
+    @media (max-width: 480px) {
+      .portal-pillars { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <div class="tricolor-strip" aria-hidden="true"></div>
   <header class="topbar">
-    <h1>Shree Shyam E-Mitra — Admin</h1>
+    <div class="brand-head">
+      <div class="brand-emblem">
+        <img src="/logo.jpeg" alt="Shree Shyam E-Mitra Logo">
+      </div>
+      <div>
+        <h1>Shree Shyam E-Mitra — Admin</h1>
+        <div class="topbar-sub">Government of India • Rajasthan Govt • e-Mitra • CSC Jan Seva Kendra</div>
+      </div>
+    </div>
     <div class="topbar-actions">
       <a href="/" class="btn btn-light">Website</a>
       <button id="logoutBtn" type="button" class="btn btn-danger" style="display:none;">Logout</button>
@@ -207,20 +296,68 @@
   </header>
 
   <main class="container">
-    <section class="login-card" id="loginSection">
-      <h2>Admin Login</h2>
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="username">Username</label>
-          <input type="text" id="username" name="username" required autocomplete="username">
+    <section class="login-shell" id="loginSection">
+      <aside class="login-showcase" aria-label="केंद्र परिचय">
+        <div>
+          <div class="showcase-brand-bar">
+            <img src="/logo.jpeg" alt="Shree Shyam E-Mitra &amp; CSC Logo">
+            <div>
+              <strong>SHREE SHYAM E-MITRA</strong>
+              <small>CSC Jan Seva Kendra • मानसरोवर, जयपुर</small>
+            </div>
+          </div>
+
+          <h2>ऑपरेटर व एडमिन <span>कंट्रोल पोर्टल</span></h2>
+          <p>केंद्र की अपॉइंटमेंट, ग्राहक नोट्स, CSV रिपोर्ट और सेवा हिस्ट्री को एक ही जगह से सुरक्षित रूप से प्रबंधित करें।</p>
         </div>
-        <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" required autocomplete="current-password">
+
+        <div class="portal-pillars">
+          <div class="pillar-box">
+            <strong>e-Mitra Rajasthan</strong>
+            <small>SSO व नागरिक सेवा रिकॉर्ड</small>
+          </div>
+          <div class="pillar-box">
+            <strong>CSC Jan Seva</strong>
+            <small>डिजिटल केंद्र संचालन</small>
+          </div>
+          <div class="pillar-box">
+            <strong>Govt of India</strong>
+            <small>ऑनलाइन सेवा सहायता</small>
+          </div>
+          <div class="pillar-box">
+            <strong>Live Queue</strong>
+            <small>WhatsApp व स्टेटस ट्रैकिंग</small>
+          </div>
         </div>
-        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;">Login</button>
-        <p id="loginMsg" class="msg"></p>
-      </form>
+
+        <div class="login-foot-note">
+          🔒 केवल अधिकृत VLE / एडमिन क्रेडेंशियल से लॉगिन करें।
+        </div>
+      </aside>
+
+      <div class="login-card">
+        <div class="login-card-top">
+          <span class="login-kicker">Authorized Access</span>
+          <h3>Admin Login</h3>
+          <p class="login-card-desc">अपना यूज़रनेम और पासवर्ड दर्ज करें।</p>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Admin / Operator ID" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%;">Secure Login →</button>
+          <p id="loginMsg" class="msg"></p>
+        </form>
+        <div class="login-links">
+          <a href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer">Rajasthan SSO ↗</a>
+          <a href="/portals.html">Govt Portals ↗</a>
+        </div>
+      </div>
     </section>
 
     <section class="dashboard" id="dashboardSection">
@@ -250,7 +387,7 @@
             <tr>
               <th>#</th>
               <th>Name</th>
-              <th>Mobile & WhatsApp</th>
+              <th>Mobile &amp; WhatsApp</th>
               <th>Service</th>
               <th>Date</th>
               <th>Time</th>
