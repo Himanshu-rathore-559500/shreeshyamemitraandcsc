@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>आधिकारिक ऑनलाइन पोर्टल लिंक्स | India, Rajasthan & My Website | Shree Shyam E-Mitra</title>
+  <meta name="description" content="Shree Shyam E-Mitra & CSC Jan Seva Kendra, Mansarovar Jaipur — भारत सरकार, राजस्थान सरकार व मेरी वेबसाइट के सभी आधिकारिक ऑनलाइन पोर्टल लिंक्स।">
+  <meta name="theme-color" content="#0f2952">
+  <title>आधिकारिक ऑनलाइन पोर्टल लिंक्स | India, Rajasthan &amp; My Website | Shree Shyam E-Mitra</title>
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,15 +22,34 @@
       --surface: #ffffff;
       --bg-soft: #f4f7fb;
       --border: #dbe3ef;
+
+      /* Index पेज के अनुसार संतुलित फ़ॉन्ट साइज़ */
+      --fs-body: clamp(0.98rem, 0.25vw + 0.92rem, 1.08rem);
+      --fs-small: clamp(0.86rem, 0.2vw + 0.82rem, 0.96rem);
+      --fs-title: clamp(1.08rem, 0.35vw + 0.98rem, 1.24rem);
+      --fs-h1: clamp(1.65rem, 2.5vw + 0.95rem, 2.45rem);
+      --fs-h2: clamp(1.2rem, 0.4vw + 1.08rem, 1.44rem);
     }
 
+    * { box-sizing: border-box; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
     body {
-      font-family: 'Hind', 'Manrope', sans-serif;
-      font-size: clamp(1rem, 0.35vw + 0.96rem, 1.22rem);
-      line-height: 1.65;
+      font-family: 'Hind', 'Manrope', system-ui, sans-serif;
+      font-size: var(--fs-body);
+      line-height: 1.62;
       color: var(--ink);
       margin: 0;
-      background: var(--bg-soft);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(245, 154, 35, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(15, 41, 82, 0.07), transparent 38%),
+        var(--bg-soft);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1260px, calc(100% - 24px));
+      margin: 0 auto;
     }
 
     .header {
@@ -39,41 +60,79 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 4px 18px rgba(15, 41, 82, 0.06);
+      padding: 10px 0;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: clamp(1.06rem, 0.35vw + 0.96rem, 1.24rem);
+      line-height: 1.15;
+    }
+
+    .brand-copy small {
+      display: block;
+      font-size: clamp(0.72rem, 0.18vw + 0.68rem, 0.82rem);
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .nav a {
-      font-size: clamp(1.02rem, 0.25vw + 0.96rem, 1.16rem);
+      font-size: var(--fs-small);
       font-weight: 700;
       color: var(--navy);
       text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      transition: background 0.18s ease, color 0.18s ease;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
-    .nav a:hover {
-      background: #eff6ff;
-      color: #1d4ed8;
+    .nav a:hover,
+    .nav a.active {
+      background: var(--navy);
+      color: #ffffff;
     }
 
     .nav a.nav-cta {
-      background: var(--navy);
-      color: #ffffff;
-      padding: 8px 14px;
-      border-radius: 10px;
+      background: var(--saffron);
+      color: #0f172a;
+      border-color: var(--saffron-dark);
       font-weight: 800;
     }
 
     .nav a.nav-cta:hover {
-      background: var(--navy-2);
-      color: #fbbf24;
+      background: #f59e0b;
+      color: #0f172a;
+    }
+
+    .nav a.nav-sec {
+      background: #eef2ff;
+      border-color: #93c5fd;
     }
 
     .menu-toggle {
@@ -101,26 +160,29 @@
       .nav {
         display: none;
         width: 100%;
-        padding: 14px 0;
+        padding: 12px 0 4px;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
       }
       .nav.open {
         display: flex;
+      }
+      .nav a {
+        text-align: center;
       }
     }
 
     .back-strip {
       background: #ffffff;
       border-bottom: 1px solid var(--border);
-      padding: 12px 0;
+      padding: 10px 0;
     }
 
     .back-strip-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -128,15 +190,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 18px;
-      border-radius: 10px;
-      border: 2px solid var(--navy);
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--navy);
       background: #ffffff;
       color: var(--navy);
-      font-weight: 800;
-      font-size: clamp(1rem, 0.25vw + 0.95rem, 1.14rem);
+      font-weight: 700;
+      font-size: var(--fs-small);
       cursor: pointer;
       transition: all 0.2s ease;
+      font-family: inherit;
     }
 
     .back-btn-ui:hover {
@@ -146,10 +209,10 @@
 
     .quick-page-links {
       display: flex;
-      gap: 18px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-weight: 800;
-      font-size: clamp(1.02rem, 0.28vw + 0.96rem, 1.18rem);
+      font-weight: 700;
+      font-size: var(--fs-small);
     }
 
     .quick-page-links a {
@@ -162,7 +225,8 @@
       transition: all 0.18s ease;
     }
 
-    .quick-page-links a:hover {
+    .quick-page-links a:hover,
+    .quick-page-links a.active {
       background: #e0ecff;
       border-color: #93c5fd;
       color: var(--navy-2);
@@ -171,14 +235,14 @@
     .page-banner {
       background: linear-gradient(135deg, #0b2244 0%, #163a74 55%, #1e4d94 100%);
       color: #ffffff;
-      padding: 40px 0;
+      padding: clamp(28px, 4vw, 44px) 0;
       text-align: center;
       border-bottom: 4px solid var(--saffron);
     }
 
     .page-banner h1 {
       margin: 0 0 10px;
-      font-size: clamp(1.75rem, 2.6vw + 1rem, 2.65rem);
+      font-size: var(--fs-h1);
       line-height: 1.25;
       font-weight: 800;
       letter-spacing: -0.01em;
@@ -190,97 +254,134 @@
 
     .page-banner p {
       margin: 0 auto;
-      max-width: 880px;
-      color: #f1f5f9;
-      font-size: clamp(1rem, 0.3vw + 0.96rem, 1.16rem);
-      line-height: 1.65;
+      max-width: 860px;
+      color: #e2e8f0;
+      font-size: var(--fs-body);
+      line-height: 1.62;
     }
 
-    .controls-bar {
+    .controls-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 22px 0 18px;
+      box-shadow: 0 6px 18px rgba(15, 41, 82, 0.05);
+    }
+
+    .controls-top {
       display: flex;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      margin: 26px 0 20px;
+      margin-bottom: 14px;
     }
 
     .search-box-wrap {
-      flex: 1 1 340px;
-      max-width: 540px;
+      flex: 1 1 280px;
     }
 
     .search-box-wrap input {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 2px solid var(--navy);
-      font-size: clamp(0.98rem, 0.25vw + 0.94rem, 1.1rem);
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-size: var(--fs-body);
       font-family: inherit;
       background: #ffffff;
       color: var(--ink);
-      box-shadow: 0 6px 18px rgba(15, 41, 82, 0.06);
+      min-height: 46px;
       outline: none;
     }
 
     .search-box-wrap input:focus {
-      border-color: var(--saffron-dark);
-      box-shadow: 0 0 0 4px rgba(245, 154, 35, 0.18);
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 41, 82, 0.14);
+    }
+
+    .reset-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: var(--fs-small);
+      cursor: pointer;
+      min-height: 46px;
+      font-family: inherit;
+    }
+
+    .reset-btn:hover {
+      background: #e2e8f0;
+    }
+
+    #resultCount {
+      font-size: var(--fs-small);
+      font-weight: 700;
+      color: var(--navy);
+      background: #e0f2fe;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .filter-tabs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .filter-btn {
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
-      border: 1.5px solid var(--navy);
-      background: #ffffff;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
       color: var(--navy);
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      font-size: clamp(0.92rem, 0.2vw + 0.88rem, 1.04rem);
+      font-size: var(--fs-small);
       transition: all 0.18s ease;
+      font-family: inherit;
     }
 
     .filter-btn:hover {
-      background: #eff6ff;
+      background: #eef2f7;
+      border-color: var(--navy);
     }
 
     .filter-btn.active {
       background: var(--navy);
       color: #ffffff;
+      border-color: var(--navy);
     }
 
     .portal-group-heading {
-      margin: 30px 0 14px;
+      margin: 28px 0 14px;
       padding-bottom: 8px;
       border-bottom: 2px solid #cbd5e1;
       color: var(--navy);
-      font-size: clamp(1.22rem, 0.4vw + 1.1rem, 1.48rem);
+      font-size: var(--fs-h2);
       font-weight: 800;
       line-height: 1.35;
     }
 
     .portals-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
     }
 
     .portal-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 4px solid var(--navy);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 6px 20px rgba(15, 41, 82, 0.06);
+      box-shadow: 0 6px 18px rgba(15, 41, 82, 0.06);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -289,21 +390,13 @@
       box-shadow: 0 12px 26px rgba(15, 41, 82, 0.11);
     }
 
-    .portal-card[data-cat="india"] {
-      border-top-color: #ea580c;
-    }
-
-    .portal-card[data-cat="rajasthan"] {
-      border-top-color: #0f766e;
-    }
-
-    .portal-card[data-cat="myweb"] {
-      border-top-color: #1d4ed8;
-    }
+    .portal-card[data-cat="india"] { border-top-color: #ea580c; }
+    .portal-card[data-cat="rajasthan"] { border-top-color: #0f766e; }
+    .portal-card[data-cat="myweb"] { border-top-color: #1d4ed8; }
 
     .portal-logo-banner {
       width: 100%;
-      height: 116px;
+      height: 108px;
       background: #ffffff;
       border-bottom: 1px solid #e2e8f0;
       display: flex;
@@ -313,7 +406,7 @@
     }
 
     .portal-logo-banner img {
-      max-height: 92px;
+      max-height: 86px;
       max-width: 100%;
       width: auto;
       height: auto;
@@ -322,27 +415,30 @@
     }
 
     .portal-card-body {
-      padding: 16px 18px 8px;
+      padding: 14px 16px 8px;
     }
 
     .portal-card-footer {
-      padding: 4px 18px 18px;
+      padding: 6px 16px 16px;
     }
 
     .portal-badge {
       display: inline-block;
-      font-size: clamp(0.8rem, 0.15vw + 0.76rem, 0.9rem);
-      font-weight: 800;
+      font-size: clamp(0.78rem, 0.14vw + 0.74rem, 0.86rem);
+      font-weight: 700;
       padding: 3px 10px;
-      border-radius: 7px;
+      border-radius: 999px;
       background: #eff6ff;
       color: var(--navy);
       margin-bottom: 8px;
     }
 
+    .portal-card[data-cat="india"] .portal-badge { background: #fff7ed; color: #9a3412; }
+    .portal-card[data-cat="rajasthan"] .portal-badge { background: #f0fdfa; color: #115e59; }
+
     .portal-card h3 {
       margin: 0 0 4px;
-      font-size: clamp(1.12rem, 0.3vw + 1.04rem, 1.28rem);
+      font-size: var(--fs-title);
       font-weight: 800;
       color: var(--ink);
       line-height: 1.35;
@@ -350,67 +446,108 @@
 
     .portal-en {
       display: block;
-      font-size: clamp(0.9rem, 0.2vw + 0.86rem, 1.02rem);
+      font-size: var(--fs-small);
       color: #475569;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 8px;
     }
 
     .portal-desc {
       margin: 0 0 10px;
-      font-size: clamp(0.96rem, 0.22vw + 0.92rem, 1.08rem);
+      font-size: var(--fs-small);
       color: var(--muted);
-      line-height: 1.58;
+      line-height: 1.56;
     }
 
     .portal-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
     }
 
-    .portal-link-btn {
+    .portal-link-btn,
+    .portal-book-btn,
+    .portal-copy-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 8px 14px;
-      border-radius: 9px;
-      background: var(--navy);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: clamp(0.9rem, 0.18vw + 0.86rem, 1rem);
-    }
-
-    .portal-link-btn:hover {
-      background: var(--navy-2);
-    }
-
-    .portal-book-btn {
-      display: inline-flex;
-      align-items: center;
+      justify-content: center;
       gap: 4px;
       padding: 8px 12px;
       border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: var(--fs-small);
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 38px;
+    }
+
+    .portal-link-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+    }
+
+    .portal-link-btn:hover { background: var(--navy-2); }
+
+    .portal-book-btn {
       background: #fef3c7;
       color: #92400e;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: clamp(0.88rem, 0.18vw + 0.84rem, 0.98rem);
       border: 1px solid #f59e0b;
     }
 
-    .portal-book-btn:hover {
-      background: #fde68a;
+    .portal-book-btn:hover { background: #fde68a; }
+
+    .portal-copy-btn {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
     }
+
+    .portal-copy-btn:hover { background: #e2e8f0; }
 
     .portal-url-text {
       display: block;
-      margin-top: 10px;
-      font-size: clamp(0.82rem, 0.15vw + 0.78rem, 0.9rem);
+      margin-top: 9px;
+      font-size: clamp(0.78rem, 0.14vw + 0.74rem, 0.86rem);
       color: #64748b;
       word-break: break-all;
+    }
+
+    .footer {
+      margin-top: 38px;
+      background: var(--navy);
+      color: #e2e8f0;
+      padding: 20px 0;
+      font-size: var(--fs-small);
+    }
+
+    .footer-bottom-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer a {
+      color: #fbbf24;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 16px); }
+      .filter-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .filter-btn { flex: 0 0 auto; }
+      .portal-actions a,
+      .portal-actions button { flex: 1 1 auto; }
     }
   </style>
 </head>
@@ -418,19 +555,22 @@
   <header class="header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html">
-        <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 46px; height: 46px; object-fit: cover; border-radius: 50%; display: block;"></span>
-        <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA & CSC JAN SEVA KENDRA</small></span>
+        <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 2px solid #f59a23; display: block;"></span>
+        <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA &amp; CSC JAN SEVA KENDRA</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav" id="mainNav">
+      <nav class="nav" id="mainNav" aria-label="मुख्य नेविगेशन">
         <a href="index.html">Home</a>
         <a href="services.html">Our Services</a>
-        <a href="portals.html">Portals</a>
+        <a href="rate-list.html">Rate List</a>
+        <a href="portals.html" class="active">Portals</a>
         <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
-        <a class="nav-cta" href="index.html#booking">Book Now <span>↗</span></a>
+        <a class="nav-cta" href="index.html#booking">Book Now ↗</a>
+        <a class="nav-sec" href="/admin.html">Admin Login ↗</a>
+        <a class="nav-sec" href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer">SSO Login ↗</a>
       </nav>
     </div>
   </header>
@@ -444,7 +584,8 @@
         <div class="quick-page-links">
           <a href="index.html">Home</a>
           <a href="services.html">Services</a>
-          <a href="portals.html">Portals</a>
+          <a href="rate-list.html">Rate List</a>
+          <a href="portals.html" class="active">Portals</a>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
         </div>
@@ -453,32 +594,36 @@
 
     <section class="page-banner">
       <div class="container">
-        <h1>आधिकारिक <span>ऑनलाइन पोर्टल लिंक्स</span> | India, Rajasthan & My Website</h1>
+        <h1>आधिकारिक <span>ऑनलाइन पोर्टल लिंक्स</span> | India, Rajasthan &amp; My Website</h1>
         <p>प्रत्येक पोर्टल व योजना के कार्ड पर उसी का अलग लोगो लगाया गया है—जैसे राजस्थान पुलिस पर राजस्थान पुलिस का लोगो, RPSC पर RPSC का लोगो, EPFO पर EPFO का लोगो आदि।</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="controls-bar">
-          <div class="search-box-wrap">
-            <input
-              type="search"
-              id="portalSearchInput"
-              placeholder="पोर्टल या योजना खोजें (Police, RPSC, RSSB, EPFO, DigiLocker, PM-KISAN, SSO, E-Mitra, Parivahan)..."
-              aria-label="पोर्टल या योजना खोजें"
-            >
+        <div class="controls-panel">
+          <div class="controls-top">
+            <div class="search-box-wrap">
+              <input
+                type="search"
+                id="portalSearchInput"
+                placeholder="पोर्टल या योजना खोजें (Police, RPSC, RSSB, EPFO, DigiLocker, PM-KISAN, SSO, E-Mitra, Parivahan)..."
+                aria-label="पोर्टल या योजना खोजें"
+              >
+            </div>
+            <button type="button" class="reset-btn" id="resetPortalBtn">Reset</button>
+            <span id="resultCount" aria-live="polite">सभी पोर्टल</span>
           </div>
           <div class="filter-tabs" role="group" aria-label="श्रेणी फ़िल्टर">
             <button type="button" class="filter-btn active" data-filter="all">सभी (All)</button>
             <button type="button" class="filter-btn" data-filter="myweb">मेरी वेबसाइट (My Website)</button>
-            <button type="button" class="filter-btn" data-filter="india">भारत व PM योजनाएँ (India & PM)</button>
+            <button type="button" class="filter-btn" data-filter="india">भारत व PM योजनाएँ (India &amp; PM)</button>
             <button type="button" class="filter-btn" data-filter="rajasthan">राजस्थान व राज्य योजनाएँ (Rajasthan)</button>
           </div>
         </div>
 
-        <p id="noPortalMatchMsg" style="display: none; color: #b91c1c; font-weight: 700;">
-          कोई पोर्टल नहीं मिला। / No matching portal found.
+        <p id="noPortalMatchMsg" style="display: none; color: #b91c1c; font-weight: 700; padding: 14px; background: #fef2f2; border-radius: 10px; border: 1px solid #fecaca;">
+          कोई पोर्टल नहीं मिला। कृपया दूसरा शब्द खोजें या Reset पर क्लिक करें।
         </p>
 
         <div id="dynamicPortalsContainer"></div>
@@ -505,37 +650,6 @@
         menuToggle.setAttribute("aria-expanded", String(isOpen));
       });
     }
-
-    function prefillServiceFromUrl() {
-      const hash = window.location.hash || "";
-      const queryPart = hash.includes("?") ? hash.split("?")[1] : window.location.search.replace(/^\?/, "");
-      if (!queryPart) return;
-
-      const params = new URLSearchParams(queryPart);
-      const selectedService = params.get("service");
-      if (!selectedService) return;
-
-      const serviceSelect = document.getElementById("bookingServiceSelect");
-      const serviceInput = document.getElementById("bookingServiceInput");
-
-      if (serviceSelect) {
-        let matchedOption = Array.from(serviceSelect.options).find(
-          opt => opt.value === selectedService || opt.textContent.trim() === selectedService
-        );
-        if (!matchedOption) {
-          matchedOption = document.createElement("option");
-          matchedOption.value = selectedService;
-          matchedOption.textContent = selectedService;
-          serviceSelect.appendChild(matchedOption);
-        }
-        serviceSelect.value = matchedOption.value;
-      }
-
-      if (serviceInput) {
-        serviceInput.value = selectedService;
-      }
-    }
-    prefillServiceFromUrl();
 
     const LOGOS = {
       myweb: "logo.jpeg",
@@ -655,6 +769,8 @@
 
     const containerEl = document.getElementById("dynamicPortalsContainer");
     const searchInputEl = document.getElementById("portalSearchInput");
+    const resetBtnEl = document.getElementById("resetPortalBtn");
+    const resultCountEl = document.getElementById("resultCount");
     const noMatchEl = document.getElementById("noPortalMatchMsg");
     const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
 
@@ -708,8 +824,9 @@
               </div>
               <div class="portal-card-footer">
                 <div class="portal-actions">
-                  <a href="${item.url}" ${targetAttr} class="portal-link-btn">पोर्टल खोलें / Open ↗</a>
-                  <a href="${bookHref}" class="portal-book-btn">सेवा बुक करें / Book</a>
+                  <a href="${item.url}" ${targetAttr} class="portal-link-btn">खोलें / Open ↗</a>
+                  <a href="${bookHref}" class="portal-book-btn">बुक करें / Book</a>
+                  <button type="button" class="portal-copy-btn" data-url="${item.url}">🔗 Copy</button>
                 </div>
                 <span class="portal-url-text">${item.url}</span>
               </div>
@@ -724,9 +841,21 @@
       });
 
       containerEl.innerHTML = htmlParts.join("");
+      resultCountEl.textContent = totalRendered === 0 ? "0 पोर्टल" : `${totalRendered} पोर्टल उपलब्ध`;
       if (noMatchEl) {
         noMatchEl.style.display = totalRendered === 0 ? "block" : "none";
       }
+
+      containerEl.querySelectorAll(".portal-copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const url = btn.getAttribute("data-url") || "";
+          try {
+            await navigator.clipboard.writeText(url);
+            btn.textContent = "✓ Copied";
+            setTimeout(() => { btn.textContent = "🔗 Copy"; }, 1600);
+          } catch (e) {}
+        });
+      });
     }
 
     filterBtns.forEach(btn => {
@@ -743,8 +872,18 @@
       searchInputEl.addEventListener("search", renderPortals);
     }
 
+    if (resetBtnEl) {
+      resetBtnEl.addEventListener("click", () => {
+        if (searchInputEl) searchInputEl.value = "";
+        currentFilter = "all";
+        filterBtns.forEach((b, i) => b.classList.toggle("active", i === 0));
+        renderPortals();
+      });
+    }
+
     renderPortals();
   </script>
   <script src="script.js"></script>
 </body>
 </html>
+```[cite: 25]
