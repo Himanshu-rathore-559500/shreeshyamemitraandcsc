@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shree Shyam E-Mitra & CSC Jan Seva Kendra, Mansarovar Jaipur — फोन, WhatsApp, पता, Google Maps और त्वरित सेवा संदेश।">
+  <meta name="theme-color" content="#0f2952">
   <title>संपर्क करें | Shree Shyam E-Mitra</title>
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,15 +22,32 @@
       --surface: #ffffff;
       --bg-soft: #f4f7fb;
       --border: #dbe3ef;
+
+      --fs-body: clamp(0.98rem, 0.25vw + 0.92rem, 1.08rem);
+      --fs-small: clamp(0.86rem, 0.2vw + 0.82rem, 0.96rem);
+      --fs-title: clamp(1.12rem, 0.35vw + 1.02rem, 1.32rem);
+      --fs-h1: clamp(1.68rem, 2.5vw + 0.95rem, 2.5rem);
     }
 
+    * { box-sizing: border-box; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
     body {
-      font-family: 'Hind', 'Manrope', sans-serif;
-      font-size: clamp(1rem, 0.35vw + 0.96rem, 1.22rem);
-      line-height: 1.65;
+      font-family: 'Hind', 'Manrope', system-ui, sans-serif;
+      font-size: var(--fs-body);
+      line-height: 1.62;
       color: var(--ink);
       margin: 0;
-      background: var(--bg-soft);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(245, 154, 35, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(15, 41, 82, 0.07), transparent 38%),
+        var(--bg-soft);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1260px, calc(100% - 24px));
+      margin: 0 auto;
     }
 
     .header {
@@ -39,41 +58,73 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 4px 18px rgba(15, 41, 82, 0.06);
+      padding: 10px 0;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: clamp(1.06rem, 0.35vw + 0.96rem, 1.24rem);
+      line-height: 1.15;
+    }
+
+    .brand-copy small {
+      display: block;
+      font-size: clamp(0.72rem, 0.18vw + 0.68rem, 0.82rem);
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .nav a {
-      font-size: clamp(1.02rem, 0.25vw + 0.96rem, 1.16rem);
+      font-size: var(--fs-small);
       font-weight: 700;
       color: var(--navy);
       text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      transition: background 0.18s ease, color 0.18s ease;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      white-space: nowrap;
     }
 
-    .nav a:hover {
-      background: #eff6ff;
-      color: #1d4ed8;
+    .nav a:hover,
+    .nav a.active {
+      background: var(--navy);
+      color: #ffffff;
     }
 
     .nav a.nav-cta {
-      background: var(--navy);
-      color: #ffffff;
-      padding: 8px 14px;
-      border-radius: 10px;
+      background: var(--saffron);
+      color: #0f172a;
+      border-color: var(--saffron-dark);
       font-weight: 800;
     }
 
-    .nav a.nav-cta:hover {
-      background: var(--navy-2);
-      color: #fbbf24;
+    .nav a.nav-sec {
+      background: #eef2ff;
+      border-color: #93c5fd;
     }
 
     .menu-toggle {
@@ -86,41 +137,24 @@
     }
 
     @media (max-width: 900px) {
-      .menu-toggle {
-        display: inline-flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-      .menu-toggle span {
-        display: block;
-        width: 22px;
-        height: 2.5px;
-        background: var(--navy);
-        border-radius: 2px;
-      }
-      .nav {
-        display: none;
-        width: 100%;
-        padding: 14px 0;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .nav.open {
-        display: flex;
-      }
+      .menu-toggle { display: inline-flex; flex-direction: column; gap: 4px; }
+      .menu-toggle span { display: block; width: 22px; height: 2.5px; background: var(--navy); border-radius: 2px; }
+      .nav { display: none; width: 100%; padding: 12px 0 4px; flex-direction: column; align-items: stretch; }
+      .nav.open { display: flex; }
+      .nav a { text-align: center; }
     }
 
     .page-back-bar {
       background: #ffffff;
       border-bottom: 1px solid var(--border);
-      padding: 12px 0;
+      padding: 10px 0;
     }
 
     .page-back-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -128,114 +162,242 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 18px;
-      border-radius: 10px;
-      border: 2px solid var(--navy);
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--navy);
       background: #ffffff;
       color: var(--navy);
-      font-weight: 800;
-      font-size: clamp(1rem, 0.25vw + 0.95rem, 1.14rem);
+      font-weight: 700;
+      font-size: var(--fs-small);
       cursor: pointer;
-      transition: all 0.2s ease;
+      font-family: inherit;
     }
 
-    .back-btn-ui:hover {
-      background: var(--navy);
-      color: #ffffff;
-    }
+    .back-btn-ui:hover { background: var(--navy); color: #ffffff; }
 
     .home-link-ui {
       color: var(--navy);
-      font-weight: 800;
-      font-size: clamp(1.02rem, 0.28vw + 0.96rem, 1.18rem);
+      font-weight: 700;
+      font-size: var(--fs-small);
       text-decoration: none;
       padding: 5px 10px;
       border-radius: 8px;
       background: #f4f7fb;
     }
 
-    .home-link-ui:hover {
-      background: #e0ecff;
-      color: var(--navy-2);
-    }
-
     .page-banner {
       background: linear-gradient(135deg, #0b2244 0%, #163a74 55%, #1e4d94 100%);
       color: #fff;
-      padding: 44px 0;
+      padding: clamp(30px, 4vw, 46px) 0;
       text-align: center;
       border-bottom: 4px solid var(--saffron);
     }
 
-    .page-banner h1 {
-      font-size: clamp(1.85rem, 2.8vw + 1rem, 2.85rem);
-      line-height: 1.25;
-      font-weight: 800;
-      margin: 0 0 10px;
+    .page-banner h1 { font-size: var(--fs-h1); line-height: 1.25; font-weight: 800; margin: 0 0 10px; }
+    .page-banner h1 span { color: #fbbf24; }
+    .page-banner p { color: #e2e8f0; max-width: 760px; margin: 0 auto; }
+
+    .contact-section {
+      padding: 26px 0 12px;
     }
 
-    .page-banner h1 span {
-      color: #fbbf24;
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
     }
 
-    .page-banner p {
-      color: #f1f5f9;
-      max-width: 760px;
-      margin: 0 auto;
-      font-size: clamp(1rem, 0.3vw + 0.96rem, 1.18rem);
-      line-height: 1.65;
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 14px;
+      padding: 18px;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(15, 41, 82, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .contact-card b {
-      font-size: clamp(1.15rem, 0.3vw + 1.05rem, 1.32rem);
-      font-weight: 800;
+    .contact-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 41, 82, 0.11);
+    }
+
+    .contact-icon { font-size: 1.45rem; line-height: 1; }
+    .contact-card small { font-size: 0.78rem; font-weight: 800; color: #64748b; letter-spacing: 0.04em; }
+    .contact-card b { font-size: 1.22rem; font-weight: 800; color: var(--navy); }
+    .contact-card span:last-child { font-size: var(--fs-small); font-weight: 700; color: var(--muted); }
+
+    .quick-msg-box {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(15, 41, 82, 0.06);
+    }
+
+    .quick-msg-box h2 {
+      margin: 0 0 12px;
       color: var(--navy);
-    }
-
-    .contact-card small {
-      font-size: clamp(0.84rem, 0.16vw + 0.8rem, 0.94rem);
-      font-weight: 700;
-    }
-
-    .contact-card span:last-child {
-      font-size: clamp(0.95rem, 0.22vw + 0.9rem, 1.06rem);
-      font-weight: 700;
-    }
-
-    .address-banner b {
-      font-size: clamp(1.16rem, 0.3vw + 1.06rem, 1.32rem);
+      font-size: var(--fs-title);
       font-weight: 800;
+    }
+
+    .quick-msg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .quick-msg-grid input,
+    .quick-msg-grid select,
+    #otherServiceInput {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-size: var(--fs-small);
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+      min-height: 44px;
+    }
+
+    #otherServiceDiv {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .quick-msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .wa-send-btn,
+    .copy-addr-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 800;
+      font-size: var(--fs-small);
+      cursor: pointer;
+      min-height: 44px;
+      font-family: inherit;
+    }
+
+    .wa-send-btn { background: #16a34a; color: #ffffff; }
+    .copy-addr-btn { background: #e0f2fe; color: var(--navy); border: 1px solid #7dd3fc; }
+
+    .address-banner {
+      margin-top: 20px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--saffron);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 18px rgba(15, 41, 82, 0.06);
+    }
+
+    .address-banner > div:first-child {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1 1 540px;
+    }
+
+    .address-pin { font-size: 1.4rem; line-height: 1.2; }
+    .address-banner b { display: block; font-size: var(--fs-title); color: var(--navy); margin-bottom: 4px; }
+    .address-banner p { margin: 0 0 4px; color: var(--ink); font-weight: 600; }
+    .address-banner small { color: var(--muted); display: block; }
+
+    .address-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: var(--fs-small);
+      border: 1.5px solid var(--navy);
       color: var(--navy);
+      background: #f8fafc;
+      min-height: 42px;
     }
 
-    .address-banner p {
-      font-size: clamp(0.98rem, 0.25vw + 0.94rem, 1.12rem);
-      line-height: 1.6;
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
     }
 
-    .address-banner small {
-      font-size: clamp(0.9rem, 0.2vw + 0.86rem, 1.02rem);
+    .help-note {
+      margin-top: 18px;
+      background: #fffbeb;
+      border: 1.5px solid #f59a23;
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #78350f;
+      font-size: var(--fs-small);
     }
+
+    .footer {
+      margin-top: 36px;
+      background: var(--navy);
+      color: #e2e8f0;
+      padding: 20px 0;
+      font-size: var(--fs-small);
+    }
+
+    .footer-bottom-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html">
-        <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 46px; height: 46px; object-fit: cover; border-radius: 50%; display: block;"></span>
-        <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA & CSC JAN SEVA KENDRA</small></span>
+        <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 2px solid #f59a23; display: block;"></span>
+        <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA &amp; CSC JAN SEVA KENDRA</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav" id="mainNav">
+      <nav class="nav" id="mainNav" aria-label="मुख्य नेविगेशन">
         <a href="index.html">Home</a>
         <a href="services.html">Our Services</a>
+        <a href="rate-list.html">Rate List</a>
         <a href="portals.html">Portals</a>
         <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-        <a class="nav-cta" href="index.html#booking">Book Now <span>↗</span></a>
-        <a class="nav-cta" href="/admin.html">Admin Login <span>↗</span></a>
+        <a href="contact.html" class="active">Contact</a>
+        <a class="nav-cta" href="index.html#booking">Book Now ↗</a>
+        <a class="nav-sec" href="/admin.html">Admin Login ↗</a>
+        <a class="nav-sec" href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer">SSO Login ↗</a>
       </nav>
     </div>
   </header>
@@ -257,7 +419,7 @@
     <section class="page-banner">
       <div class="container">
         <h1>हमसे <span>संपर्क करें</span></h1>
-        <p>किसी भी सेवा या दस्तावेज़ की जानकारी के लिए कॉल करें, WhatsApp भेजें या मानसरोवर केंद्र पर आएँ।</p>
+        <p>किसी भी सेवा, रेट या दस्तावेज़ की जानकारी के लिए कॉल करें, WhatsApp भेजें या मानसरोवर केंद्र पर आएँ।</p>
       </div>
     </section>
 
@@ -276,13 +438,13 @@
             <b>9351177062</b>
             <span>कॉल करने के लिए क्लिक करें →</span>
           </a>
-          <a class="contact-card" href="https://wa.me/919468578488" target="_blank" rel="noopener">
+          <a class="contact-card" href="https://wa.me/919468578488" target="_blank" rel="noopener noreferrer">
             <span class="contact-icon">💬</span>
-            <small>WHATSAPP</small>
+            <small>WHATSAPP 1 &amp; 2</small>
             <b>Chat with us</b>
-            <span>WhatsApp पर संदेश भेजें →</span>
+            <span>9468578488 • 9351177062 →</span>
           </a>
-          <a class="contact-card address-card" href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+          <a class="contact-card address-card" href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
             <span class="contact-icon">📍</span>
             <small>VISIT OUR CENTER</small>
             <b>मानसरोवर, जयपुर</b>
@@ -290,18 +452,57 @@
           </a>
         </div>
 
+        <div class="quick-msg-box">
+          <h2>त्वरित WhatsApp पूछताछ (ग्राहक सुविधा)</h2>
+          <div class="quick-msg-grid">
+            <input type="text" id="custName" placeholder="आपका नाम (वैकल्पिक)">
+            <select id="custService" aria-label="सेवा चुनें">
+              <option value="Police Verification / Character Certificate">Police Verification</option>
+              <option value="Jan Aadhaar Update / eKYC">Jan Aadhaar Update / eKYC</option>
+              <option value="Birth / Marriage Certificate">Birth / Marriage Certificate</option>
+              <option value="PAN / Voter / Passport">PAN / Voter / Passport</option>
+              <option value="Pension / Scholarship / OTR">Pension / Scholarship / OTR</option>
+              <option value="Rate List / Documents Inquiry">Rate List / Documents Inquiry</option>
+              <option value="Others">Others (अन्य सेवा)</option>
+            </select>
+            <select id="custWaNum" aria-label="WhatsApp नंबर चुनें">
+              <option value="919468578488">WhatsApp 1: 9468578488</option>
+              <option value="919351177062">WhatsApp 2: 9351177062</option>
+            </select>
+          </div>
+          <div id="otherServiceDiv">
+            <input
+              type="text"
+              id="otherServiceInput"
+              placeholder="अपनी सेवा का नाम लिखें (जैसे: ITR, Ration Card)"
+              maxlength="120"
+            >
+          </div>
+          <div class="quick-msg-actions">
+            <button type="button" class="wa-send-btn" id="sendCustWaBtn">💬 WhatsApp पर संदेश भेजें</button>
+            <button type="button" class="copy-addr-btn" id="copyAddrBtn">📍 पूरा पता कॉपी करें</button>
+          </div>
+        </div>
+
         <div class="address-banner">
           <div>
             <span class="address-pin">📍</span>
             <div>
               <b>हमारे केंद्र का पता</b>
-              <p>50/209-210, Shipra Path, Ward 27, Mansarovar Sector 5, Mansarovar, Jaipur, Rajasthan 302020</p>
-              <small>पहचान: मार्थोमा चर्च के पास, चर्च की बाईं तरफ वाली गली में, दूसरा मकान।</small>
+              <p id="fullAddressText">Shree Shyam E-Mitra and CSC Jan Seva Kendra, Shipra Path Road, Rajat Path, Mansarovar, Jaipur, 302020</p>
+              <small>पहचान: मार्थोमा चर्च के पास, चर्च की बाईं तरफ वाली गली में, दूसरा मकान। • समय: सोम–शनि, सुबह 9:30 से शाम 7:30</small>
             </div>
           </div>
-          <a href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Google Maps पर देखें ↗
-          </a>
+          <div class="address-banner-actions">
+            <a href="https://www.google.com/maps/place/Shree+shyam+emitra+and+csc+jan+seva+kendra/@26.8669339,75.764517,20.04z/data=!4m6!3m5!1s0x396db5006d1b0ebf:0x7f9f0b984c209ce3!8m2!3d26.8670656!4d75.7644336!16s%2Fg%2F11_0jtsfx7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Google Maps पर देखें ↗
+            </a>
+            <a href="rate-list.html" class="btn">Rate List देखें →</a>
+          </div>
+        </div>
+
+        <div class="help-note">
+          <strong>ग्राहक सहायता:</strong> किसी सेवा के दस्तावेज़ पहले जानने के लिए <a href="rate-list.html" style="color:#0f2952;font-weight:800;">Rate List</a> देखें। यदि सरकारी पोर्टल/विभाग स्तर पर शिकायत दर्ज करनी हो तो Rajasthan Sampark (181), National Consumer Helpline या CPGRAMS की जानकारी भी उपलब्ध है।
         </div>
       </div>
     </section>
@@ -313,16 +514,79 @@
       <a href="index.html">← मुख्य पेज पर जाएँ</a>
     </div>
   </footer>
-  <script>
-    const yearEl = document.getElementById("year");
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    const menuToggle = document.getElementById("menuToggle");
-    const mainNav = document.getElementById("mainNav");
-    if (menuToggle && mainNav) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = mainNav.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
+  <script>
+    const custServiceEl = document.getElementById("custService");
+    const otherServiceDiv = document.getElementById("otherServiceDiv");
+    const otherServiceInput = document.getElementById("otherServiceInput");
+
+    function syncOtherServiceBox(shouldFocus = false) {
+      if (!custServiceEl || !otherServiceDiv) return;
+      const isOther = custServiceEl.value === "Others";
+      otherServiceDiv.style.display = isOther ? "block" : "none";
+      if (otherServiceInput) {
+        otherServiceInput.required = isOther;
+        if (!isOther) {
+          otherServiceInput.value = "";
+        } else if (shouldFocus) {
+          otherServiceInput.focus();
+        }
+      }
+    }
+
+    if (custServiceEl) {
+      custServiceEl.addEventListener("change", () => syncOtherServiceBox(true));
+      syncOtherServiceBox(false);
+    }
+
+    const sendCustWaBtn = document.getElementById("sendCustWaBtn");
+    if (sendCustWaBtn) {
+      sendCustWaBtn.addEventListener("click", () => {
+        const name = (document.getElementById("custName")?.value || "").trim();
+        let service = custServiceEl?.value || "";
+        const num = document.getElementById("custWaNum")?.value || "919468578488";
+
+        if (service === "Others") {
+          const customService = (otherServiceInput?.value || "").trim();
+          if (!customService) {
+            alert("कृपया अपनी सेवा का नाम लिखें।");
+            otherServiceInput?.focus();
+            return;
+          }
+          service = `Others: ${customService}`;
+        }
+
+        const text =
+          `नमस्ते श्री श्याम ई-मित्र,\n` +
+          (name ? `नाम: ${name}\n` : "") +
+          `सेवा: ${service}\n` +
+          `कृपया ज़रूरी दस्तावेज़ व रेट बताएं।`;
+
+        window.open(`https://wa.me/${num}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    const copyAddrBtn = document.getElementById("copyAddrBtn");
+    if (copyAddrBtn) {
+      copyAddrBtn.addEventListener("click", async () => {
+        const addr = document.getElementById("fullAddressText")?.textContent.trim() || "";
+        if (!addr) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(addr);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = addr;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+          }
+          copyAddrBtn.textContent = "✓ पता कॉपी हो गया";
+          setTimeout(() => { copyAddrBtn.textContent = "📍 पूरा पता कॉपी करें"; }, 1600);
+        } catch (_e) {}
       });
     }
   </script>
