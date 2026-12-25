@@ -14,257 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-/* "अपॉइंटमेंट बुक करें" का फ़ॉन्ट साइज थोड़ा बड़ा और स्पष्ट */
-.hero-actions .btn.btn-saffron.appointment-hero-btn {
-  font-size: clamp(1.12rem, 0.45vw + 1.04rem, 1.32rem);
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-@media (max-width: 640px) {
-  .hero-actions .btn.btn-saffron.appointment-hero-btn {
-    font-size: 1.15rem;
-  }
-}
-
-/* ग्राहक को आकर्षित करने के लिए Hero व मुख्य बटनों के अलग-अलग रंग */
-.hero-actions .btn {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-.hero-actions .btn:hover {
-  transform: translateY(-2px);
-}
-
-.hero-actions a[href="services.html"] {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-  color: #ffffff;
-  border: 1.5px solid #38bdf8;
-  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
-}
-
-.hero-actions a[href="services.html"]:hover {
-  box-shadow: 0 12px 26px rgba(14, 165, 233, 0.5);
-}
-
-.hero-actions a[href*="review"] {
-  background: linear-gradient(135deg, #fef08a 0%, #facc15 100%);
-  color: #1e293b;
-  border: 1.5px solid #eab308;
-  font-weight: 700;
-  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.32);
-}
-
-.hero-actions a[href*="review"]:hover {
-  box-shadow: 0 12px 26px rgba(250, 204, 21, 0.5);
-}
-
-.hero-actions a[href="/admin.html"] {
-  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-  color: #ffffff;
-  border: 1.5px solid #a78bfa;
-  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
-}
-
-.hero-actions a[href="/admin.html"]:hover {
-  box-shadow: 0 12px 26px rgba(139, 92, 246, 0.5);
-}
-
-/* अपॉइंटमेंट फ़ॉर्म के मुख्य बटन (#submitBtn) को चमकने वाला बनाएं */
-#submitBtn {
-  position: relative;
-  overflow: hidden;
-  font-size: clamp(1.06rem, 0.35vw + 1rem, 1.24rem);
-  font-weight: 700;
-  background: linear-gradient(135deg, #f59a23 0%, #fbbf24 50%, #f59a23 100%);
-  background-size: 200% 200%;
-  color: #0f172a;
-  border: 1.5px solid #d97706;
-  animation: appointmentGlow 2.2s ease-in-out infinite;
-}
-
-#submitBtn::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -65%;
-  width: 45%;
-  height: 200%;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.65) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: rotate(22deg);
-  animation: appointmentShimmer 2.6s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes appointmentGlow {
-  0%, 100% {
-    box-shadow: 0 0 12px rgba(245, 154, 35, 0.55), 0 8px 20px rgba(217, 119, 6, 0.35);
-    background-position: 0% 50%;
-  }
-  50% {
-    box-shadow: 0 0 24px rgba(251, 191, 36, 0.95), 0 10px 28px rgba(245, 154, 35, 0.65);
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes appointmentShimmer {
-  0% {
-    left: -65%;
-  }
-  55%, 100% {
-    left: 130%;
-  }
-}
-
-/* 1. हेडर के CTA बटनों को साफ़ और व्यवस्थित रखें */
-.nav {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: nowrap;
-  gap: 10px 12px;
-}
-
-.nav > a:not(.nav-cta) {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 13px;
-  border-radius: 10px;
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  color: var(--clr-navy);
-  font-size: var(--fs-small);
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.nav > a[href="index.html"]:not(.nav-cta),
-.nav > a[href="services.html"]:not(.nav-cta),
-.nav > a[href="rate-list.html"]:not(.nav-cta),
-.nav > a[href="about.html"]:not(.nav-cta),
-.nav > a[href="portals.html"]:not(.nav-cta),
-.nav > a[href="contact.html"]:not(.nav-cta),
-a[href^="tel:"] {
-  margin-top: 8px;
-}
-
-.nav > a:not(.nav-cta):hover,
-.nav > a:not(.nav-cta):focus-visible {
-  background: var(--clr-navy);
-  border-color: var(--clr-navy);
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(16, 43, 85, 0.22);
-  outline: none;
-}
-
-.nav > a:not(.nav-cta):active {
-  transform: translateY(0);
-  box-shadow: 0 2px 6px rgba(16, 43, 85, 0.2);
-}
-
-.nav a.nav-cta {
-  background: var(--clr-saffron);
-  border: 1.5px solid #d97706;
-  color: #0f172a;
-  font-weight: 700;
-  border-radius: 10px;
-  padding: 8px 15px;
-  font-size: clamp(0.84rem, 0.18vw + 0.78rem, 0.96rem);
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(245, 154, 35, 0.25);
-  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.nav a.nav-cta:hover,
-.nav a.nav-cta:focus-visible {
-  background: var(--clr-navy);
-  border-color: var(--clr-navy);
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(16, 43, 85, 0.28);
-  outline: none;
-}
-
-.nav a.nav-cta:active {
-  transform: translateY(0);
-}
-
-/* Contact के ठीक दाईं ओर Book Now, उसके दाईं ओर Admin Login, और उसके नीचे Rajasthan SSO Login */
-.nav-cta-row {
-  margin-left: 32px;
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.nav-admin-col {
-  margin-left: 12px;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.nav-admin-col > a:first-child {
-  margin-left: 12px;
-}
-
-.nav-admin-col > a:nth-child(2) {
-  margin-left: 180px;
-  margin-top: -50px;
-}
-
-.nav-admin-col .nav-cta {
-  padding: 6px 13px;
-  font-size: clamp(0.8rem, 0.16vw + 0.75rem, 0.9rem);
-}
-
-@media (max-width: 1100px) and (min-width: 761px) {
-  .nav {
-    flex-wrap: wrap;
-    align-items: center;
-  }
-}
-
-/* 2. Review बटन को फ़ॉर्म के ऊपर आने से बचाएं — नीचे दाईं ओर साफ़ रखें */
-.quick-review-float {
-  position: fixed;
-  right: 16px;
-  bottom: 22px;
-  top: auto;
-  transform: none;
-  z-index: 9985;
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: var(--clr-surface);
-  color: var(--clr-navy);
-  border: 2px solid var(--clr-saffron);
-  box-shadow: 0 10px 24px rgba(16, 43, 85, 0.22);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: var(--fs-small);
-}
-
-.whatsapp-float {
-  bottom: 22px;
-  left: 16px;
-  right: auto;
-}
-
     :root {
       --font-consumer: "Hind", "Manrope", system-ui, -apple-system, sans-serif;
       --fs-body: clamp(1rem, 0.28vw + 0.94rem, 1.16rem);
@@ -296,106 +45,27 @@ a[href^="tel:"] {
       background-color: var(--clr-surface-alt);
       overflow-x: hidden;
       margin: 0;
-      padding-bottom: 112px;
+      padding-bottom: 24px;
     }
 
-    /* डेस्कटॉप पर बाईं ओर खाली जगह न दिखे इसके लिए कंटेनर को संतुलित फैलाएं */
+    button, input, select, textarea, a {
+      font-family: var(--font-consumer);
+    }
+
     .container {
       width: min(1360px, calc(100% - 32px));
       margin: 0 auto;
     }
 
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      position: relative;
-    }
-
-    .menu-toggle {
-      display: none !important;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
+    .brand-logo-img {
       width: 44px;
       height: 44px;
-      padding: 8px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      cursor: pointer;
-      flex-shrink: 0;
-      position: relative;
-      z-index: 960;
-    }
-
-    .menu-toggle span {
+      object-fit: cover;
+      border-radius: 50%;
       display: block;
-      width: 24px;
-      height: 3px;
-      border-radius: 999px;
-      background: var(--clr-navy);
-      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    /* हीरो सेक्शन में बाईं ओर शॉप का आकर्षक परिचय कार्ड */
-    .hero-shop-badge {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 14px;
-      margin-bottom: 16px;
-      padding: 10px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fef08a;
-      font-size: var(--fs-small);
-      font-weight: 600;
-    }
-
-    .hero-shop-badge strong {
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    .hero-quick-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 20px;
-    }
-
-    .hero-quick-tags span,
-    .hero-quick-tags a {
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f8fafc;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .hero-quick-tags a:hover {
-      background: rgba(251, 191, 36, 0.22);
-      border-color: #fbbf24;
-      color: #fef08a;
-    }
-
-    button,
-    input,
-    select,
-    textarea,
-    a {
-      font-family: var(--font-consumer);
-    }
-
+    /* Topbar & Header */
     .topbar {
       background: var(--clr-navy);
       border-bottom: 2px solid var(--clr-saffron);
@@ -408,13 +78,11 @@ a[href^="tel:"] {
       text-align: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 9px;
-      padding-bottom: 9px;
+      padding: 9px 0;
     }
 
     .topbar-appeal-text {
       width: 100%;
-      text-align: center;
       font-size: clamp(0.95rem, 0.35vw + 0.86rem, 1.14rem);
       font-weight: 600;
       color: #fef08a;
@@ -444,6 +112,15 @@ a[href^="tel:"] {
       z-index: 900;
     }
 
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
     .brand-copy strong {
       font-size: clamp(1.08rem, 0.5vw + 0.95rem, 1.35rem);
       color: var(--clr-navy);
@@ -454,6 +131,132 @@ a[href^="tel:"] {
       font-size: clamp(0.75rem, 0.2vw + 0.7rem, 0.88rem);
       color: var(--clr-muted);
       font-weight: 600;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+
+    .nav > a:not(.nav-cta) {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--clr-navy);
+      font-size: var(--fs-small);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .nav > a:not(.nav-cta):hover,
+    .nav > a:not(.nav-cta):focus-visible {
+      background: var(--clr-navy);
+      border-color: var(--clr-navy);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 43, 85, 0.22);
+      outline: none;
+    }
+
+    .nav-cta-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav a.nav-cta {
+      background: var(--clr-saffron);
+      border: 1.5px solid #d97706;
+      color: #0f172a;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: clamp(0.82rem, 0.16vw + 0.76rem, 0.92rem);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(245, 154, 35, 0.25);
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .nav a.nav-cta:hover,
+    .nav a.nav-cta:focus-visible {
+      background: var(--clr-navy);
+      border-color: var(--clr-navy);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(16, 43, 85, 0.28);
+      outline: none;
+    }
+
+    .nav a.nav-cta.is-secondary {
+      background: #eef2ff;
+      border-color: #93c5fd;
+      color: var(--clr-navy);
+      box-shadow: none;
+    }
+
+    .nav a.nav-cta.is-secondary:hover {
+      background: var(--clr-navy);
+      border-color: var(--clr-navy);
+      color: #ffffff;
+    }
+
+    /* Fast Certificate Badge */
+    .fast-cert-badge {
+      position: absolute;
+      top: 22px;
+      right: max(16px, calc(50% - 680px));
+      z-index: 20;
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.16) 0%, rgba(245, 154, 35, 0.22) 100%);
+      border: 1.5px solid #fbbf24;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: clamp(0.88rem, 0.22vw + 0.82rem, 1.02rem);
+      font-weight: 600;
+      line-height: 1.45;
+      max-width: 580px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(6px);
+    }
+
+    .fast-cert-badge strong {
+      color: #fef08a;
+      font-weight: 800;
+    }
+
+    /* Hero Section */
+    .hero-shop-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 16px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fef08a;
+      font-size: var(--fs-small);
+      font-weight: 600;
+    }
+
+    .hero-shop-badge strong {
+      color: #ffffff;
+      font-weight: 700;
     }
 
     .hero-content h1 {
@@ -473,12 +276,148 @@ a[href^="tel:"] {
       line-height: 1.65;
     }
 
+    .hero-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .hero-quick-tags span,
+    .hero-quick-tags a {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hero-quick-tags a:hover {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: #fbbf24;
+      color: #fef08a;
+    }
+
+    .hero-actions .btn.btn-saffron.appointment-hero-btn {
+      font-size: clamp(1.12rem, 0.45vw + 1.04rem, 1.32rem);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .hero-actions .btn {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-actions .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-actions a[href="services.html"] {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1.5px solid #38bdf8;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .hero-actions a[href*="review"] {
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 100%);
+      color: #1e293b;
+      border: 1.5px solid #eab308;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.32);
+    }
+
+    .hero-actions a[href="/admin.html"] {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      border: 1.5px solid #a78bfa;
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+    }
+
     .hero-points {
       font-size: var(--fs-small);
       color: #fde68a;
       font-weight: 600;
     }
 
+    /* Customer-focused Digital India Card */
+    .main-visual-card.customer-card {
+      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      color: var(--clr-navy);
+      border: 2px solid rgba(251, 191, 36, 0.85);
+      box-shadow: 0 22px 48px rgba(7, 19, 43, 0.42);
+      padding: 22px;
+      border-radius: 22px;
+      text-align: left;
+    }
+
+    .customer-card-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .customer-kpi {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .customer-kpi strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--clr-navy);
+    }
+
+    .customer-kpi small {
+      font-size: 0.8rem;
+      color: var(--clr-muted);
+    }
+
+    .customer-card-list {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--clr-body);
+      font-weight: 600;
+    }
+
+    .customer-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .customer-card-actions a {
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .customer-card-cta-primary {
+      background: var(--clr-saffron);
+      color: #0f172a;
+      border: 1px solid #d97706;
+    }
+
+    .customer-card-cta-secondary {
+      background: var(--clr-navy);
+      color: #ffffff;
+    }
+
+    /* Trust Strip & Sections */
     .trust-strip {
       background: var(--clr-surface);
       border-bottom: 1px solid #e2e8f0;
@@ -496,34 +435,35 @@ a[href^="tel:"] {
       font-weight: 500;
     }
 
-    .section-heading h2 {
+    .section-heading h2,
+    .booking-copy h2 {
       font-size: var(--fs-h2);
       color: var(--clr-navy);
       line-height: 1.3;
       font-weight: 700;
     }
 
+    .booking-copy h2 {
+      color: inherit;
+      line-height: 1.28;
+    }
+
     .section-heading h2 span {
       color: var(--clr-saffron-dark);
     }
 
-    .section-heading p {
-      font-size: var(--fs-body);
-      color: var(--clr-muted);
-      line-height: 1.65;
-    }
-
-    .booking-copy h2 {
-      font-size: var(--fs-h2);
-      line-height: 1.28;
-    }
-
+    .section-heading p,
     .booking-copy p,
     .booking-benefit small {
       font-size: var(--fs-body);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
+    .section-heading p {
+      color: var(--clr-muted);
+    }
+
+    /* Booking Form */
     .booking-card {
       background: var(--clr-surface);
       border: 1px solid var(--clr-border);
@@ -582,6 +522,47 @@ a[href^="tel:"] {
       color: #713f12;
     }
 
+    #submitBtn {
+      position: relative;
+      overflow: hidden;
+      font-size: clamp(1.06rem, 0.35vw + 1rem, 1.24rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #f59a23 0%, #fbbf24 50%, #f59a23 100%);
+      background-size: 200% 200%;
+      color: #0f172a;
+      border: 1.5px solid #d97706;
+      animation: appointmentGlow 2.2s ease-in-out infinite;
+    }
+
+    #submitBtn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -65%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: rotate(22deg);
+      animation: appointmentShimmer 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes appointmentGlow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(245, 154, 35, 0.55), 0 8px 20px rgba(217, 119, 6, 0.35);
+        background-position: 0% 50%;
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(251, 191, 36, 0.95), 0 10px 28px rgba(245, 154, 35, 0.65);
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes appointmentShimmer {
+      0% { left: -65%; }
+      55%, 100% { left: 130%; }
+    }
+
     .form-privacy {
       display: block;
       margin-top: 10px;
@@ -590,6 +571,7 @@ a[href^="tel:"] {
       line-height: 1.5;
     }
 
+    /* FAQ & Review CTA */
     .faq-list {
       display: grid;
       gap: 14px;
@@ -615,15 +597,13 @@ a[href^="tel:"] {
     }
 
     .faq-item p {
-      margin-top: 10px;
-      margin-bottom: 0;
+      margin: 10px 0 0;
       font-size: var(--fs-body);
       color: var(--clr-body);
       line-height: 1.65;
     }
 
     .review-cta-box {
-      margin-top: 44px;
       background: linear-gradient(135deg, var(--clr-navy) 0%, var(--clr-navy-soft) 100%);
       color: #ffffff;
       border: 2px solid var(--clr-saffron);
@@ -666,247 +646,145 @@ a[href^="tel:"] {
       font-weight: 700;
     }
 
+    /* Footer */
     .footer {
       background: var(--clr-navy);
       color: #f8fafc;
     }
 
-    .footer .brand-copy strong {
+    .footer .brand-copy strong { color: #ffffff; }
+    .footer .brand-copy small { color: #cbd5e1; }
+    .footer p, .footer a, .footer b { font-size: var(--fs-small); line-height: 1.65; }
+
+    /* Floating Buttons */
+    a.quick-review-float {
+      position: fixed;
+      right: 18px;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 980;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #fef08a;
+      color: #102b55;
+      border: 2px solid #f59a23;
+      box-shadow: 0 12px 26px rgba(16, 43, 85, 0.24);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    a.quick-review-float:hover {
+      background: #102b55;
       color: #ffffff;
     }
 
-    .footer .brand-copy small {
-      color: #cbd5e1;
+    a.bottom-wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      z-index: 980;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.38);
+      text-decoration: none;
     }
 
-    .footer p,
-    .footer a,
-    .footer b {
-      font-size: var(--fs-small);
-      line-height: 1.65;
+    a.bottom-wa-float:hover {
+      background: #15803d;
+      transform: scale(1.05);
     }
 
-    /* दाईं ओर Review बटन — हल्का बड़ा और साफ़ आकार */
-    a.quick-review-float,
-    .quick-review-float {
-      position: fixed !important;
-      right: 18px !important;
-      top: 52% !important;
-      bottom: auto !important;
-      left: auto !important;
-      width: auto !important;
-      height: auto !important;
-      min-width: 0 !important;
-      max-width: none !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      transform: translateY(-50%) !important;
-      z-index: 980 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      padding: 11px 18px !important;
-      border-radius: 999px !important;
-      background: #fef08a !important;
-      color: #102b55 !important;
-      border: 2px solid #f59a23 !important;
-      box-shadow: 0 12px 26px rgba(16, 43, 85, 0.24) !important;
-      text-decoration: none !important;
-      font-weight: 700 !important;
-      font-size: 15px !important;
-      line-height: 1.2 !important;
-      white-space: nowrap !important;
+    /* Responsive */
+    @media (max-width: 980px) {
+      .fast-cert-badge {
+        position: relative;
+        top: 0;
+        right: auto;
+        margin: 0 auto 16px;
+        max-width: calc(100% - 24px);
+        text-align: center;
+      }
     }
 
-    a.quick-review-float:hover,
-    .quick-review-float:hover {
-      background: #102b55 !important;
-      color: #ffffff !important;
-    }
-
-    /* नीचे दाईं ओर पूरा गोल WhatsApp बटन */
-    a.bottom-wa-float,
-    .bottom-wa-float {
-      position: fixed !important;
-      right: 18px !important;
-      bottom: 18px !important;
-      top: auto !important;
-      left: auto !important;
-      width: 58px !important;
-      height: 58px !important;
-      min-width: 58px !important;
-      max-width: 58px !important;
-      min-height: 58px !important;
-      max-height: 58px !important;
-      padding: 0 !important;
-      border-radius: 50% !important;
-      transform: none !important;
-      z-index: 980 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%) !important;
-      color: #ffffff !important;
-      border: 2px solid #ffffff !important;
-      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.38) !important;
-      text-decoration: none !important;
-      line-height: 1 !important;
-    }
-
-    a.bottom-wa-float:hover,
-    .bottom-wa-float:hover {
-      background: #15803d !important;
-      color: #ffffff !important;
-      transform: scale(1.05) !important;
-    }
-
-    /* मोबाइल स्क्रीन पर भी कंप्यूटर की तरह मेनू सीधे दिखे (बिना मेनू बटन दबाए) */
     @media (max-width: 760px) {
-      body {
-        padding-bottom: 136px;
-      }
-
-      .container {
-        width: calc(100% - 20px);
-      }
-
+      body { padding-bottom: 16px; }
+      .container { width: calc(100% - 20px); }
       .nav-wrap {
         flex-direction: column;
         align-items: center;
-        justify-content: center;
         gap: 8px;
-        padding: 10px 0;
       }
-
-      .menu-toggle {
-        display: none !important;
-      }
-
       .nav {
-        display: flex !important;
-        position: static !important;
         width: 100%;
-        background: transparent;
-        border: none;
-        box-shadow: none;
-        padding: 4px 0 2px;
-        flex-direction: row;
-        flex-wrap: wrap;
         justify-content: center;
-        align-items: center;
         gap: 6px;
-        max-height: none;
-        overflow: visible;
       }
-
       .nav > a:not(.nav-cta) {
-        margin-top: 0 !important;
-        width: auto;
-        justify-content: center;
-        text-align: center;
-        padding: 6px 11px;
+        padding: 6px 10px;
         font-size: 0.84rem;
         border-radius: 8px;
       }
-
       .nav-cta-row {
-        margin-left: 0;
         width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
         justify-content: center;
-        align-items: center;
-        gap: 6px;
-        margin-top: 4px;
-      }
-
-      .nav-admin-col {
-        margin-left: 0;
-        width: auto;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
         gap: 6px;
       }
-
-      .nav-admin-col > a:first-child,
-      .nav-admin-col > a:nth-child(2) {
-        margin-left: 0 !important;
-        margin-top: 0 !important;
-      }
-
       .nav a.nav-cta {
-        width: auto;
-        justify-content: center;
-        padding: 6px 12px;
+        padding: 6px 11px;
         font-size: 0.82rem;
         border-radius: 8px;
       }
-
       .hero-actions {
         display: flex;
         flex-direction: column;
         gap: 10px;
       }
-
       .hero-actions .btn {
         width: 100%;
         justify-content: center;
       }
-
-      a[href^="tel:"] {
-        margin-top: 0;
-      }
     }
 
     @media (max-width: 640px) {
-      a.quick-review-float,
-      .quick-review-float {
-        top: auto !important;
-        bottom: 82px !important;
-        right: 12px !important;
-        transform: none !important;
-        padding: 8px 13px !important;
-        font-size: 13px !important;
+      .hero-actions .btn.btn-saffron.appointment-hero-btn {
+        font-size: 1.15rem;
       }
-
-      a.bottom-wa-float,
-      .bottom-wa-float {
-        bottom: 16px !important;
-        right: 12px !important;
-        width: 52px !important;
-        height: 52px !important;
-        min-width: 52px !important;
-        max-width: 52px !important;
-        min-height: 52px !important;
-        max-height: 52px !important;
-        padding: 0 !important;
-        border-radius: 50% !important;
+      a.quick-review-float {
+        top: auto;
+        bottom: 82px;
+        right: 12px;
+        transform: none;
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+      a.bottom-wa-float {
+        bottom: 16px;
+        right: 12px;
+        width: 52px;
+        height: 52px;
       }
     }
   </style>
 </head>
 <body>
-  <a
-    href="https://g.page/r/CZn1i3nVxgv7EBM/review"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Google Review दें"
-    class="quick-review-float"
-  >
+  <a href="https://g.page/r/CZn1i3nVxgv7EBM/review" target="_blank" rel="noopener noreferrer" aria-label="Google Review दें" class="quick-review-float">
     <span>⭐</span>
     <span>Review दें ↗</span>
   </a>
 
-  <a
-    href="https://wa.me/919468578488"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp पर संपर्क करें"
-    title="WhatsApp पर संपर्क करें"
-    class="bottom-wa-float"
-  >
+  <a href="https://wa.me/919468578488" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp पर संपर्क करें" title="WhatsApp पर संपर्क करें" class="bottom-wa-float">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.75 14.07c-.24.68-1.41 1.3-1.94 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4.01.58.02.19.01.44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.63.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.36.08.13.08.76-.16 1.44z"/>
     </svg>
@@ -925,19 +803,15 @@ a[href^="tel:"] {
     <div class="container nav-wrap">
       <a class="brand" href="index.html">
         <span class="brand-logo">
-          <img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" class="brand-logo-img" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; display: block;">
+          <img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" class="brand-logo-img">
         </span>
         <span class="brand-copy">
           <strong>SHREE SHYAM</strong>
-          <small>E-MITRA & CSC JAN SEVA KENDRA</small>
+          <small>E-MITRA &amp; CSC JAN SEVA KENDRA</small>
         </span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="nav" id="mainNav">
+      <nav class="nav" id="mainNav" aria-label="मुख्य नेविगेशन">
         <a href="index.html">Home</a>
         <a href="services.html">Our Services</a>
         <a href="rate-list.html">Rate List</a>
@@ -946,10 +820,8 @@ a[href^="tel:"] {
         <a href="contact.html">Contact</a>
         <div class="nav-cta-row">
           <a class="nav-cta" href="#booking">Book Now <span>↗</span></a>
-          <div class="nav-admin-col">
-            <a class="nav-cta" href="/admin.html">Admin Login <span>↗</span></a>
-            <a class="nav-cta" href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer">Rajasthan SSO Login <span>↗</span></a>
-          </div>
+          <a class="nav-cta is-secondary" href="/admin.html">Admin Login <span>↗</span></a>
+          <a class="nav-cta is-secondary" href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer">SSO Login <span>↗</span></a>
         </div>
       </nav>
     </div>
@@ -959,6 +831,9 @@ a[href^="tel:"] {
     <section class="hero" id="home">
       <div class="hero-glow glow-one"></div>
       <div class="hero-glow glow-two"></div>
+      <div class="fast-cert-badge">
+        ⚡ <strong>तेज़ व भरोसेमंद सेवा:</strong> जन्म एवं विवाह प्रमाण पत्र का कार्य सामान्यतः <strong>1–3 दिन (या उससे भी कम समय)</strong> में पूर्ण कराया जाता है।
+      </div>
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-shop-badge">
@@ -995,27 +870,37 @@ a[href^="tel:"] {
         </div>
 
         <div class="hero-visual">
-          <div class="visual-orbit orbit-one"></div>
-          <div class="visual-orbit orbit-two"></div>
-          <div class="main-visual-card">
+          <div class="main-visual-card customer-card">
             <div class="visual-card-top">
-              <span class="mini-brand">✦ SHREE SHYAM</span>
-              <span class="live-pill"><i></i> DIGITAL SEVA</span>
+              <span class="mini-brand" style="color: var(--clr-navy);">✦ SHREE SHYAM E-MITRA</span>
+              <span class="live-pill"><i></i> OPEN &amp; VERIFIED</span>
             </div>
-            <div class="visual-icon">💻</div>
-            <h2>Digital India</h2>
-            <p>Smart Services. Simple Solutions.</p>
-            <div class="visual-services">
-              <div><span>🪪</span><small>Documents</small></div>
-              <div><span>🏛️</span><small>Government</small></div>
-              <div><span>💳</span><small>Digital Pay</small></div>
+            <h2 style="margin: 10px 0 4px; font-size: 1.45rem; color: var(--clr-navy);">Digital India — ग्राहक सेवा केंद्र</h2>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--clr-muted);">बिना लंबी लाइन के सही दस्तावेज़ जाँच व तेज़ प्रोसेसिंग।</p>
+
+            <div class="customer-card-kpis">
+              <div class="customer-kpi">
+                <strong>1–3 दिन</strong>
+                <small>जन्म/विवाह प्रमाण पत्र</small>
+              </div>
+              <div class="customer-kpi">
+                <strong>पारदर्शी शुल्क</strong>
+                <small>पहले से Rate List स्पष्ट</small>
+              </div>
             </div>
-            <div class="visual-card-bottom">
-              <span>आपकी सेवा में सदैव तत्पर</span>
-              <b>SS ✦</b>
+
+            <ul class="customer-card-list">
+              <li>✓ आधार, पैन, जन आधार व राशन अपडेट</li>
+              <li>✓ छात्रवृत्ति, पेंशन, आयुष्मान व PM-किसान</li>
+              <li>✓ ई-स्टाम्प, टिकट, बिल भुगतान व प्रिंट</li>
+            </ul>
+
+            <div class="customer-card-actions">
+              <a href="#booking" class="customer-card-cta-primary">स्लॉट बुक करें</a>
+              <a href="rate-list.html" class="customer-card-cta-secondary">Rate List देखें</a>
             </div>
           </div>
-          <div class="float-card float-bottom"><span>🤝</span><div><b>Trusted Service</b><small>Customer first</small></div></div>
+          <div class="float-card float-bottom"><span>🤝</span><div><b>Trusted Service</b><small>मानसरोवर, जयपुर</small></div></div>
         </div>
       </div>
       <div class="hero-bottom-shape"></div>
@@ -1098,42 +983,6 @@ a[href^="tel:"] {
                 <label for="time">समय <em>*</em></label>
                 <select id="time" name="time" required>
                   <option value="">समय चुनें</option>
-                  <option data-start-minutes="360">06:00 AM - 06:30 AM</option>
-                  <option data-start-minutes="390">06:30 AM - 07:00 AM</option>
-                  <option data-start-minutes="420">07:00 AM - 07:30 AM</option>
-                  <option data-start-minutes="450">07:30 AM - 08:00 AM</option>
-                  <option data-start-minutes="480">08:00 AM - 08:30 AM</option>
-                  <option data-start-minutes="510">08:30 AM - 09:00 AM</option>
-                  <option data-start-minutes="540">09:00 AM - 09:30 AM</option>
-                  <option data-start-minutes="570">09:30 AM - 10:00 AM</option>
-                  <option data-start-minutes="600">10:00 AM - 10:30 AM</option>
-                  <option data-start-minutes="630">10:30 AM - 11:00 AM</option>
-                  <option data-start-minutes="660">11:00 AM - 11:30 AM</option>
-                  <option data-start-minutes="690">11:30 AM - 12:00 PM</option>
-                  <option data-start-minutes="720">12:00 PM - 12:30 PM</option>
-                  <option data-start-minutes="750">12:30 PM - 01:00 PM</option>
-                  <option data-start-minutes="780">01:00 PM - 01:30 PM</option>
-                  <option data-start-minutes="810">01:30 PM - 02:00 PM</option>
-                  <option data-start-minutes="840">02:00 PM - 02:30 PM</option>
-                  <option data-start-minutes="870">02:30 PM - 03:00 PM</option>
-                  <option data-start-minutes="900">03:00 PM - 03:30 PM</option>
-                  <option data-start-minutes="930">03:30 PM - 04:00 PM</option>
-                  <option data-start-minutes="960">04:00 PM - 04:30 PM</option>
-                  <option data-start-minutes="990">04:30 PM - 05:00 PM</option>
-                  <option data-start-minutes="1020">05:00 PM - 05:30 PM</option>
-                  <option data-start-minutes="1050">05:30 PM - 06:00 PM</option>
-                  <option data-start-minutes="1080">06:00 PM - 06:30 PM</option>
-                  <option data-start-minutes="1110">06:30 PM - 07:00 PM</option>
-                  <option data-start-minutes="1140">07:00 PM - 07:30 PM</option>
-                  <option data-start-minutes="1170">07:30 PM - 08:00 PM</option>
-                  <option data-start-minutes="1200">08:00 PM - 08:30 PM</option>
-                  <option data-start-minutes="1230">08:30 PM - 09:00 PM</option>
-                  <option data-start-minutes="1260">09:00 PM - 09:30 PM</option>
-                  <option data-start-minutes="1290">09:30 PM - 10:00 PM</option>
-                  <option data-start-minutes="1320">10:00 PM - 10:30 PM</option>
-                  <option data-start-minutes="1350">10:30 PM - 11:00 PM</option>
-                  <option data-start-minutes="1380">11:00 PM - 11:30 PM</option>
-                  <option data-start-minutes="1410">11:30 PM - 12:00 AM</option>
                 </select>
                 <small id="slotStatusNote" class="slot-status-note" role="status" aria-live="polite">वर्तमान समय के अनुसार उपलब्ध स्लॉट दिखाए जा रहे हैं।</small>
               </div>
@@ -1154,7 +1003,7 @@ a[href^="tel:"] {
 
     <section class="section" style="padding-top: 28px; padding-bottom: 48px;">
       <div class="container">
-        <div class="review-cta-box" id="google-review" style="margin-top: 0;">
+        <div class="review-cta-box" id="google-review">
           <div>
             <div class="review-cta-stars">★★★★★</div>
             <h3>हमें Google पर अपना Review दें!</h3>
@@ -1171,7 +1020,7 @@ a[href^="tel:"] {
   <section class="section" id="faq" style="padding-top: 24px; padding-bottom: 44px;">
     <div class="container">
       <div class="section-heading">
-        <span class="section-kicker">HELP & TIMING</span>
+        <span class="section-kicker">HELP &amp; TIMING</span>
         <h2>अक्सर पूछे जाने वाले <span>सवाल (FAQ)</span></h2>
         <p>केंद्र के समय और सेवाओं से जुड़ी सामान्य जानकारी।</p>
       </div>
@@ -1179,23 +1028,15 @@ a[href^="tel:"] {
       <div class="faq-list">
         <details class="faq-item">
           <summary>केंद्र का समय और पता क्या है?</summary>
-          <p>
-            हमारा केंद्र मानसरोवर सेक्टर 5, शिप्रा पथ, वार्ड 27, जयपुर (मार्थोमा चर्च के पास) में स्थित है। समय व उपलब्धता के लिए कॉल या WhatsApp पर पुष्टि कर सकते हैं।
-          </p>
+          <p>हमारा केंद्र मानसरोवर सेक्टर 5, शिप्रा पथ, वार्ड 27, जयपुर (मार्थोमा चर्च के पास) में स्थित है। समय व उपलब्धता के लिए कॉल या WhatsApp पर पुष्टि कर सकते हैं।</p>
         </details>
-
         <details class="faq-item">
           <summary>क्या आने से पहले अपॉइंटमेंट लेना ज़रूरी है?</summary>
-          <p>
-            अपॉइंटमेंट लेने से आपके काम और दस्तावेज़ों की पहले से तैयारी हो जाती है, जिससे आपका समय बचता है।
-          </p>
+          <p>अपॉइंटमेंट लेने से आपके काम और दस्तावेज़ों की पहले से तैयारी हो जाती है, जिससे आपका समय बचता है।</p>
         </details>
-
         <details class="faq-item">
           <summary>काम करवाते समय क्या साथ लाना चाहिए?</summary>
-          <p>
-            संबंधित सेवा के मान्य पहचान/निवास/अन्य दस्तावेज़, फ़ोटो और OTP के लिए सक्रिय मोबाइल नंबर साथ लाना उपयोगी रहता है।
-          </p>
+          <p>संबंधित सेवा के मान्य पहचान/निवास/अन्य दस्तावेज़, फ़ोटो और OTP के लिए सक्रिय मोबाइल नंबर साथ लाना उपयोगी रहता है।</p>
         </details>
       </div>
     </div>
@@ -1205,8 +1046,8 @@ a[href^="tel:"] {
     <div class="container footer-main">
       <div class="footer-brand">
         <a class="brand footer-logo" href="index.html">
-          <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" class="brand-logo-img" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; display: block;"></span>
-          <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA & CSC JAN SEVA KENDRA</small></span>
+          <span class="brand-logo"><img src="logo.jpeg" alt="Shree Shyam E-Mitra Logo" class="brand-logo-img"></span>
+          <span class="brand-copy"><strong>SHREE SHYAM</strong><small>E-MITRA &amp; CSC JAN SEVA KENDRA</small></span>
         </a>
         <p>आपकी हर डिजिटल जरूरत के लिए सरल मार्गदर्शन और भरोसेमंद सहायता।</p>
       </div>
@@ -1235,7 +1076,7 @@ a[href^="tel:"] {
     </div>
   </footer>
 
-  <!-- Customer Support Details Pop-up -->
+  <!-- Customer Support Modal -->
   <div id="customerSupportModal" style="display: none; position: fixed; inset: 0; background: rgba(12, 35, 70, 0.65); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
     <div style="background: #ffffff; color: #17243a; width: 100%; max-width: 440px; border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); position: relative; font-size: var(--fs-body); max-height: 90vh; overflow-y: auto;">
       <button type="button" id="closeSupportModal" aria-label="बंद करें" style="position: absolute; top: 14px; right: 14px; border: 0; background: #eef2f7; color: #17243a; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; cursor: pointer;">✕</button>
@@ -1244,13 +1085,11 @@ a[href^="tel:"] {
         <div>
           <small style="display: block; font-weight: 700; color: #5b6b84;">CUSTOMER SUPPORT / ग्राहक सहयोग</small>
           <h3 style="margin: 2px 0 0; font-size: var(--fs-h3); color: #102b55;">Himanshu Rathore</h3>
-          <small style="color: #4b5d78;">Shree Shyam E-Mitra & CSC Jan Seva Kendra</small>
+          <small style="color: #4b5d78;">Shree Shyam E-Mitra &amp; CSC Jan Seva Kendra</small>
         </div>
       </div>
       <div style="display: grid; gap: 10px; font-size: var(--fs-small);">
-        <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
-          <b>नाम:</b> Himanshu Rathore
-        </div>
+        <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;"><b>नाम:</b> Himanshu Rathore</div>
         <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
           <b>मोबाइल नंबर:</b>
           <a href="tel:9468578488" style="color: #102b55; font-weight: 700; margin-left: 6px;">9468578488</a> |
@@ -1263,7 +1102,6 @@ a[href^="tel:"] {
         <div style="background: #f6f8fc; padding: 10px 12px; border-radius: 10px;">
           <label for="supportEmailMessage" style="display: block; font-weight: 700; color: #102b55; margin-bottom: 6px;">त्वरित ईमेल संदेश (वैकल्पिक):</label>
           <textarea id="supportEmailMessage" rows="2" placeholder="अपना संदेश या सेवा लिखें..." style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #17243a; font-size: 13px;"></textarea>
-          <p id="supportEmailStatus" role="status" aria-live="polite" style="margin-top: 6px; font-size: 12px; font-weight: 700; color: #102b55;"></p>
         </div>
       </div>
       <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
@@ -1274,58 +1112,49 @@ a[href^="tel:"] {
   </div>
 
   <script>
-    (function setupMobileMenuFallback() {
-      const toggle = document.getElementById("menuToggle");
-      const nav = document.getElementById("mainNav");
-      if (!toggle || !nav) return;
+    (function initPage() {
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      toggle.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const isOpen = nav.classList.toggle("open");
-        nav.classList.toggle("active", isOpen);
-        toggle.setAttribute("aria-expanded", String(isOpen));
-      });
-
-      nav.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          nav.classList.remove("open", "active");
-          toggle.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!nav.contains(e.target) && !toggle.contains(e.target)) {
-          nav.classList.remove("open", "active");
-          toggle.setAttribute("aria-expanded", "false");
-        }
-      });
-    })();
-
-    (function clearAutoSelectedService() {
       function resetServiceField() {
-        try {
-          localStorage.removeItem("selectedEmitraService");
-        } catch (e) {}
+        try { localStorage.removeItem("selectedEmitraService"); } catch (e) {}
         const serviceSelect = document.getElementById("service");
-        if (serviceSelect) {
-          serviceSelect.value = "";
-        }
+        if (serviceSelect) serviceSelect.value = "";
       }
       resetServiceField();
       window.addEventListener("pageshow", resetServiceField);
-      window.addEventListener("DOMContentLoaded", resetServiceField);
-    })();
 
-    (function syncAppointmentDateAndTimeSlots() {
-      const dateInput = document.getElementById("date");
       const timeSelect = document.getElementById("time");
+      const dateInput = document.getElementById("date");
       const previewEl = document.getElementById("formattedDatePreview");
       const noteEl = document.getElementById("slotStatusNote");
       const form = document.getElementById("appointmentForm");
       const formMessage = document.getElementById("formMessage");
-      if (!dateInput || !timeSelect) return;
 
       const pad = n => String(n).padStart(2, "0");
+
+      function formatSlotLabel(mins) {
+        const to12h = m => {
+          const h24 = Math.floor(m / 60);
+          const min = m % 60;
+          const period = h24 >= 12 ? "PM" : "AM";
+          const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+          return `${pad(h12)}:${pad(min)} ${period}`;
+        };
+        return `${to12h(mins)} - ${to12h(mins + 30)}`;
+      }
+
+      if (timeSelect) {
+        for (let m = 360; m < 1440; m += 30) {
+          const opt = document.createElement("option");
+          const label = formatSlotLabel(m);
+          opt.value = label;
+          opt.textContent = label;
+          opt.dataset.startMinutes = String(m);
+          opt.dataset.baseLabel = label;
+          timeSelect.appendChild(opt);
+        }
+      }
 
       function getTodayIso() {
         const now = new Date();
@@ -1344,74 +1173,46 @@ a[href^="tel:"] {
         return `${d}/${m}/${y.slice(-2)}`;
       }
 
-      function getCurrentMinutes() {
-        const now = new Date();
-        return now.getHours() * 60 + now.getMinutes();
-      }
-
-      function formatCurrentTimeLabel() {
-        const now = new Date();
-        const h24 = now.getHours();
-        const min = pad(now.getMinutes());
-        const period = h24 >= 12 ? "PM" : "AM";
-        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-        return `${pad(h12)}:${min} ${period}`;
-      }
-
       function updateSlots() {
+        if (!dateInput || !timeSelect) return;
         const todayIso = getTodayIso();
         dateInput.min = todayIso;
-
-        if (!dateInput.value || dateInput.value < todayIso) {
-          dateInput.value = todayIso;
-        }
+        if (!dateInput.value || dateInput.value < todayIso) dateInput.value = todayIso;
 
         const selectedIso = dateInput.value;
         const isToday = selectedIso === todayIso;
-        const currentMins = getCurrentMinutes();
+        const now = new Date();
+        const currentMins = now.getHours() * 60 + now.getMinutes();
         let enabledCount = 0;
 
         Array.from(timeSelect.options).forEach((opt, idx) => {
           if (idx === 0) return;
-
-          const baseLabel = opt.dataset.baseLabel || opt.textContent.replace(/\s*\(बीत चुका\)\s*$/, "").trim();
-          opt.dataset.baseLabel = baseLabel;
-          opt.textContent = baseLabel;
-
+          const baseLabel = opt.dataset.baseLabel;
           const startMins = Number(opt.dataset.startMinutes || 0);
-          // आज के लिए कम से कम 15 मिनट आगे का स्लॉट ही उपलब्ध रखें
           const isPast = isToday && startMins <= currentMins + 15;
-
           opt.disabled = isPast;
-          if (isPast) {
-            opt.textContent = `${baseLabel} (बीत चुका)`;
-            if (timeSelect.value === opt.value) {
-              timeSelect.value = "";
-            }
-          } else {
-            enabledCount += 1;
-          }
+          opt.textContent = isPast ? `${baseLabel} (बीत चुका)` : baseLabel;
+          if (isPast && timeSelect.value === opt.value) timeSelect.value = "";
+          if (!isPast) enabledCount += 1;
         });
 
-        if (previewEl) {
-          previewEl.textContent = `चयनित तारीख (dd/mm/yy): ${formatDdMmYy(selectedIso)}`;
-        }
+        if (previewEl) previewEl.textContent = `चयनित तारीख (dd/mm/yy): ${formatDdMmYy(selectedIso)}`;
 
         if (noteEl) {
           if (isToday && enabledCount === 0) {
             const tomorrowIso = addDaysIso(todayIso, 1);
             noteEl.className = "slot-status-note is-tomorrow";
             noteEl.innerHTML = `आज (${formatDdMmYy(todayIso)}) के सभी स्लॉट पूरे हो चुके हैं। कृपया <strong>कल (${formatDdMmYy(tomorrowIso)})</strong> का समय चुनें। <button type="button" id="pickTomorrowBtn" style="margin-left:8px;padding:3px 9px;border-radius:6px;border:1px solid #d97706;background:#f59a23;color:#0f172a;font-weight:700;cursor:pointer;">कल चुनें</button>`;
-            const pickBtn = document.getElementById("pickTomorrowBtn");
-            if (pickBtn) {
-              pickBtn.addEventListener("click", () => {
-                dateInput.value = tomorrowIso;
-                updateSlots();
-              });
-            }
+            document.getElementById("pickTomorrowBtn")?.addEventListener("click", () => {
+              dateInput.value = tomorrowIso;
+              updateSlots();
+            });
           } else if (isToday) {
+            const h24 = now.getHours();
+            const period = h24 >= 12 ? "PM" : "AM";
+            const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
             noteEl.className = "slot-status-note";
-            noteEl.textContent = `अभी समय ${formatCurrentTimeLabel()} है — आज के ${enabledCount} उपलब्ध स्लॉट दिखाए जा रहे हैं।`;
+            noteEl.textContent = `अभी समय ${pad(h12)}:${pad(now.getMinutes())} ${period} है — आज के ${enabledCount} उपलब्ध स्लॉट दिखाए जा रहे हैं।`;
           } else {
             noteEl.className = "slot-status-note";
             noteEl.textContent = `${formatDdMmYy(selectedIso)} के लिए सभी ${enabledCount} स्लॉट उपलब्ध हैं।`;
@@ -1420,109 +1221,60 @@ a[href^="tel:"] {
       }
 
       updateSlots();
-      dateInput.addEventListener("change", updateSlots);
+      dateInput?.addEventListener("change", updateSlots);
       setInterval(updateSlots, 60000);
 
-      if (form) {
-        form.addEventListener("submit", function (e) {
-          const chosenOption = timeSelect.options[timeSelect.selectedIndex];
-          if (chosenOption && chosenOption.disabled) {
-            e.preventDefault();
-            if (formMessage) {
-              formMessage.textContent = "यह समय बीत चुका है। कृपया वर्तमान समय के बाद का स्लॉट चुनें।";
-              formMessage.style.color = "#b91c1c";
-            }
-            timeSelect.focus();
+      form?.addEventListener("submit", function (e) {
+        const chosenOption = timeSelect?.options[timeSelect.selectedIndex];
+        if (chosenOption && chosenOption.disabled) {
+          e.preventDefault();
+          if (formMessage) {
+            formMessage.textContent = "यह समय बीत चुका है। कृपया वर्तमान समय के बाद का स्लॉट चुनें।";
+            formMessage.style.color = "#b91c1c";
           }
-        });
-      }
-    })();
+          timeSelect.focus();
+        }
+      });
 
-    (function setupSupportModalFallback() {
-      const link = document.getElementById("customerSupportLink");
+      const supportLink = document.getElementById("customerSupportLink");
       const modal = document.getElementById("customerSupportModal");
       const closeBtn = document.getElementById("closeSupportModal");
       const msgInput = document.getElementById("supportEmailMessage");
       const emailBtn = document.getElementById("supportEmailBtn");
 
-      if (link && modal) {
-        link.addEventListener("click", function (e) {
-          e.preventDefault();
-          modal.style.display = "flex";
-        });
-      }
-      if (closeBtn && modal) {
-        closeBtn.addEventListener("click", function () {
-          modal.style.display = "none";
-        });
-      }
-      if (modal) {
-        modal.addEventListener("click", function (e) {
-          if (e.target === modal) modal.style.display = "none";
-        });
-      }
-      if (msgInput && emailBtn) {
-        msgInput.addEventListener("input", function () {
-          const subject = encodeURIComponent("Customer Support - Shree Shyam E-Mitra");
-          const body = encodeURIComponent(msgInput.value.trim());
-          emailBtn.href = `mailto:himanshurathore5595@gmail.com?subject=${subject}${body ? `&body=${body}` : ""}`;
-        });
-      }
-    })();
-
-    (function setupWhatsAppBookingButton() {
-      const form = document.getElementById("appointmentForm");
-      if (!form) return;
+      supportLink?.addEventListener("click", e => { e.preventDefault(); if (modal) modal.style.display = "flex"; });
+      closeBtn?.addEventListener("click", () => { if (modal) modal.style.display = "none"; });
+      modal?.addEventListener("click", e => { if (e.target === modal) modal.style.display = "none"; });
+      msgInput?.addEventListener("input", () => {
+        if (!emailBtn) return;
+        const subject = encodeURIComponent("Customer Support - Shree Shyam E-Mitra");
+        const body = encodeURIComponent(msgInput.value.trim());
+        emailBtn.href = `mailto:himanshurathore5595@gmail.com?subject=${subject}${body ? `&body=${body}` : ""}`;
+      });
 
       const submitBtn = document.getElementById("submitBtn");
-      if (submitBtn && !document.getElementById("sendWhatsAppBookingBtn")) {
+      if (form && submitBtn && !document.getElementById("sendWhatsAppBookingBtn")) {
         const waBtn = document.createElement("button");
         waBtn.type = "button";
         waBtn.id = "sendWhatsAppBookingBtn";
         waBtn.className = "btn btn-outline";
-        waBtn.style.marginTop = "12px";
-        waBtn.style.width = "100%";
-        waBtn.style.padding = "13px 18px";
-        waBtn.style.fontSize = "16px";
-        waBtn.style.fontWeight = "700";
-        waBtn.style.display = "inline-flex";
-        waBtn.style.alignItems = "center";
-        waBtn.style.justifyContent = "center";
-        waBtn.style.gap = "10px";
-        waBtn.style.background = "linear-gradient(135deg, #22c55e 0%, #15803d 100%)";
-        waBtn.style.color = "#ffffff";
-        waBtn.style.borderColor = "#15803d";
-        waBtn.style.boxShadow = "0 8px 20px rgba(22, 163, 74, 0.32)";
-
-        waBtn.innerHTML = `
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink: 0;">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.75 14.07c-.24.68-1.41 1.3-1.94 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4.01.58.02.19.01.44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.63.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.36.08.13.08.76-.16 1.44z"/>
-          </svg>
-          <span>WhatsApp पर अपॉइंटमेंट विवरण भेजें</span>
-        `;
-
+        waBtn.style.cssText = "margin-top:12px;width:100%;padding:13px 18px;font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#22c55e 0%,#15803d 100%);color:#ffffff;border-color:#15803d;box-shadow:0 8px 20px rgba(22,163,74,0.32);";
+        waBtn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.75 14.07c-.24.68-1.41 1.3-1.94 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4.01.58.02.19.01.44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.63.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.36.08.13.08.76-.16 1.44z"/></svg><span>WhatsApp पर अपॉइंटमेंट विवरण भेजें</span>`;
         submitBtn.insertAdjacentElement("afterend", waBtn);
 
-        waBtn.addEventListener("click", function () {
-          const name = (document.getElementById("name")?.value || "").trim();
-          const mobile = (document.getElementById("mobile")?.value || "").trim();
-          const service = (document.getElementById("service")?.value || "").trim();
-          const date = (document.getElementById("date")?.value || "").trim();
-          const time = (document.getElementById("time")?.value || "").trim();
-          const message = (document.getElementById("message")?.value || "").trim();
-
+        waBtn.addEventListener("click", () => {
+          const val = id => (document.getElementById(id)?.value || "").trim();
+          const msg = val("message");
           const text =
             "नमस्ते श्री श्याम ई-मित्र (मानसरोवर, जयपुर),\n" +
             "मुझे अपॉइंटमेंट के लिए जानकारी भेजनी है:\n" +
-            "• नाम: " + (name || "-") + "\n" +
-            "• मोबाइल: " + (mobile || "-") + "\n" +
-            "• सेवा: " + (service || "-") + "\n" +
-            "• तारीख: " + (date || "-") + "\n" +
-            "• समय: " + (time || "-") +
-            (message ? "\n• अतिरिक्त जानकारी: " + message : "");
-
-          const url = "https://wa.me/919468578488?text=" + encodeURIComponent(text);
-          window.open(url, "_blank", "noopener,noreferrer");
+            "• नाम: " + (val("name") || "-") + "\n" +
+            "• मोबाइल: " + (val("mobile") || "-") + "\n" +
+            "• सेवा: " + (val("service") || "-") + "\n" +
+            "• तारीख: " + (val("date") || "-") + "\n" +
+            "• समय: " + (val("time") || "-") +
+            (msg ? "\n• अतिरिक्त जानकारी: " + msg : "");
+          window.open("https://wa.me/919468578488?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
         });
       }
     })();
