@@ -126,7 +126,10 @@
       const typedMsg = (supportEmailMessage?.value || "").trim();
       const senderName = (document.getElementById("name")?.value || "").trim();
       const senderMobile = (document.getElementById("mobile")?.value || "").trim();
-      const selectedService = (document.getElementById("service")?.value || "").trim();
+      const selectedService =
+        typeof getResolvedServiceValue === "function"
+          ? getResolvedServiceValue()
+          : (document.getElementById("service")?.value || "").trim();
 
       isSendingSupportEmail = true;
       supportEmailBtn.setAttribute("aria-disabled", "true");
@@ -224,8 +227,31 @@
   const dateInput = document.getElementById("date");
   const formattedDatePreview = document.getElementById("formattedDatePreview");
   const serviceSelectEl = document.getElementById("service");
+  const otherServiceWrap = document.getElementById("otherServiceWrap");
+  const otherServiceInput = document.getElementById("otherServiceInput");
   const timeSelectEl = document.getElementById("time");
   const slotStatusNoteEl = document.getElementById("slotStatusNote");
+
+  function toggleOtherServiceInput(shouldFocus = false) {
+    if (!serviceSelectEl || !otherServiceWrap) return;
+    const isOther = serviceSelectEl.value === "Others";
+    otherServiceWrap.style.display = isOther ? "block" : "none";
+    if (otherServiceInput) {
+      otherServiceInput.required = isOther;
+      if (!isOther) {
+        otherServiceInput.value = "";
+      } else if (shouldFocus) {
+        otherServiceInput.focus();
+      }
+    }
+  }
+
+  function getResolvedServiceValue() {
+    const baseService = serviceSelectEl?.value.trim() || "";
+    if (baseService !== "Others") return baseService;
+    const customService = otherServiceInput?.value.trim() || "";
+    return customService ? `Others: ${customService}` : "";
+  }
 
   function syncTimeSlotsForDate() {
     if (!dateInput || !timeSelectEl) return;
@@ -338,8 +364,17 @@
   }
 
   if (serviceSelectEl) {
-    serviceSelectEl.addEventListener("change", clearStaleFormMessageOnSelection);
+    serviceSelectEl.addEventListener("change", () => {
+      clearStaleFormMessageOnSelection();
+      toggleOtherServiceInput(true);
+    });
+    toggleOtherServiceInput(false);
   }
+
+  if (otherServiceInput) {
+    otherServiceInput.addEventListener("input", clearStaleFormMessageOnSelection);
+  }
+
   if (timeSelectEl) {
     timeSelectEl.addEventListener("change", clearStaleFormMessageOnSelection);
   }
@@ -857,7 +892,9 @@
       `तारीख (dd/mm/yy): ${data.date}`,
       `समय: ${data.time}`,
       data.message ? `अतिरिक्त जानकारी: ${data.message}` : ""
-    ].filter(Boolean).join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     const waUrl = serverWaUrl || `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
 
@@ -876,6 +913,7 @@
   function clearBookingFormData() {
     if (!bookingForm) return;
     bookingForm.reset();
+    toggleOtherServiceInput(false);
     if (dateInput) {
       dateInput.value = getTodayIso();
       syncFormattedDate();
@@ -889,6 +927,10 @@
 
       syncTimeSlotsForDate();
 
+      const rawService = serviceSelectEl?.value.trim() || "";
+      const customService = otherServiceInput?.value.trim() || "";
+      const resolvedService = getResolvedServiceValue();
+
       const rawDate = dateInput?.value.trim() || "";
       const ddMmYyDate = isoToDdMmYy(rawDate) || rawDate;
       const chosenOption = timeSelectEl?.options[timeSelectEl.selectedIndex];
@@ -896,7 +938,9 @@
       const payload = {
         name: document.getElementById("name")?.value.trim() || "",
         mobile: document.getElementById("mobile")?.value.trim() || "",
-        service: document.getElementById("service")?.value.trim() || "",
+        service: resolvedService,
+        serviceCategory: rawService,
+        customService: rawService === "Others" ? customService : "",
         date: ddMmYyDate,
         isoDate: rawDate,
         time: timeSelectEl?.value.trim() || "",
@@ -915,8 +959,14 @@
         return;
       }
 
-      if (!payload.service || !rawDate || !payload.time) {
+      if (!rawService || !rawDate || !payload.time) {
         setFormStatus("कृपया सेवा, तारीख और समय चुनें।", "error");
+        return;
+      }
+
+      if (rawService === "Others" && !customService) {
+        setFormStatus("कृपया 'Others' के लिए अपनी सेवा का नाम लिखें।", "error");
+        otherServiceInput?.focus();
         return;
       }
 
